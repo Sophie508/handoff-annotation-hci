@@ -712,11 +712,15 @@ function renderTreeDiagram(tree, curId, onSelect) {
       [n.node_type, id === curId ? T('spine_here') : null].filter(Boolean).join(' · ')));
     // Prefer the plain-language gloss (same one used in the big card below) over
     // the raw jargon-heavy source text, so this quick-preview panel reads as
-    // easily as the full card does.
-    const h = t(n.plain?.hyp) || prettyValue(n.current_hypothesis || '');
-    if (h) panel.append(el('div', { style: 'margin-top:4px;line-height:1.55' },
+    // easily as the full card does. Only for OTHER nodes (ancestors/siblings)
+    // being previewed -- the current node's hyp already appears in the detail
+    // card right below, so showing it here too was pure duplication.
+    const hv = t(n.plain?.hyp);
+    const h = (hv && typeof hv === 'object' ? hv.summary : hv) || prettyValue(n.current_hypothesis || '');
+    if (id !== curId && h) panel.append(el('div', { style: 'margin-top:4px;line-height:1.55' },
       el('span', { style: 'color:var(--ink2);font-size:11.5px' }, T('panel_overview')), h));
-    const e = t(n.plain?.evidence) || prettyValue(n.key_evidence || '');
+    const ev = t(n.plain?.evidence);
+    const e = (ev && typeof ev === 'object' ? ev.summary : ev) || prettyValue(n.key_evidence || '');
     if (id !== curId && e && !/^none recorded/i.test(e))
       panel.append(el('div', { style: 'color:#4a5a6a;margin-top:5px;line-height:1.55' }, e));
   };
@@ -811,11 +815,28 @@ function fieldBlock(k, v, plain) {
   const mkBody = cls => raw.includes('\n')
     ? el('pre', { class: cls, style: 'white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;margin:0' }, raw)
     : el('div', { class: cls }, raw);
-  const plainText = plain ? t(plain) : '';
-  if (!plainText) return el('div', { class: 'field' }, el('div', { class: 'k' }, k), mkBody('v'));
+  const plainVal = plain ? t(plain) : '';
+  if (!plainVal) return el('div', { class: 'field' }, el('div', { class: 'k' }, k), mkBody('v'));
+  // A plain gloss is either a flat string (one atomic sentence -- most fields)
+  // or, when the underlying point genuinely has several distinct parts, a
+  // {summary, points:[{lead,body}]} object: one short lead-in sentence plus a
+  // bullet per part, each with a short bold label. Rendering every multi-part
+  // field as one run-on sentence was the "doesn't read like a human" complaint;
+  // this lets the few fields that truly have N parts show N bullets instead of
+  // forcing them into prose.
+  const isStruct = plainVal && typeof plainVal === 'object';
+  const valueNode = isStruct
+    ? el('div', { class: 'v' },
+        plainVal.summary ? el('div', {}, plainVal.summary) : null,
+        (plainVal.points || []).length
+          ? el('ul', { style: 'margin:6px 0 0;padding-left:18px' },
+              ...plainVal.points.map(p => el('li', { style: 'margin:3px 0' },
+                p.lead ? el('b', {}, p.lead + (LANG === 'zh' ? '：' : ': ')) : null, p.body)))
+          : null)
+    : el('div', { class: 'v' }, plainVal);
   return el('div', { class: 'field' },
     el('div', { class: 'k' }, k),
-    el('div', { class: 'v' }, plainText),
+    valueNode,
     el('details', {}, el('summary', {}, T('raw_toggle')), mkBody('raw')));
 }
 

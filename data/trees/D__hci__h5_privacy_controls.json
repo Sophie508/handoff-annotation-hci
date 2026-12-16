@@ -442,8 +442,30 @@
      "en": "An unexpected snag: text that was only supposed to be ethics-related background turned out to contain a result-like claim as well."
     },
     "evidence": {
-     "zh": "附录A里出现了一条没有特意去找、关于“收到通知后产生的焦虑感”的陈述；另外第4节第4小节里也带有一些关于前期探索性研究的背景说明。",
-     "en": "Appendix A contained an unsolicited statement about anxiety related to receiving notifications; Section 4.4 also included some background rationale from an earlier formative study."
+     "zh": {
+      "points": [
+       {
+        "lead": "意外看到的陈述",
+        "body": "附录A里出现了一条没特意去找的、关于“收到通知后产生的焦虑感”的陈述。"
+       },
+       {
+        "lead": "背景说明也沾边",
+        "body": "第4节第4小节里也带有一些关于前期探索性研究的背景说明。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Unsolicited statement",
+        "body": "Appendix A contained an unsolicited statement about anxiety related to receiving notifications."
+       },
+       {
+        "lead": "Background rationale too",
+        "body": "Section 4.4 also included some background rationale from an earlier formative study."
+       }
+      ]
+     }
     },
     "risk": {
      "zh": "调查者一旦看到了这些内容，就没法“假装没看过”了，这种意外曝光没法撤销。",
@@ -479,16 +501,60 @@
      "en": "An analysis consideration: because each participant does tasks under every condition (a within-subject design), the analysis has to respect the participant-by-task-instance structure; but which specific task maps to which condition isn't clearly pinned down in the paper, so that link may be weakly supported."
     },
     "evidence": {
-     "zh": "论文方法部分写明：14名参与者，3种控制方式×2种使用场景=每人要完成6次任务尝试；具体分到哪个任务、技术顺序如何，都是随机安排的；每次任务后都要填问卷；每次任务限时15分钟。另外，所有量表（包括NASA-TLX工作负荷量表）都统一标注为7点量表，但具体的量表题目怎么表述没有在这里给出。",
-     "en": "The paper's methods section states: 14 participants, 3 control techniques x 2 usage settings = 6 task attempts per participant; which specific task and technique order each participant got was randomized; a questionnaire followed every task; each task was capped at 15 minutes. It also labels every scale (including the NASA-TLX workload scale) as 7-point, but doesn't give the exact wording of the scale items here."
+     "zh": {
+      "points": [
+       {
+        "lead": "设计结构",
+        "body": "14名参与者，3种控制方式×2种使用场景=每人要完成6次任务尝试；分到哪个任务、技术顺序如何都是随机安排，每次任务后填问卷，限时15分钟。"
+       },
+       {
+        "lead": "量表口径不明",
+        "body": "所有量表（包括NASA-TLX工作负荷量表）都统一标注为7点量表，但具体题目怎么表述没有在这里给出。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Design structure",
+        "body": "14 participants, 3 control techniques x 2 usage settings = 6 task attempts per participant; task and technique order randomized, a questionnaire after every task, each capped at 15 minutes."
+       },
+       {
+        "lead": "Scale wording unclear",
+        "body": "Every scale (including NASA-TLX) is labeled 7-point, but the exact item wording isn't given here."
+       }
+      ]
+     }
     },
     "risk": {
      "zh": "目前还拿不到参与者具体分配到了哪个条件、有没有缺失数据、量表题目的具体措辞、工作负荷量表怎么计分，以及具体的操作记录。",
      "en": "There's still no access to the actual participant-to-condition allocation, any missing data, the exact wording of the scale items, how the workload scale is scored, or the raw event records."
     },
     "lessons": {
-     "zh": "“应该有84个任务槽位”只是按设计推算出来的数字，不代表真的收集到了这么多次完整观察。而且不同条件下用的具体任务并不一样，“使用场景”和“具体任务”不能混为一谈。",
-     "en": "The expected 84 task slots is just a number worked out from the design, not a confirmed count of real observations. And the specific tasks differ across conditions, so 'usage setting' and 'the actual task' aren't the same thing."
+     "zh": {
+      "points": [
+       {
+        "lead": "84只是推算数字",
+        "body": "不代表真的收集到了这么多次完整观察。"
+       },
+       {
+        "lead": "任务≠场景",
+        "body": "不同条件下用的具体任务并不一样，“使用场景”和“具体任务”不能混为一谈。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "84 is just a projection",
+        "body": "not a confirmed count of completed observations."
+       },
+       {
+        "lead": "Task ≠ setting",
+        "body": "the specific tasks differ across conditions, so 'usage setting' and 'the actual task' aren't the same thing."
+       }
+      ]
+     }
     }
    }
   },
@@ -702,8 +768,38 @@
      "en": "Conclusion: searching under the name 'PrivWeb' turned up no matching records on these platforms."
     },
     "evidence": {
-     "zh": "按“PrivWeb”这个名字查了 Zenodo 和 OSF，都没找到对应记录。谷歌和必应的结果也用不上——要么是人机验证页面，要么是完全不相关的东西（一个文具品牌、一家快递公司），这只能说明没搜到，不代表数据真的不存在。另外查了两个同名的代码仓库，一个是加密货币相关的素材，一个只是别人的 GitHub 主页设置，都跟这项研究无关。",
-     "en": "Searching under the name 'PrivWeb' on Zenodo and OSF found nothing. Google and Bing weren't useful either — one gave a verification page, the others returned completely unrelated results (a stationery brand, a shipping company) — which just means the search failed, not that the data doesn't exist. Two same-named code repositories were also checked: one held cryptocurrency-related files, the other was just someone else's GitHub profile setup, neither related to this study."
+     "zh": {
+      "points": [
+       {
+        "lead": "Zenodo/OSF 查无",
+        "body": "按“PrivWeb”这个名字查了 Zenodo 和 OSF，都没找到对应记录。"
+       },
+       {
+        "lead": "搜索引擎不可用",
+        "body": "谷歌和必应的结果也用不上——要么是人机验证页面，要么是完全不相关的东西（一个文具品牌、一家快递公司），这只能说明没搜到，不代表数据真的不存在。"
+       },
+       {
+        "lead": "同名仓库无关",
+        "body": "另外查了两个同名的代码仓库，一个是加密货币相关的素材，一个只是别人的 GitHub 主页设置，都跟这项研究无关。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Zenodo/OSF empty",
+        "body": "Searching under the name 'PrivWeb' on Zenodo and OSF found nothing."
+       },
+       {
+        "lead": "Search engines unusable",
+        "body": "Google and Bing weren't useful either — one gave a verification page, the others returned completely unrelated results (a stationery brand, a shipping company) — which just means the search failed, not that the data doesn't exist."
+       },
+       {
+        "lead": "Same-named repos unrelated",
+        "body": "Two same-named code repositories were also checked: one held cryptocurrency-related files, the other was just someone else's GitHub profile setup, neither related to this study."
+       }
+      ]
+     }
     }
    }
   },
@@ -777,16 +873,60 @@
      "en": "The uncertainty: just knowing the name of an instrument isn't enough to reconstruct exactly how this study scored each item or combined them into a total."
     },
     "evidence": {
-     "zh": "方法部分（第5节第2小节）只说所有量表都是7点量表；而NASA官方页面定义的工作负荷量表（TLX）其实有六个不同的子维度，且最终总分是加权算出来的。另外，“隐私保护”这个指标实际上是用四道表述不同的题目来测的：不必要的信息披露、个人信息披露、担忧程度、以及使用意愿。",
-     "en": "The methods section (5.2) just says all scales are 7-point; but the official NASA definition of the TLX workload scale actually breaks it into six separate subscales with a weighted overall score. Separately, 'privacy protection' is actually measured through four differently worded items: unnecessary disclosure, personal disclosure, level of concern, and willingness to use."
+     "zh": {
+      "points": [
+       {
+        "lead": "工作负荷量表",
+        "body": "方法部分只说所有量表都是7点量表；而NASA官方定义的TLX其实有六个子维度，且总分是加权算出来的。"
+       },
+       {
+        "lead": "隐私保护量表",
+        "body": "“隐私保护”这个指标实际上是用四道表述不同的题目来测的：不必要的信息披露、个人信息披露、担忧程度、以及使用意愿。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Workload scale",
+        "body": "The methods section just says all scales are 7-point; but the official TLX definition actually breaks it into six subscales with a weighted overall score."
+       },
+       {
+        "lead": "Privacy scale",
+        "body": "'Privacy protection' is actually measured through four differently worded items: unnecessary disclosure, personal disclosure, level of concern, and willingness to use."
+       }
+      ]
+     }
     },
     "risk": {
      "zh": "具体的量表刻度标签怎么表述、有没有反向计分的题、各子维度怎么加权，以及翻译后的措辞，目前都还不知道。",
      "en": "The exact wording of the scale anchors, whether any items are reverse-scored, how the subscales are weighted, and the translated wording are all still unknown."
     },
     "lessons": {
-     "zh": "除非论文说明了怎么合成评分，不然这几道隐私题应该分开看——“愿不愿意用”跟“实际保护了多少”不是一回事。另外，工作负荷总分不等于“脑力负荷”这一项，“烦躁感”本来就是工作负荷量表里的一项，不能再重复算一次。",
-     "en": "Unless the paper explains how to combine them, these privacy items should be looked at separately — 'willing to use' isn't the same as 'actually protected.' Also, the total workload score isn't the same as the mental-demand item, and frustration is already part of that scale, so it shouldn't be counted twice."
+     "zh": {
+      "points": [
+       {
+        "lead": "隐私题要分开看",
+        "body": "除非论文说明了怎么合成评分，不然这几道隐私题应该分开看——“愿不愿意用”跟“实际保护了多少”不是一回事。"
+       },
+       {
+        "lead": "烦躁感不能重复算",
+        "body": "工作负荷总分不等于“脑力负荷”这一项，“烦躁感”本来就是工作负荷量表里的一项，不能再重复算一次。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Privacy items separate",
+        "body": "Unless the paper explains how to combine them, these privacy items should be looked at separately — 'willing to use' isn't the same as 'actually protected'."
+       },
+       {
+        "lead": "Don't double-count frustration",
+        "body": "The total workload score isn't the same as the mental-demand item, and frustration is already part of that scale, so it shouldn't be counted twice."
+       }
+      ]
+     }
     }
    }
   },
@@ -816,8 +956,30 @@
      "en": "The arithmetic: 19 specific tasks x 3 control techniques x 2 usage settings comes to 114 possible combinations; but the plan only provides 14 participants x 6 attempts each = 84 task slots, meaning at least 30 of those combinations are empty by design."
     },
     "risk": {
-     "zh": "这些数字都是从研究设计上推算出来的，不是已经核实过的真实观察结果；就算是想看更简单的交互效应，也需要拿到真实的分组分配和排序数据来核实。",
-     "en": "These numbers are derived from the design on paper, not verified real observations; even checking for simpler interaction effects would need the actual allocation and ordering data to confirm."
+     "zh": {
+      "points": [
+       {
+        "lead": "数字是推算出来的",
+        "body": "这些都是从研究设计上推算出来的，不是已经核实过的真实观察结果。"
+       },
+       {
+        "lead": "简单交互也要核实",
+        "body": "就算是想看更简单的交互效应，也需要拿到真实的分组分配和排序数据来核实。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Derived, not observed",
+        "body": "These numbers are derived from the design on paper, not verified real observations."
+       },
+       {
+        "lead": "Simpler checks need data too",
+        "body": "Even checking for simpler interaction effects would need the actual allocation and ordering data to confirm."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "写了一个小脚本来做这个组合数量的计算。",
@@ -849,12 +1011,72 @@
      "en": "Summary: the evidence gathered so far is only enough to write a methods-and-data-readiness report -- not yet enough to answer the empirical question of whether the privacy controls actually help."
     },
     "evidence": {
-     "zh": "没能拿到任何参与者的真实观察数据，也没拿到控制功能的实际使用日志；方法部分和NASA官方对工作负荷量表的定义都能找到，但具体的问卷原文和出版社的补充材料没法访问；审核流程自己的测试样例都跑通了，但组合格子数量的限制只是算术上推出来的，不是真实观察。",
-     "en": "No real participant observations or logs of actual control usage were obtained; the methods section and NASA's official definition of the workload scale were found, but the exact questionnaire text and the publisher's supplementary material couldn't be accessed; the auditing pipeline's own test cases all passed, but the cell-count limit mentioned is only an arithmetic derivation, not a real observation."
+     "zh": {
+      "points": [
+       {
+        "lead": "没有真实观察数据",
+        "body": "没能拿到任何参与者的真实观察数据，也没拿到控制功能的实际使用日志。"
+       },
+       {
+        "lead": "部分材料拿不到",
+        "body": "方法部分和NASA官方对工作负荷量表的定义都能找到，但具体的问卷原文和出版社的补充材料没法访问。"
+       },
+       {
+        "lead": "自检通过≠真实限制",
+        "body": "审核流程自己的测试样例都跑通了，但组合格子数量的限制只是算术上推出来的，不是真实观察。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "No real observations",
+        "body": "No real participant observations or logs of actual control usage were obtained."
+       },
+       {
+        "lead": "Some material inaccessible",
+        "body": "The methods section and NASA's official workload-scale definition were found, but the exact questionnaire text and the publisher's supplementary material couldn't be accessed."
+       },
+       {
+        "lead": "Self-tests passed, limit is arithmetic",
+        "body": "The auditing pipeline's own test cases all passed, but the cell-count limit is only an arithmetic derivation, not a real observation."
+       }
+      ]
+     }
     },
     "risk": {
-     "zh": "公开检索能覆盖到的范围本身是不完整的，出版社那边的访问也失败了，另外过程中意外看到的一些结果性内容也已经如实披露。",
-     "en": "The coverage of public search itself is incomplete, access through the publisher failed, and the incidental exposure to some outcome-like content encountered along the way has been disclosed as-is."
+     "zh": {
+      "points": [
+       {
+        "lead": "检索范围不完整",
+        "body": "公开检索能覆盖到的范围本身是不完整的。"
+       },
+       {
+        "lead": "出版社访问失败",
+        "body": "出版社那边的访问也失败了。"
+       },
+       {
+        "lead": "意外内容已披露",
+        "body": "过程中意外看到的一些结果性内容也已经如实披露。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Incomplete search coverage",
+        "body": "The coverage of public search itself is incomplete."
+       },
+       {
+        "lead": "Publisher access failed",
+        "body": "Access through the publisher failed."
+       },
+       {
+        "lead": "Incidental exposure disclosed",
+        "body": "The incidental exposure to some outcome-like content encountered along the way has been disclosed as-is."
+       }
+      ]
+     }
     },
     "lessons": {
      "zh": "教训：只能按“部分完成”来报告，现在还没有足够的依据去说效果的方向、显著性、置信区间、“两者差不多”或者“不同任务结果是否一致”这些结论。",
@@ -915,8 +1137,30 @@
      "en": "A closing check: confirming that the recorded tree structure of the whole research process is internally consistent -- its fields, ordering, parent-child relationships, and terminal nodes all check out."
     },
     "evidence": {
-     "zh": "在写入这个收尾节点之前，先跑通了一次结构校验，没有报错；另外运行信息记录显示：这次任务没有调用任何子模型，也没有提交任何计算任务。",
-     "en": "A structure-validation check was run and passed before this closing node was written; a separate runtime log confirms that this task made zero calls to any subject model and submitted zero compute jobs."
+     "zh": {
+      "points": [
+       {
+        "lead": "结构校验通过",
+        "body": "在写入这个收尾节点之前，先跑通了一次结构校验，没有报错。"
+       },
+       {
+        "lead": "零调用零任务",
+        "body": "运行信息记录显示：这次任务没有调用任何子模型，也没有提交任何计算任务。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Structure check passed",
+        "body": "A structure-validation check was run and passed before this closing node was written."
+       },
+       {
+        "lead": "Zero calls, zero jobs",
+        "body": "A separate runtime log confirms that this task made zero calls to any subject model and submitted zero compute jobs."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "用了一个专门检查树状结构是否合规的校验工具。",

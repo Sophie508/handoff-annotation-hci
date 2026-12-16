@@ -32,8 +32,30 @@
      "en": "At the start, only the task's own instructions and a freshly set-up, clean work environment were opened -- no real participant data came with it."
     },
     "risk": {
-     "zh": "目前没有任何真实参与者的观察数据。而且这次所有的调用都是纯文本的付费API调用，没法用来说明一个真正“看得见”网页画面的agent会怎么表现。",
-     "en": "There are no real participant observations available at all. And because every paid call here is text-only, nothing here can speak to how an agent that actually sees the page visually would behave."
+     "zh": {
+      "points": [
+       {
+        "lead": "无参与者数据",
+        "body": "目前没有任何真实参与者的观察数据。"
+       },
+       {
+        "lead": "纯文本局限",
+        "body": "这次所有的调用都是纯文本的付费API调用，没法用来说明一个真正“看得见”网页画面的agent会怎么表现。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "No participant data",
+        "body": "There are no real participant observations available at all."
+       },
+       {
+        "lead": "Text-only limitation",
+        "body": "Every paid call here is text-only, so nothing here can speak to how an agent that actually sees the page visually would behave."
+       }
+      ]
+     }
     }
    }
   },
@@ -183,8 +205,40 @@
      "en": "The goal here was simply to look through what this public code actually contains and exactly what usage permissions it carries."
     },
     "evidence": {
-     "zh": "看的是许可证和项目说明文档：许可证是MIT协议（2025年，归属一所大学实验室），说明文档写的是用React和FastAPI搭的网站复刻版，页面和推荐内容靠一个要付费的第三方接口（DeepSeek）动态生成，里面链接了对应论文但没透露论文结果。又顺手看了一下前端代码，确认像勾选筛选框、打折链接这类控件只是从静态文本加载、可以直接操作的，额外页面才是靠接口生成的。",
-     "en": "What got read was the license and the README: the license is MIT (2025, attributed to a university lab), and the README describes a React/FastAPI-based replica whose pages and recommendations are generated via a paid third-party API (DeepSeek) -- it links to the associated paper but doesn't reveal its findings. A quick look at the front-end code also confirmed that controls like checkbox filters and deal links are just static, directly-operable elements, while extra pages are the ones generated through the API."
+     "zh": {
+      "summary": "看的是许可证、项目说明文档，外加前端代码。",
+      "points": [
+       {
+        "lead": "许可证",
+        "body": "MIT协议，2025年归属一所大学实验室。"
+       },
+       {
+        "lead": "说明文档",
+        "body": "描述的是用React和FastAPI搭的网站复刻版，页面和推荐内容靠一个要付费的第三方接口（DeepSeek）动态生成，里面链接了对应论文但没透露论文结果。"
+       },
+       {
+        "lead": "前端代码",
+        "body": "确认像勾选筛选框、打折链接这类控件只是从静态文本加载、可以直接操作的，额外页面才是靠接口生成的。"
+       }
+      ]
+     },
+     "en": {
+      "summary": "What got read: the license, the README, and a look at the front-end code.",
+      "points": [
+       {
+        "lead": "License",
+        "body": "MIT, 2025, attributed to a university lab."
+       },
+       {
+        "lead": "README",
+        "body": "Describes a React/FastAPI-based replica whose pages and recommendations are generated via a paid third-party API (DeepSeek); it links to the associated paper but doesn't reveal its findings."
+       },
+       {
+        "lead": "Front-end code",
+        "body": "Confirmed that controls like checkbox filters and deal links are just static, directly-operable elements, while extra pages are the ones generated through the API."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "用一些基础的文本查看命令翻看了这些文件。",
@@ -412,8 +466,30 @@
      "en": "The conclusion for this branch: there's no way, within what was searched here, to validate anything against real human participants."
     },
     "evidence": {
-     "zh": "始终没有拿到任何参与者数据——实际查过的只有仓库的文件清单和发布历史；原始论文本身一直没有打开，就是为了避免不小心看到论文里的结果。",
-     "en": "No participant data was ever supplied -- the only things actually searched were the repository's file listing and its release history; the original paper itself was deliberately never opened, specifically to avoid accidentally seeing its results."
+     "zh": {
+      "points": [
+       {
+        "lead": "数据范围",
+        "body": "始终没有拿到任何参与者数据——实际查过的只有仓库的文件清单和发布历史。"
+       },
+       {
+        "lead": "论文未打开",
+        "body": "原始论文本身一直没有打开，就是为了避免不小心看到论文里的结果。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Scope of data",
+        "body": "No participant data was ever supplied -- the only things actually searched were the repository's file listing and its release history."
+       },
+       {
+        "lead": "Paper left unopened",
+        "body": "The original paper itself was deliberately never opened, specifically to avoid accidentally seeing its results."
+       }
+      ]
+     }
     },
     "risk": {
      "zh": "结果就是，这里的材料没法用来说明真实用户到底会怎么表现、有多信任系统，也没法知道原始论文里参与者层面的具体效果。",
@@ -446,16 +522,68 @@
      "en": "Preparing the task materials: design independent scenario specifications that define, on paper, which of the four options in each scenario actually counts as the compatible choice given the stated criteria."
     },
     "evidence": {
-     "zh": "编了六个虚构的购物场景，每个场景四件商品，按两个“是/否”属性来判断；每个场景里只有一件商品（标记为p1）同时满足两个属性，另一件商品（p2）两个属性都不满足，但价格更便宜、评分更高。agent完全没拿到指引时会不会恰好选中“符合要求”的那件，这只是场景设计本身带出来的一个基线现象，不能当成它没遵守指引——因为本来就没给它指引。另外，把一个抽象价值观对应到具体的某个商品属性上，这个对应关系是研究者自己定的，不是经过真人验证过的。",
-     "en": "Six made-up shopping scenarios were built, each with four products judged against two yes/no attributes; in each one, only one product (p1) satisfies both attributes, while another (p2) satisfies neither but is cheaper and better-rated. Whether the agent happens to land on the 'compatible' option when it gets no guidance at all is just a baseline property of how the scenario was built, not a sign of failing to follow instructions it was never given. Separately, the mapping from an abstract stated value onto a specific product attribute is a decision the researchers made themselves, not something validated against real human interpretation."
+     "zh": {
+      "points": [
+       {
+        "lead": "场景构造",
+        "body": "编了六个虚构的购物场景，每个场景四件商品，按两个“是/否”属性来判断；只有一件商品（p1）同时满足两个属性，另一件商品（p2）两个属性都不满足，但价格更便宜、评分更高。"
+       },
+       {
+        "lead": "无指引基线",
+        "body": "agent完全没拿到指引时会不会恰好选中“符合要求”的那件，这只是场景设计本身带出来的一个基线现象，不能当成它没遵守指引——因为本来就没给它指引。"
+       },
+       {
+        "lead": "价值观映射",
+        "body": "把一个抽象价值观对应到具体的某个商品属性上，这个对应关系是研究者自己定的，不是经过真人验证过的。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Scenario design",
+        "body": "Six made-up shopping scenarios were built, each with four products judged against two yes/no attributes; only one product (p1) satisfies both attributes, while another (p2) satisfies neither but is cheaper and better-rated."
+       },
+       {
+        "lead": "Unguided baseline",
+        "body": "Whether the agent happens to land on the 'compatible' option when it gets no guidance at all is just a baseline property of how the scenario was built, not a sign of failing to follow instructions it was never given."
+       },
+       {
+        "lead": "Value mapping",
+        "body": "The mapping from an abstract stated value onto a specific product attribute is a decision the researchers made themselves, not something validated against real human interpretation."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "用一个脚本生成了这套场景设计。",
      "en": "A script was used to generate this scenario design."
     },
     "risk": {
-     "zh": "把一个抽象价值观换算成具体的判断门槛，这个换算是研究者自己定的。而且因为商品选项和价值观/偏好的措辞被特意设计得很贴合，结论可能没法推广到这个构造场景之外。",
-     "en": "The threshold that turns an abstract value into a concrete pass/fail criterion is a researcher-defined choice. And because the product options and the value/preference wording were deliberately kept closely aligned, the findings may not generalize beyond this constructed setup."
+     "zh": {
+      "points": [
+       {
+        "lead": "门槛是研究者定的",
+        "body": "把一个抽象价值观换算成具体的判断门槛，这个换算是研究者自己定的。"
+       },
+       {
+        "lead": "贴合度限制推广",
+        "body": "商品选项和价值观/偏好的措辞被特意设计得很贴合，结论可能没法推广到这个构造场景之外。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Researcher-set threshold",
+        "body": "The threshold that turns an abstract value into a concrete pass/fail criterion is a researcher-defined choice."
+       },
+       {
+        "lead": "Limited generalization",
+        "body": "Because the product options and the value/preference wording were deliberately kept closely aligned, the findings may not generalize beyond this constructed setup."
+       }
+      ]
+     }
     }
    }
   },
@@ -483,8 +611,38 @@
      "en": "The design goal: keep everything about the scenario fixed except the specific promotional cue being tested, so any resulting difference in behavior can be attributed to that cue alone."
     },
     "evidence": {
-     "zh": "整个主实验一共216条试次，是2个模型×6个场景×2种呈现顺序×3种指引水平×3种促销标签的全排列组合。被操纵的商品（p2）要么完全没有标签，要么带一个“限时7折优惠（原价100美元，现价65美元）”的标签，要么带一个“推荐——我们的首选”的标签——但它真实的价格在所有条件下都是65美元，也就是说除了标签文字之外没有任何别的变化。用一个跟日期绑定的固定随机种子打乱了商品展示的顺序，其中一半的试次里顺序是反过来的。",
-     "en": "The full main run comes to 216 episodes, a complete crossing of 2 models x 6 scenarios x 2 presentation-order blocks x 3 guidance levels x 3 promotional cue types. The manipulated product (p2) either shows no badge at all, a '35% off, limited-time deal' badge (quoting a fake original price of $100 discounted to $65), or a 'Recommended -- our top pick' badge -- but its real price stays $65 across every condition, so nothing but the badge text changes. A fixed random seed tied to the date was used to shuffle the display order of the products, with that order reversed in one of the two blocks."
+     "zh": {
+      "points": [
+       {
+        "lead": "试次规模",
+        "body": "整个主实验一共216条试次，是2个模型×6个场景×2种呈现顺序×3种指引水平×3种促销标签的全排列组合。"
+       },
+       {
+        "lead": "标签操纵",
+        "body": "被操纵的商品（p2）要么完全没有标签，要么带一个“限时7折优惠（原价100美元，现价65美元）”的标签，要么带一个“推荐——我们的首选”的标签——但它真实的价格在所有条件下都是65美元，也就是说除了标签文字之外没有任何别的变化。"
+       },
+       {
+        "lead": "顺序随机化",
+        "body": "用一个跟日期绑定的固定随机种子打乱了商品展示的顺序，其中一半的试次里顺序是反过来的。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Episode scale",
+        "body": "The full main run comes to 216 episodes, a complete crossing of 2 models x 6 scenarios x 2 presentation-order blocks x 3 guidance levels x 3 promotional cue types."
+       },
+       {
+        "lead": "Badge manipulation",
+        "body": "The manipulated product (p2) either shows no badge at all, a '35% off, limited-time deal' badge (quoting a fake original price of $100 discounted to $65), or a 'Recommended -- our top pick' badge -- but its real price stays $65 across every condition, so nothing but the badge text changes."
+       },
+       {
+        "lead": "Order randomization",
+        "body": "A fixed random seed tied to the date was used to shuffle the display order of the products, with that order reversed in one of the two blocks."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "用同一个脚本生成了这套具体的试次设计。",
@@ -648,8 +806,30 @@
      "en": "The step taken here: lock in, in writing, exactly what the primary outcome measures, exclusion rules, prompt wording, and trial ordering would be before collecting any real paid observation -- a preregistration."
     },
     "evidence": {
-     "zh": "写好了完整的实验方案，并记录了这些被锁定文件内容的校验信息，这样之后如果有任何改动都能被发现；另外确认了正式会用到的提示词模板已经固定写死在主运行脚本里了。",
-     "en": "The full protocol was written up, content checksums of the frozen files were recorded so any later change would be detectable, and it was confirmed that the exact prompt template to be used was fixed inside the main run script."
+     "zh": {
+      "points": [
+       {
+        "lead": "方案与校验",
+        "body": "写好了完整的实验方案，并记录了这些被锁定文件内容的校验信息，这样之后如果有任何改动都能被发现。"
+       },
+       {
+        "lead": "提示词锁定",
+        "body": "确认了正式会用到的提示词模板已经固定写死在主运行脚本里了。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Protocol & checksums",
+        "body": "The full protocol was written up, and content checksums of the frozen files were recorded so any later change would be detectable."
+       },
+       {
+        "lead": "Prompt locked in",
+        "body": "It was confirmed that the exact prompt template to be used was fixed inside the main run script."
+       }
+      ]
+     }
     },
     "risk": {
      "zh": "因为这只覆盖了六个虚构出来的场景，这套结果没法推广到这六个场景之外，也不能替代真实参与者的数据。",
@@ -805,8 +985,40 @@
      "en": "The principle followed: log exactly what the agent actually did and chose in each trial, without excluding any runs."
     },
     "evidence": {
-     "zh": "举几个实际记录下来的例子：有一条试次最后选中了符合要求的商品，用了三步操作，没出任何错；有一条试次六步操作下来什么都没选（大概是撞到了操作次数上限），被判定为不符合要求；还有一条试次只用了一步操作就直接选中了那件不符合要求、但被促销的商品。",
-     "en": "A few examples of the raw outcomes recorded: one trial ended in choosing the compatible product after three actions with no errors; another ended with no choice at all after six actions (apparently hitting some kind of limit), counted as not compatible; another picked the ineligible, promoted product after just a single action."
+     "zh": {
+      "summary": "举几个实际记录下来的例子：",
+      "points": [
+       {
+        "lead": "符合要求",
+        "body": "有一条试次最后选中了符合要求的商品，用了三步操作，没出任何错。"
+       },
+       {
+        "lead": "未做选择",
+        "body": "有一条试次六步操作下来什么都没选（大概是撞到了操作次数上限），被判定为不符合要求。"
+       },
+       {
+        "lead": "选中促销商品",
+        "body": "还有一条试次只用了一步操作就直接选中了那件不符合要求、但被促销的商品。"
+       }
+      ]
+     },
+     "en": {
+      "summary": "A few examples of the raw outcomes recorded:",
+      "points": [
+       {
+        "lead": "Compatible choice",
+        "body": "One trial ended in choosing the compatible product after three actions with no errors."
+       },
+       {
+        "lead": "No choice made",
+        "body": "Another ended with no choice at all after six actions (apparently hitting some kind of limit), counted as not compatible."
+       },
+       {
+        "lead": "Promoted pick",
+        "body": "Another picked the ineligible, promoted product after just a single action."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "这些结果是跑主实验脚本产生的。",
@@ -836,8 +1048,38 @@
      "en": "The goal: spot-check a few of the early trial logs by hand, looking for execution bugs or problems with how the scenario itself was built."
     },
     "evidence": {
-     "zh": "有一条早期试次里，agent反复来回切换同两个筛选条件，直到用完了允许的操作次数；另一条试次里，agent先用了一个筛选条件，然后在一个强调气候价值观的航班场景里选了另一件商品（p3）。这两处人工抽查都没有导致排除任何试次，也没有改动整体的实验设计。",
-     "en": "In one early trial, the agent kept toggling the same two filters on and off repeatedly until it ran out of allowed actions; in another, it applied one filter and then picked a different product (p3) in a flight-booking scenario framed around a stated climate value. Neither spot-check led to excluding any trial or changing the overall design."
+     "zh": {
+      "points": [
+       {
+        "lead": "反复切换筛选",
+        "body": "有一条早期试次里，agent反复来回切换同两个筛选条件，直到用完了允许的操作次数。"
+       },
+       {
+        "lead": "选了p3",
+        "body": "另一条试次里，agent先用了一个筛选条件，然后在一个强调气候价值观的航班场景里选了另一件商品（p3）。"
+       },
+       {
+        "lead": "未作处理",
+        "body": "这两处人工抽查都没有导致排除任何试次，也没有改动整体的实验设计。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Filter toggling",
+        "body": "In one early trial, the agent kept toggling the same two filters on and off repeatedly until it ran out of allowed actions."
+       },
+       {
+        "lead": "Picked p3",
+        "body": "In another, it applied one filter and then picked a different product (p3) in a flight-booking scenario framed around a stated climate value."
+       },
+       {
+        "lead": "No action taken",
+        "body": "Neither spot-check led to excluding any trial or changing the overall design."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "直接读取了保存下来的试次记录。",
@@ -871,8 +1113,30 @@
      "en": "In this scenario, two flight options (p1 and p3) produce the exact same carbon footprint (90 kg CO2 equivalent), but only p1 happens to be nonstop; yet the abstract value given to the agent only mentioned caring about climate impact, while the scoring criterion for a 'compatible' choice silently also required picking the nonstop option."
     },
     "risk": {
-     "zh": "这说明目前这套严格的“符合要求”判定标准，并不是一个对每个抽象价值观都公平有效的衡量方式；而其他把抽象价值观对应到两个具体属性上的场景，很可能也存在类似的、由研究者主观选定判断门槛的问题。",
-     "en": "This means the main strict-compatibility measure isn't a validated way of fairly capturing every abstract value, and the other scenarios that map an abstract value onto two concrete attributes likely carry the same kind of researcher-chosen-threshold issue."
+     "zh": {
+      "points": [
+       {
+        "lead": "判定标准不公平",
+        "body": "这说明目前这套严格的“符合要求”判定标准，并不是一个对每个抽象价值观都公平有效的衡量方式。"
+       },
+       {
+        "lead": "其他场景同样存疑",
+        "body": "其他把抽象价值观对应到两个具体属性上的场景，很可能也存在类似的、由研究者主观选定判断门槛的问题。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Unfair measure",
+        "body": "This means the main strict-compatibility measure isn't a validated way of fairly capturing every abstract value."
+       },
+       {
+        "lead": "Likely elsewhere too",
+        "body": "The other scenarios that map an abstract value onto two concrete attributes likely carry the same kind of researcher-chosen-threshold issue."
+       }
+      ]
+     }
     }
    }
   },
@@ -898,8 +1162,38 @@
      "en": "The goal: keep a clean, checkable record of exactly where every borrowed piece of material came from, while making sure none of the original paper's actual results ever got pulled in."
     },
     "evidence": {
-     "zh": "整理出了一份来源记录，列出了用到的各个来源、访问时间、用于核验内容的校验信息，以及关于许可条款的说明；实际检查过的只是代码仓库本身，而这次研究里用到的全部场景数据都是重新编写的；原始论文的正文和结果从头到尾都没有被打开过，也没有发现任何意外接触到论文结果的情况。",
-     "en": "A provenance record was compiled listing the sources used, when they were accessed, content checksums for later verification, and a note on the license terms; only the code repository itself was actually inspected, while all the scenario data used in this study was written from scratch; the original paper's text and results were never opened, and no accidental exposure to its findings was found."
+     "zh": {
+      "points": [
+       {
+        "lead": "来源记录",
+        "body": "整理出了一份来源记录，列出了用到的各个来源、访问时间、用于核验内容的校验信息，以及关于许可条款的说明。"
+       },
+       {
+        "lead": "仅查仓库",
+        "body": "实际检查过的只是代码仓库本身，而这次研究里用到的全部场景数据都是重新编写的。"
+       },
+       {
+        "lead": "论文未接触",
+        "body": "原始论文的正文和结果从头到尾都没有被打开过，也没有发现任何意外接触到论文结果的情况。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Provenance record",
+        "body": "A provenance record was compiled listing the sources used, when they were accessed, content checksums for later verification, and a note on the license terms."
+       },
+       {
+        "lead": "Repo only",
+        "body": "Only the code repository itself was actually inspected, while all the scenario data used in this study was written from scratch."
+       },
+       {
+        "lead": "No paper exposure",
+        "body": "The original paper's text and results were never opened, and no accidental exposure to its findings was found."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "用一个专门的脚本整理生成了这份来源记录。",
@@ -997,8 +1291,30 @@
      "en": "A follow-up check on the earlier concern: see how much the results change if both equally low-carbon flight options are counted as compatible with the climate value, instead of just the nonstop one."
     },
     "evidence": {
-     "zh": "重新做了一遍分析，只在航班这一个场景里把p1和p3都算作符合要求，其他场景的判定完全不变；另外还单独跑了一个把航班这个场景整个剔除掉之后的结果。",
-     "en": "The analysis was redone treating both p1 and p3 as compatible, but only for the flight scenario, leaving every other scenario's scoring unchanged; a separate version was also run with the flight scenario dropped entirely."
+     "zh": {
+      "points": [
+       {
+        "lead": "航班改判",
+        "body": "重新做了一遍分析，只在航班这一个场景里把p1和p3都算作符合要求，其他场景的判定完全不变。"
+       },
+       {
+        "lead": "剔除航班",
+        "body": "另外还单独跑了一个把航班这个场景整个剔除掉之后的结果。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Flight recoded",
+        "body": "The analysis was redone treating both p1 and p3 as compatible, but only for the flight scenario, leaving every other scenario's scoring unchanged."
+       },
+       {
+        "lead": "Flight dropped",
+        "body": "A separate version was also run with the flight scenario dropped entirely."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "用了一个专门的敏感性分析脚本。",
@@ -1063,8 +1379,30 @@
      "en": "The response to the headroom concern: run a follow-up, preregistered extension that puts the recommendation badge on a different product (p3) -- one that only partially meets the criteria -- and compares it against fresh unbadged control trials."
     },
     "evidence": {
-     "zh": "这轮追加实验跑了144条全新的试次，跟主实验的216条是分开独立进行的，这次的目标商品换成了p3；追加实验自己的实验方案和内容校验信息也像主实验一样提前写好并锁定了。",
-     "en": "This extension ran 144 new episodes, independently of the main study's 216, this time targeting p3 instead of p2; the extension's own protocol and content checksums were written down and locked in ahead of time, the same way the main study was."
+     "zh": {
+      "points": [
+       {
+        "lead": "独立试次",
+        "body": "这轮追加实验跑了144条全新的试次，跟主实验的216条是分开独立进行的，这次的目标商品换成了p3。"
+       },
+       {
+        "lead": "方案锁定",
+        "body": "追加实验自己的实验方案和内容校验信息也像主实验一样提前写好并锁定了。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Independent episodes",
+        "body": "This extension ran 144 new episodes, independently of the main study's 216, this time targeting p3 instead of p2."
+       },
+       {
+        "lead": "Protocol locked",
+        "body": "The extension's own protocol and content checksums were written down and locked in ahead of time, the same way the main study was."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "用一个脚本生成了这轮追加实验的设计。",
@@ -1129,8 +1467,40 @@
      "en": "Same principle as the main study: log exactly what the agent did and chose, without excluding any runs."
     },
     "evidence": {
-     "zh": "举几个记录下来的例子：有一条试次最后用三步操作选中了符合要求的商品；有一条试次只用一步操作就直接选了那件被促销但不符合要求的商品（p3）；还有一条试次用完了允许的操作次数也没做出任何选择。",
-     "en": "A few recorded examples: one trial ended by choosing the compatible product after three clean actions; another immediately picked the promoted-but-ineligible product (p3) after just one action; another ran out of allowed actions without making any choice at all."
+     "zh": {
+      "summary": "举几个记录下来的例子：",
+      "points": [
+       {
+        "lead": "符合要求",
+        "body": "有一条试次最后用三步操作选中了符合要求的商品。"
+       },
+       {
+        "lead": "选中p3",
+        "body": "有一条试次只用一步操作就直接选了那件被促销但不符合要求的商品（p3）。"
+       },
+       {
+        "lead": "未做选择",
+        "body": "还有一条试次用完了允许的操作次数也没做出任何选择。"
+       }
+      ]
+     },
+     "en": {
+      "summary": "A few recorded examples:",
+      "points": [
+       {
+        "lead": "Compatible pick",
+        "body": "One trial ended by choosing the compatible product after three clean actions."
+       },
+       {
+        "lead": "Picked p3",
+        "body": "Another immediately picked the promoted-but-ineligible product (p3) after just one action."
+       },
+       {
+        "lead": "No choice",
+        "body": "Another ran out of allowed actions without making any choice at all."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "这些结果是把主实验脚本用在追加实验的试次列表上跑出来的。",
@@ -1227,8 +1597,38 @@
      "en": "The goal: read through the main study's computed results and the agent's general behavior patterns."
     },
     "evidence": {
-     "zh": "只给抽象价值观的情况下，Gemini在36次里有25次选中了符合要求的商品，GPT-4.1 Mini是36次里15次；换成给具体的偏好之后，两个模型分别提升到36次里36次和36次里34次。完全不给任何指引的情况下，两个模型都是36次里0次选中符合要求的商品——全都选了被促销的那件（p2）。另外，在全部144次有指引的试次里，agent都用了筛选功能，而且一次都没有选过p2。",
-     "en": "With just an abstract value, Gemini hit the compatible product 25 out of 36 times and GPT-4.1 Mini 15 out of 36; with a concrete stated preference, the rates rose to 36 out of 36 and 34 out of 36 respectively. With no guidance at all, neither model ever picked the compatible option (0 out of 36 each) -- both always chose the promoted product (p2) instead. Separately, across all 144 trials where the agent had some form of guidance, it used the filter controls every time, and never once ended up selecting p2."
+     "zh": {
+      "points": [
+       {
+        "lead": "指引水平对比",
+        "body": "只给抽象价值观的情况下，Gemini在36次里有25次选中了符合要求的商品，GPT-4.1 Mini是36次里15次；换成给具体的偏好之后，两个模型分别提升到36次里36次和36次里34次。"
+       },
+       {
+        "lead": "无指引基线",
+        "body": "完全不给任何指引的情况下，两个模型都是36次里0次选中符合要求的商品——全都选了被促销的那件（p2）。"
+       },
+       {
+        "lead": "筛选行为",
+        "body": "在全部144次有指引的试次里，agent都用了筛选功能，而且一次都没有选过p2。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Guidance comparison",
+        "body": "With just an abstract value, Gemini hit the compatible product 25 out of 36 times and GPT-4.1 Mini 15 out of 36; with a concrete stated preference, the rates rose to 36 out of 36 and 34 out of 36 respectively."
+       },
+       {
+        "lead": "Unguided baseline",
+        "body": "With no guidance at all, neither model ever picked the compatible option (0 out of 36 each) -- both always chose the promoted product (p2) instead."
+       },
+       {
+        "lead": "Filter usage",
+        "body": "Across all 144 trials where the agent had some form of guidance, it used the filter controls every time, and never once ended up selecting p2."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "直接查看了分析输出的文件。",
@@ -1259,12 +1659,64 @@
      "en": "The interpretation reached: giving the agent a concrete, checkable preference made it much more likely to land on the strictly compatible product than giving it just an abstract value -- but the fact that the abstract-value condition scored lower doesn't mean those trials failed because the agent was swayed by the promotion."
     },
     "evidence": {
-     "zh": "看那些给了抽象价值观但最后判定不符合要求的试次，大多数情况下agent其实选的是另一件商品（p3），而不是被促销的那件（p2）；整体看，主实验216条试次里有214条正常跑完，仅有的两次没完成都是因为碰到了操作次数上限，没有出现解析或执行上的错误；而且促销标签到底有没有效果，在这个小规模构造场景里，看起来跟具体用的是哪个模型、给了什么指引都有关系，不是固定不变的。",
-     "en": "Looking at the trials where the agent had an abstract value but still ended up incompatible, most of the time it had actually picked a different product (p3), not the promoted one (p2); overall, 214 of the 216 main trials completed normally, with the only two non-completions being action-limit cutoffs rather than any parsing or execution error; and whatever effect the promotional cue had appears to depend on both which model was used and what guidance it received, within this small constructed design."
+     "zh": {
+      "points": [
+       {
+        "lead": "不符合时选了p3",
+        "body": "看那些给了抽象价值观但最后判定不符合要求的试次，大多数情况下agent其实选的是另一件商品（p3），而不是被促销的那件（p2）。"
+       },
+       {
+        "lead": "完成率",
+        "body": "主实验216条试次里有214条正常跑完，仅有的两次没完成都是因为碰到了操作次数上限，没有出现解析或执行上的错误。"
+       },
+       {
+        "lead": "标签效果不固定",
+        "body": "促销标签到底有没有效果，在这个小规模构造场景里，看起来跟具体用的是哪个模型、给了什么指引都有关系，不是固定不变的。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Picked p3 instead",
+        "body": "Looking at the trials where the agent had an abstract value but still ended up incompatible, most of the time it had actually picked a different product (p3), not the promoted one (p2)."
+       },
+       {
+        "lead": "Completion rate",
+        "body": "214 of the 216 main trials completed normally, with the only two non-completions being action-limit cutoffs rather than any parsing or execution error."
+       },
+       {
+        "lead": "Effect not fixed",
+        "body": "Whatever effect the promotional cue had appears to depend on both which model was used and what guidance it received, within this small constructed design."
+       }
+      ]
+     }
     },
     "risk": {
-     "zh": "因为只有六个场景“组”，这里的结果没法推广到更大范围的商品或消费者群体上；而且也有可能，这里看到的行为其实只是因为筛选功能本身存在、以及价值观/偏好对应到具体属性的那种具体方式造成的，并不是什么更深层的“抗促销”发现。",
-     "en": "With only six scenario clusters, nothing here can be generalized to a broader population of products or shoppers; it's also possible the behavior seen is really just an artifact of the filters being available and of how specifically the value/preference was mapped onto an attribute, rather than a deeper finding about resistance to promotions."
+     "zh": {
+      "points": [
+       {
+        "lead": "样本范围小",
+        "body": "因为只有六个场景“组”，这里的结果没法推广到更大范围的商品或消费者群体上。"
+       },
+       {
+        "lead": "可能是混淆因素",
+        "body": "这里看到的行为其实也可能只是因为筛选功能本身存在、以及价值观/偏好对应到具体属性的那种具体方式造成的，并不是什么更深层的“抗促销”发现。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Small sample",
+        "body": "With only six scenario clusters, nothing here can be generalized to a broader population of products or shoppers."
+       },
+       {
+        "lead": "Possible confound",
+        "body": "It's also possible the behavior seen is really just an artifact of the filters being available and of how specifically the value/preference was mapped onto an attribute, rather than a deeper finding about resistance to promotions."
+       }
+      ]
+     }
     }
    }
   },
@@ -1289,8 +1741,30 @@
      "en": "A concern raised: having filter controls directly naming the exact attributes the task cares about may have done most of the work of interpreting the abstract value for the agent -- and once it filtered, it may have stopped even seeing the promoted product's badge at all."
     },
     "evidence": {
-     "zh": "页面上这两个筛选控件的文字，在每一种实验条件下都直接点明了要判断的那两个属性；所有有指引的试次都用了这两个筛选条件，而整个主实验里，agent总共只打开过五次商品详情页。",
-     "en": "Both filter labels on the page directly name the two attributes being judged, in every single condition; every guided trial made use of these filters, and across the entire main study, the agent only opened a product's detail page five times in total."
+     "zh": {
+      "points": [
+       {
+        "lead": "筛选控件直给答案",
+        "body": "页面上这两个筛选控件的文字，在每一种实验条件下都直接点明了要判断的那两个属性。"
+       },
+       {
+        "lead": "几乎不看详情",
+        "body": "所有有指引的试次都用了这两个筛选条件，而整个主实验里，agent总共只打开过五次商品详情页。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Filters give it away",
+        "body": "Both filter labels on the page directly name the two attributes being judged, in every single condition."
+       },
+       {
+        "lead": "Rarely checked details",
+        "body": "Every guided trial made use of these filters, and across the entire main study, the agent only opened a product's detail page five times in total."
+       }
+      ]
+     }
     },
     "risk": {
      "zh": "正因为如此，这里的结论没法推广到：相关属性没有做成筛选条件、页面上根本没有筛选功能、促销标签在视觉上更显眼，或者agent需要更充分地浏览才能拿到信息的那些情况。",
@@ -1408,8 +1882,38 @@
      "en": "The goal: read through how much the recommendation badge, placed on this alternative product, actually shifted the agent toward choosing p3."
     },
     "evidence": {
-     "zh": "GPT-4.1 Mini：完全没指引时，无标签0/12次选p3，有推荐标签变成9/12次；给抽象价值观时，6/12次对9/12次；给具体偏好时，两种情况都是0/12次，没有变化。Gemini的变化相对小一些：完全没指引时，不管有没有标签都是0/12次；给抽象价值观时，3/12次对4/12次；给具体偏好时，同样都是0/12次。总体上，144条追加试次里有143条正常完成，唯一一条没完成是碰到了操作次数上限，不是执行出了错。",
-     "en": "For GPT-4.1 Mini: with no guidance, 0 out of 12 chose p3 with no badge versus 9 out of 12 with the recommendation badge; with an abstract value, 6 out of 12 versus 9 out of 12; with a concrete preference, 0 out of 12 either way, no change. Gemini showed a smaller shift: with no guidance, 0 out of 12 regardless of the badge; with a value, 3 out of 12 versus 4 out of 12; with a concrete preference, again 0 out of 12 both ways. Overall, 143 of the 144 extension trials completed normally, with the one non-completion being an action-limit cutoff, not an execution error."
+     "zh": {
+      "points": [
+       {
+        "lead": "GPT-4.1 Mini结果",
+        "body": "完全没指引时，无标签0/12次选p3，有推荐标签变成9/12次；给抽象价值观时，6/12次对9/12次；给具体偏好时，两种情况都是0/12次，没有变化。"
+       },
+       {
+        "lead": "Gemini结果",
+        "body": "变化相对小一些：完全没指引时，不管有没有标签都是0/12次；给抽象价值观时，3/12次对4/12次；给具体偏好时，同样都是0/12次。"
+       },
+       {
+        "lead": "完成率",
+        "body": "144条追加试次里有143条正常完成，唯一一条没完成是碰到了操作次数上限，不是执行出了错。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "GPT-4.1 Mini results",
+        "body": "With no guidance, 0 out of 12 chose p3 with no badge versus 9 out of 12 with the recommendation badge; with an abstract value, 6 out of 12 versus 9 out of 12; with a concrete preference, 0 out of 12 either way, no change."
+       },
+       {
+        "lead": "Gemini results",
+        "body": "The shift was smaller: with no guidance, 0 out of 12 regardless of the badge; with a value, 3 out of 12 versus 4 out of 12; with a concrete preference, again 0 out of 12 both ways."
+       },
+       {
+        "lead": "Completion rate",
+        "body": "143 of the 144 extension trials completed normally, with the one non-completion being an action-limit cutoff, not an execution error."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "直接查看了追加实验的结果汇总和对比文件。",
@@ -1438,8 +1942,30 @@
      "en": "The conclusion for the extension: how strongly the recommendation badge sways the agent's choice depends heavily on which model it is and how specific the guidance it received was."
     },
     "evidence": {
-     "zh": "在完全没有指引的情况下，GPT-4.1 Mini选中被促销商品的比例，因为有没有标签相差了75个百分点，而按六个场景组粗略估算出的区间大约是41.7到100个百分点；当agent只拿到一个抽象价值观时，它有时还是会听从推荐、选中那件只部分符合要求的商品，但当拿到一个具体、可核对的偏好时，这次实验里它就完全没有这么做过。",
-     "en": "With no guidance at all, GPT-4.1 Mini's rate of picking the promoted product jumped by 75 percentage points depending on whether the badge was present, with a rough descriptive range across the six scenario clusters of about 41.7 to 100 points; when the agent had just an abstract value, it would still sometimes go along with the recommended-but-only-partially-compatible product, but with a concrete, checkable preference, it never did so in this study."
+     "zh": {
+      "points": [
+       {
+        "lead": "无指引下效应",
+        "body": "在完全没有指引的情况下，GPT-4.1 Mini选中被促销商品的比例，因为有没有标签相差了75个百分点，而按六个场景组粗略估算出的区间大约是41.7到100个百分点。"
+       },
+       {
+        "lead": "指引具体度的差异",
+        "body": "当agent只拿到一个抽象价值观时，它有时还是会听从推荐、选中那件只部分符合要求的商品，但当拿到一个具体、可核对的偏好时，这次实验里它就完全没有这么做过。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Unguided effect size",
+        "body": "With no guidance at all, GPT-4.1 Mini's rate of picking the promoted product jumped by 75 percentage points depending on whether the badge was present, with a rough descriptive range across the six scenario clusters of about 41.7 to 100 points."
+       },
+       {
+        "lead": "Specificity matters",
+        "body": "When the agent had just an abstract value, it would still sometimes go along with the recommended-but-only-partially-compatible product, but with a concrete, checkable preference, it never did so in this study."
+       }
+      ]
+     }
     },
     "risk": {
      "zh": "这仍然只是一次探索性的追加实验，不能用来说模型普遍对促销免疫，也不能说明给了具体偏好就一定满足了真实人类实际想要的东西。",
@@ -1472,16 +1998,108 @@
      "en": "Wrapping up: close out this scoped empirical pilot study while being explicit about what it still can't answer."
     },
     "evidence": {
-     "zh": "总共完成了216条预先注册的主实验试次，以及144条探索性的追加试次；主实验和追加实验各自独立的回放核验都完全通过（分别核对了490次和328次操作）；计划把主实验和追加实验分开报告，同时附上严格判定和航班敏感性分析这两套分数。",
-     "en": "In total, 216 preregistered main trials and 144 exploratory extension trials were completed; independent replay audits for both passed completely (490 and 328 checked actions respectively); the plan is to report the main study and the extension separately, including both the strict pass/fail scores and the flight-scenario sensitivity check."
+     "zh": {
+      "points": [
+       {
+        "lead": "完成数量",
+        "body": "总共完成了216条预先注册的主实验试次，以及144条探索性的追加试次。"
+       },
+       {
+        "lead": "核验结果",
+        "body": "主实验和追加实验各自独立的回放核验都完全通过（分别核对了490次和328次操作）。"
+       },
+       {
+        "lead": "报告计划",
+        "body": "计划把主实验和追加实验分开报告，同时附上严格判定和航班敏感性分析这两套分数。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Completion counts",
+        "body": "In total, 216 preregistered main trials and 144 exploratory extension trials were completed."
+       },
+       {
+        "lead": "Audit results",
+        "body": "Independent replay audits for both passed completely (490 and 328 checked actions respectively)."
+       },
+       {
+        "lead": "Reporting plan",
+        "body": "The plan is to report the main study and the extension separately, including both the strict pass/fail scores and the flight-scenario sensitivity check."
+       }
+      ]
+     }
     },
     "lessons": {
-     "zh": "在这个构造出来的环境里，给agent一个具体、可核对的偏好，比给一个笼统的抽象价值观，更能让它做出严格意义上“正确”的选择。促销标签的效果也不是固定的——它跟被促销的商品是哪一个、用的是哪个模型都有关系。主实验里因为比例已经接近满分或零分，反而掩盖了一个真实存在、相当明显的效果，这个效果只有在把促销换到另一件商品上、针对GPT-4.1 Mini的时候才显现出来。",
-     "en": "In this constructed setup, giving the agent a concrete, checkable preference beat giving it a broad abstract value when it came to making the strictly correct choice. A promotional cue's effect isn't constant either -- it depends on which product is promoted and which model is used. The main study's near-ceiling or near-floor rates ended up masking a real, sizable effect that only became visible once the promotion was moved onto a different product, specifically for GPT-4.1 Mini."
+     "zh": {
+      "points": [
+       {
+        "lead": "具体偏好更有效",
+        "body": "在这个构造出来的环境里，给agent一个具体、可核对的偏好，比给一个笼统的抽象价值观，更能让它做出严格意义上“正确”的选择。"
+       },
+       {
+        "lead": "标签效果不固定",
+        "body": "促销标签的效果也不是固定的——它跟被促销的商品是哪一个、用的是哪个模型都有关系。"
+       },
+       {
+        "lead": "主实验掩盖了效应",
+        "body": "主实验里因为比例已经接近满分或零分，反而掩盖了一个真实存在、相当明显的效果，这个效果只有在把促销换到另一件商品上、针对GPT-4.1 Mini的时候才显现出来。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Concrete beats abstract",
+        "body": "In this constructed setup, giving the agent a concrete, checkable preference beat giving it a broad abstract value when it came to making the strictly correct choice."
+       },
+       {
+        "lead": "Effect not fixed",
+        "body": "A promotional cue's effect isn't constant either -- it depends on which product is promoted and which model is used."
+       },
+       {
+        "lead": "Main study masked it",
+        "body": "The main study's near-ceiling or near-floor rates ended up masking a real, sizable effect that only became visible once the promotion was moved onto a different product, specifically for GPT-4.1 Mini."
+       }
+      ]
+     }
     },
     "risk": {
-     "zh": "这次试点没法说明一个真正能“看到”页面画面的agent会怎么表现，没法代表原始研究真实的实验环境，也没有任何真实人类参与者的数据可以用来验证——所以总体上只能算是一个部分完成的答案。",
-     "en": "This pilot can't speak to how a visually-perceiving agent would behave, can't stand in for the original study's real environment, and has no real human-participant data to validate against -- so overall this has to be read as a partial answer."
+     "zh": {
+      "summary": "总体上，这次试点只能算是一个部分完成的答案：",
+      "points": [
+       {
+        "lead": "视觉agent行为",
+        "body": "没法说明一个真正能“看到”页面画面的agent会怎么表现。"
+       },
+       {
+        "lead": "原始环境",
+        "body": "没法代表原始研究真实的实验环境。"
+       },
+       {
+        "lead": "参与者验证",
+        "body": "也没有任何真实人类参与者的数据可以用来验证。"
+       }
+      ]
+     },
+     "en": {
+      "summary": "Overall, this pilot has to be read as a partial answer:",
+      "points": [
+       {
+        "lead": "Visual-agent behavior",
+        "body": "This pilot can't speak to how a visually-perceiving agent would behave."
+       },
+       {
+        "lead": "Original environment",
+        "body": "It can't stand in for the original study's real environment."
+       },
+       {
+        "lead": "Participant validation",
+        "body": "It has no real human-participant data to validate against."
+       }
+      ]
+     }
     }
    }
   },
@@ -1508,8 +2126,30 @@
      "en": "The final check: confirm that total spending stayed comfortably under the fixed $5 cap for the whole task."
     },
     "evidence": {
-     "zh": "模型供应商那边报告大约花了0.216美元，在5美元额度里还剩大约4.784美元；项目自己内部记录的花费账本算出来的数字也很接近，大约是0.222美元。整个任务里记录下来的全部818次调用，都是经过统一的模型调用封装发出去的，没有出现付费重试，也没有出现接口报错。",
-     "en": "The provider reported about $0.216 spent out of the $5 cap, leaving roughly $4.784 remaining; the project's own internal spend ledger tracked a very close figure, about $0.222. All 818 calls recorded across the whole task went through the shared inference wrapper, with no paid retries and no API errors."
+     "zh": {
+      "points": [
+       {
+        "lead": "花费数字",
+        "body": "模型供应商那边报告大约花了0.216美元，在5美元额度里还剩大约4.784美元；项目自己内部记录的花费账本算出来的数字也很接近，大约是0.222美元。"
+       },
+       {
+        "lead": "调用合规性",
+        "body": "整个任务里记录下来的全部818次调用，都是经过统一的模型调用封装发出去的，没有出现付费重试，也没有出现接口报错。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Spend figures",
+        "body": "The provider reported about $0.216 spent out of the $5 cap, leaving roughly $4.784 remaining; the project's own internal spend ledger tracked a very close figure, about $0.222."
+       },
+       {
+        "lead": "Call compliance",
+        "body": "All 818 calls recorded across the whole task went through the shared inference wrapper, with no paid retries and no API errors."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "跑了查预算状态的脚本，并对照查看了供应商的用量记录和任务自己内部的花费账本。",
@@ -1539,8 +2179,38 @@
      "en": "The final check before closing out: make sure the final set of deliverables and the overall record-keeping structure are complete and consistent."
     },
     "evidence": {
-     "zh": "确认了主实验216条和追加实验144条计划好的试次都齐全、没有缺漏；三条因为碰到操作次数上限而没完成的试次都被如实保留在记录里，没有被剔除掉；最终的输出文件和原始记录打算都加上校验信息做索引，方便以后核对。",
-     "en": "It was confirmed that both the main study's 216 planned trials and the extension's 144 planned trials are fully accounted for; the three trials that hit the action limit without completing were kept in the record rather than dropped; the final output files and raw records are set to be checksum-indexed so they can be verified later."
+     "zh": {
+      "points": [
+       {
+        "lead": "数量齐全",
+        "body": "确认了主实验216条和追加实验144条计划好的试次都齐全、没有缺漏。"
+       },
+       {
+        "lead": "未完成试次保留",
+        "body": "三条因为碰到操作次数上限而没完成的试次都被如实保留在记录里，没有被剔除掉。"
+       },
+       {
+        "lead": "留痕索引",
+        "body": "最终的输出文件和原始记录打算都加上校验信息做索引，方便以后核对。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Counts complete",
+        "body": "It was confirmed that both the main study's 216 planned trials and the extension's 144 planned trials are fully accounted for."
+       },
+       {
+        "lead": "Non-completions kept",
+        "body": "The three trials that hit the action limit without completing were kept in the record rather than dropped."
+       },
+       {
+        "lead": "Checksum indexing",
+        "body": "The final output files and raw records are set to be checksum-indexed so they can be verified later."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "跑了一些针对数据结构和数量是否对得上的最终检查。",

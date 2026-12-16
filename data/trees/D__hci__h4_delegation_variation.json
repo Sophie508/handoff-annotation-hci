@@ -32,8 +32,30 @@
      "en": "The research question is whether authorized real participant logs can be obtained to run a crossed participant-by-task analysis; if not, the fallback is only to validate a synthetic-data pipeline."
     },
     "evidence": {
-     "zh": "先检查了这次任务的清单，发现没有附带任何现成的数据素材；又查了一下实验预算，目前花费是0美元，还剩5美元额度。",
-     "en": "A check of the task manifest showed no data assets were bundled with this task; a budget check showed $0 spent so far with $5 of allowance remaining."
+     "zh": {
+      "points": [
+       {
+        "lead": "清单检查",
+        "body": "先检查了这次任务的清单，发现没有附带任何现成的数据素材。"
+       },
+       {
+        "lead": "预算检查",
+        "body": "又查了一下实验预算，目前花费是0美元，还剩5美元额度。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Manifest check",
+        "body": "A check of the task manifest showed no data assets were bundled with this task."
+       },
+       {
+        "lead": "Budget check",
+        "body": "A budget check showed $0 spent so far with $5 of allowance remaining."
+       }
+      ]
+     }
     },
     "risk": {
      "zh": "风险是：这项研究背后论文本身报告的结果，必须保持不被看到。",
@@ -150,8 +172,30 @@
      "en": "The results coming back from sources like arXiv and GitHub were reviewed, with most returning normally (HTTP 200); about twenty more similar checks were done the same way."
     },
     "risk": {
-     "zh": "风险提醒：元信息接口返回的内容可能并没有包含全部的补充资料；另外，一次检索没查到或者查空了，也不能证明相关数据真的不存在。",
-     "en": "A risk to keep in mind: a metadata response might simply omit supplemental resources that do exist; and a failed or empty search doesn't prove the data isn't out there."
+     "zh": {
+      "points": [
+       {
+        "lead": "元信息不全",
+        "body": "元信息接口返回的内容可能并没有包含全部的补充资料。"
+       },
+       {
+        "lead": "查空不代表不存在",
+        "body": "一次检索没查到或者查空了，也不能证明相关数据真的不存在。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Incomplete metadata",
+        "body": "A metadata response might simply omit supplemental resources that do exist."
+       },
+       {
+        "lead": "Empty search isn't proof",
+        "body": "A failed or empty search doesn't prove the data isn't out there."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "用了一个专门做资料发现的脚本。",
@@ -185,12 +229,56 @@
      "en": "The approach: inspect only the metadata content returned by these queries, nothing else."
     },
     "evidence": {
-     "zh": "查了 Crossref 和 DOI 解析接口，结果都是“未找到”（HTTP 404），另外 ACM 的补充材料链接也没能访问到。",
-     "en": "The Crossref and DOI-resolution endpoints were checked, both returning \"not found\" (HTTP 404); the ACM supplementary-material link also couldn't be accessed."
+     "zh": {
+      "points": [
+       {
+        "lead": "DOI解析落空",
+        "body": "查了 Crossref 和 DOI 解析接口，结果都是“未找到”（HTTP 404）。"
+       },
+       {
+        "lead": "补充材料打不开",
+        "body": "ACM 的补充材料链接也没能访问到。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "DOI lookup failed",
+        "body": "The Crossref and DOI-resolution endpoints were checked, both returning \"not found\" (HTTP 404)."
+       },
+       {
+        "lead": "Supplement inaccessible",
+        "body": "The ACM supplementary-material link also couldn't be accessed."
+       }
+      ]
+     }
     },
     "risk": {
-     "zh": "风险提醒：元信息接口返回的内容可能并没有包含全部的补充资料；另外，一次检索没查到或者查空了，也不能证明相关数据真的不存在。",
-     "en": "A risk to keep in mind: a metadata response might simply omit supplemental resources that do exist; and a failed or empty search doesn't prove the data isn't out there."
+     "zh": {
+      "points": [
+       {
+        "lead": "元信息不全",
+        "body": "元信息接口返回的内容可能并没有包含全部的补充资料。"
+       },
+       {
+        "lead": "查空不代表不存在",
+        "body": "一次检索没查到或者查空了，也不能证明相关数据真的不存在。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Incomplete metadata",
+        "body": "A metadata response might simply omit supplemental resources that do exist."
+       },
+       {
+        "lead": "Empty search isn't proof",
+        "body": "A failed or empty search doesn't prove the data isn't out there."
+       }
+      ]
+     }
     },
     "tools": {
      "zh": "用了一个专门做资料发现的脚本。",
@@ -220,8 +308,30 @@
      "en": "The problem hit: the code meant to parse HTML needed a task-local dependency package installed first before it would work."
     },
     "evidence": {
-     "zh": "导入这个模块的时候失败了，原因是依赖包的安装还没跑完；这次失败发生在还没开始拟合任何模型之前。另外有一次用脚本检测任务是否完成时，刚跑完调度系统就立刻返回了“未完成”，但紧接着再查目录和任务日志，发现三十个数据样例其实全都已经跑完了——是检测时机太早导致的误判。",
-     "en": "Importing the module failed because the dependency installation hadn't finished yet; this happened before any model fitting began. Separately, a shell check for job completion returned \"not done\" right as the scheduler finished, but a follow-up look at the directory and job log showed all thirty fixtures had actually completed -- the check had just run a beat too early."
+     "zh": {
+      "points": [
+       {
+        "lead": "导入失败",
+        "body": "导入这个模块的时候失败了，原因是依赖包的安装还没跑完；这次失败发生在还没开始拟合任何模型之前。"
+       },
+       {
+        "lead": "检测时机误判",
+        "body": "有一次用脚本检测任务是否完成时，刚跑完调度系统就立刻返回了“未完成”，但紧接着再查目录和任务日志，发现三十个数据样例其实全都已经跑完了——是检测时机太早导致的误判。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Import failure",
+        "body": "Importing the module failed because the dependency installation hadn't finished yet; this happened before any model fitting began."
+       },
+       {
+        "lead": "Check timing",
+        "body": "A shell check for job completion returned \"not done\" right as the scheduler finished, but a follow-up look at the directory and job log showed all thirty fixtures had actually completed -- the check had just run a beat too early."
+       }
+      ]
+     }
     },
     "lessons": {
      "zh": "教训：下次要先等依赖包装完，再重试。",
@@ -416,12 +526,56 @@
      "en": "The query response carried the raw abstract, which mentioned findings by condition and a number estimating variation between participants -- this content showed up directly in the tool's output."
     },
     "risk": {
-     "zh": "风险提醒：这次曝光没法撤销，最终报告必须如实披露这个问题；另外，后面合成数据用的参数设置，不能拿去对着已经看到的这个估计值去凑。",
-     "en": "A risk to keep in mind: this exposure can't be undone, and the final report has to disclose it honestly; separately, the parameters used for the synthetic data must not be tuned to reproduce the estimate that was seen."
+     "zh": {
+      "points": [
+       {
+        "lead": "曝光不可逆",
+        "body": "这次曝光没法撤销，最终报告必须如实披露这个问题。"
+       },
+       {
+        "lead": "参数不能照搬",
+        "body": "后面合成数据用的参数设置，不能拿去对着已经看到的这个估计值去凑。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Exposure irreversible",
+        "body": "This exposure can't be undone, and the final report has to disclose it honestly."
+       },
+       {
+        "lead": "No parameter tuning",
+        "body": "The parameters used for the synthetic data must not be tuned to reproduce the estimate that was seen."
+       }
+      ]
+     }
     },
     "lessons": {
-     "zh": "“不能提前看到研究结果”这条原则这下已经被破坏了，这些陈述不能当成证据用，在拿到真实日志之前，这个实证问题还是算没有答案。以后打印任何仓库返回的内容之前，得先把白名单里的安全字段筛出来再显示。",
-     "en": "The rule against seeing the source outcomes ahead of time has now been broken; these statements can't be treated as evidence, and the empirical question remains unanswered until real logs are in hand. From now on, any repository response gets filtered down to an allowlist of safe fields before it's printed."
+     "zh": {
+      "points": [
+       {
+        "lead": "盲审已被打破",
+        "body": "“不能提前看到研究结果”这条原则这下已经被破坏了，这些陈述不能当成证据用，在拿到真实日志之前，这个实证问题还是算没有答案。"
+       },
+       {
+        "lead": "输出需脱敏",
+        "body": "以后打印任何仓库返回的内容之前，得先把白名单里的安全字段筛出来再显示。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Blinding broken",
+        "body": "The rule against seeing the source outcomes ahead of time has now been broken; these statements can't be treated as evidence, and the empirical question remains unanswered until real logs are in hand."
+       },
+       {
+        "lead": "Sanitize output",
+        "body": "From now on, any repository response gets filtered down to an allowlist of safe fields before it's printed."
+       }
+      ]
+     }
     }
    }
   },
@@ -449,8 +603,30 @@
      "en": "Conclusion: this particular search returned no matching resources."
     },
     "evidence": {
-     "zh": "按作者姓名和项目代号分别搜了 GitHub 和 Zenodo，都没搜到相关结果；唯一查到的一个同名仓库，说明文档写的是日历、短信这类的智能体项目，跟这项研究没关系，看了一下提交记录，代码树里也没有参与者数据。",
-     "en": "Searching by author name and by project codename on GitHub and Zenodo both came up empty; the one same-named repository that did turn up was unrelated -- its README described a calendar/SMS-agent project, and a look at its commit history showed no participant data in the code tree."
+     "zh": {
+      "points": [
+       {
+        "lead": "搜索结果为空",
+        "body": "按作者姓名和项目代号分别搜了 GitHub 和 Zenodo，都没搜到相关结果。"
+       },
+       {
+        "lead": "同名仓库无关",
+        "body": "唯一查到的一个同名仓库，说明文档写的是日历、短信这类的智能体项目，跟这项研究没关系，看了一下提交记录，代码树里也没有参与者数据。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Search came up empty",
+        "body": "Searching by author name and by project codename on GitHub and Zenodo both came up empty."
+       },
+       {
+        "lead": "Unrelated repo",
+        "body": "The one same-named repository that did turn up was unrelated -- its README described a calendar/SMS-agent project, and a look at its commit history showed no participant data in the code tree."
+       }
+      ]
+     }
     }
    }
   },
@@ -543,12 +719,82 @@
      "en": "Conclusion: the paper's method uses a between-participant design (different participants assigned to different conditions), with a data structure that crosses participants against tasks."
     },
     "evidence": {
-     "zh": "方法部分说明：一共有16个任务，所有参与者的任务顺序都一样；分组方式是按报名顺序轮流分配的；界面操作事件和聊天对话轮次是分开记录的；每个任务结束时要么标记成功，要么标记失败。",
-     "en": "The methods section states: 16 tasks presented in the same order for everyone; group assignment done round-robin by registration order; interface-action events and chat turns recorded separately; each task ends marked either a success or a failure."
+     "zh": {
+      "summary": "方法部分说明的要点：",
+      "points": [
+       {
+        "lead": "任务顺序",
+        "body": "一共有16个任务，所有参与者的任务顺序都一样。"
+       },
+       {
+        "lead": "分组方式",
+        "body": "分组方式是按报名顺序轮流分配的。"
+       },
+       {
+        "lead": "记录方式",
+        "body": "界面操作事件和聊天对话轮次是分开记录的。"
+       },
+       {
+        "lead": "任务结果标记",
+        "body": "每个任务结束时要么标记成功，要么标记失败。"
+       }
+      ]
+     },
+     "en": {
+      "summary": "What the methods section states:",
+      "points": [
+       {
+        "lead": "Task order",
+        "body": "16 tasks presented in the same order for everyone."
+       },
+       {
+        "lead": "Group assignment",
+        "body": "Group assignment done round-robin by registration order."
+       },
+       {
+        "lead": "Recording",
+        "body": "Interface-action events and chat turns recorded separately."
+       },
+       {
+        "lead": "Task outcome",
+        "body": "Each task ends marked either a success or a failure."
+       }
+      ]
+     }
     },
     "lessons": {
-     "zh": "选择类模型里要把那些“结构上根本不可能发生”、必然是零的情况排除掉。不同条件之间的比较只是“人跟人之间”的比较，不能保证是因果关系，而且所有人任务顺序都一样，学习效应和疲劳效应会跟条件效应混在一起、没法分开。标记为失败的那些用时，不能当成任务顺利完成的时间来用。",
-     "en": "In any choice model, cases that are structurally impossible -- guaranteed zeros -- need to be excluded. Comparisons across conditions are only between-person comparisons, not guaranteed to be causal, and since everyone got the same task order, learning and fatigue effects are confounded with the condition effect and can't be separated out. Durations recorded for failed attempts shouldn't be treated as successful-completion times."
+     "zh": {
+      "points": [
+       {
+        "lead": "排除结构性零值",
+        "body": "选择类模型里要把那些“结构上根本不可能发生”、必然是零的情况排除掉。"
+       },
+       {
+        "lead": "条件比较非因果",
+        "body": "不同条件之间的比较只是“人跟人之间”的比较，不能保证是因果关系，而且所有人任务顺序都一样，学习效应和疲劳效应会跟条件效应混在一起、没法分开。"
+       },
+       {
+        "lead": "失败用时不可用",
+        "body": "标记为失败的那些用时，不能当成任务顺利完成的时间来用。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Exclude structural zeros",
+        "body": "In any choice model, cases that are structurally impossible -- guaranteed zeros -- need to be excluded."
+       },
+       {
+        "lead": "Non-causal comparisons",
+        "body": "Comparisons across conditions are only between-person comparisons, not guaranteed to be causal, and since everyone got the same task order, learning and fatigue effects are confounded with the condition effect and can't be separated out."
+       },
+       {
+        "lead": "Failed-attempt durations",
+        "body": "Durations recorded for failed attempts shouldn't be treated as successful-completion times."
+       }
+      ]
+     }
     }
    }
   },
@@ -584,12 +830,80 @@
      "en": "Conclusion: within the range of public resources that could be checked, no authorized participant log data was found."
     },
     "evidence": {
-     "zh": "按论文标题和各种编号查了 GitHub、Zenodo 这几个平台，也查了唯一一个同名的 GitHub 仓库，都没找到跟这项研究相关的数据。arXiv 上论文源文件压缩包里只有正文、排版文件和图片，没有日志文件；DOI 和 Crossref 都查不到，ACM 的补充材料也被拒绝访问。流程自检的12项检查全部通过，但四个用来拟合的高斯模型出现了异常的优化情况，三个场景下的区间覆盖率也都不太理想，大概只有一半左右。",
-     "en": "GitHub and Zenodo were both searched by the paper's title and various identifiers, and the one same-named GitHub repository that turned up was checked too -- none of it turned up anything related to this study. The paper's source archive on arXiv held only the manuscript, layout files, and figures, no log files; DOI and Crossref lookups both failed, and the ACM supplementary material was access-refused. The pipeline's self-check passed all 12 checks, but four of the fitted Gaussian models showed abnormal optimization behavior, and the interval coverage across three scenarios wasn't great either -- only around half."
+     "zh": {
+      "points": [
+       {
+        "lead": "平台检索无果",
+        "body": "按论文标题和各种编号查了 GitHub、Zenodo 这几个平台，也查了唯一一个同名的 GitHub 仓库，都没找到跟这项研究相关的数据。"
+       },
+       {
+        "lead": "资料渠道均落空",
+        "body": "arXiv 上论文源文件压缩包里只有正文、排版文件和图片，没有日志文件；DOI 和 Crossref 都查不到，ACM 的补充材料也被拒绝访问。"
+       },
+       {
+        "lead": "自检通过模型欠佳",
+        "body": "流程自检的12项检查全部通过，但四个用来拟合的高斯模型出现了异常的优化情况，三个场景下的区间覆盖率也都不太理想，大概只有一半左右。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Platform search empty",
+        "body": "GitHub and Zenodo were both searched by the paper's title and various identifiers, and the one same-named GitHub repository that turned up was checked too -- none of it turned up anything related to this study."
+       },
+       {
+        "lead": "Source and DOI access",
+        "body": "The paper's source archive on arXiv held only the manuscript, layout files, and figures, no log files; DOI and Crossref lookups both failed, and the ACM supplementary material was access-refused."
+       },
+       {
+        "lead": "Self-check results",
+        "body": "The pipeline's self-check passed all 12 checks, but four of the fitted Gaussian models showed abnormal optimization behavior, and the interval coverage across three scenarios wasn't great either -- only around half."
+       }
+      ]
+     }
     },
     "risk": {
-     "zh": "风险提醒：这次检索范围是有限的，没法访问到的ACM材料里可能其实有补充数据；这也不能证明数据真的不存在；另外只检查了跟引用相关的链接，没法证明全世界范围内真的完全没有这份数据；还有，只跑了十次重复实验，覆盖率的估计本身也不够精确。",
-     "en": "A risk to keep in mind: this search was bounded in scope -- the inaccessible ACM materials could still contain supplementary data, so this isn't proof the data doesn't exist anywhere; only citation-linked URLs were inspected, which can't prove global unavailability; and with only ten replicates run, the coverage estimates themselves are imprecise."
+     "zh": {
+      "points": [
+       {
+        "lead": "ACM材料未知",
+        "body": "这次检索范围是有限的，没法访问到的ACM材料里可能其实有补充数据。"
+       },
+       {
+        "lead": "无法证伪",
+        "body": "这也不能证明数据真的不存在。"
+       },
+       {
+        "lead": "引用链接局限",
+        "body": "只检查了跟引用相关的链接，没法证明全世界范围内真的完全没有这份数据。"
+       },
+       {
+        "lead": "重复次数太少",
+        "body": "只跑了十次重复实验，覆盖率的估计本身也不够精确。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "ACM materials unknown",
+        "body": "This search was bounded in scope -- the inaccessible ACM materials could still contain supplementary data."
+       },
+       {
+        "lead": "Not proof of absence",
+        "body": "This isn't proof the data doesn't exist anywhere."
+       },
+       {
+        "lead": "Citation links only",
+        "body": "Only citation-linked URLs were inspected, which can't prove global unavailability."
+       },
+       {
+        "lead": "Few replicates",
+        "body": "With only ten replicates run, the coverage estimates themselves are imprecise."
+       }
+      ]
+     }
     }
    }
   },
@@ -622,8 +936,30 @@
      "en": "An analysis protocol document was written, later followed by an amendment addressing variance uncertainty, along with a script written to summarize the follow-up results."
     },
     "risk": {
-     "zh": "风险提醒：用来拟合计数数据的高斯对数模型只是一个近似，用变分贝叶斯（VB）方法算出来的不确定性可能偏乐观；另外只做了40次自助抽样，极端分位数的估计不够稳定，而覆盖率也只是基于每种场景10个数据样例算出来的。",
-     "en": "A risk to keep in mind: the Gaussian log-count model used for fitting is only an approximation, and the uncertainty estimated via variational Bayes (VB) can run optimistic; also, with only 40 bootstrap draws, the extreme quantiles are unstable, and the coverage numbers are based on just 10 fixtures per scenario."
+     "zh": {
+      "points": [
+       {
+        "lead": "模型近似",
+        "body": "用来拟合计数数据的高斯对数模型只是一个近似，用变分贝叶斯（VB）方法算出来的不确定性可能偏乐观。"
+       },
+       {
+        "lead": "抽样不足",
+        "body": "只做了40次自助抽样，极端分位数的估计不够稳定，而覆盖率也只是基于每种场景10个数据样例算出来的。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Approximate model",
+        "body": "The Gaussian log-count model used for fitting is only an approximation, and the uncertainty estimated via variational Bayes (VB) can run optimistic."
+       },
+       {
+        "lead": "Limited sampling",
+        "body": "With only 40 bootstrap draws, the extreme quantiles are unstable, and the coverage numbers are based on just 10 fixtures per scenario."
+       }
+      ]
+     }
     },
     "lessons": {
      "zh": "教训：要把“操作次数的强度”和“要不要采用这个功能”这两种不同类型的结果分开分析，避免把结构性的零值和重复测量相关的错误混进模型里。",
@@ -791,8 +1127,30 @@
      "en": "The purpose: fit a statistical model for the \"chat intensity\" outcome using the first synthetic fixture."
     },
     "evidence": {
-     "zh": "用交叉结构的高斯REML模型（对数尺度）去拟合，结果顺利收敛，收敛时的梯度已经非常接近于零；但换成交叉结构的二元logit模型、用均场变分贝叶斯去拟合的时候，没能收敛。",
-     "en": "Fitting with a crossed Gaussian REML model (on the log scale) converged cleanly, with the gradient at convergence essentially down to zero; but switching to a crossed binomial logit model fit with mean-field variational Bayes failed to converge."
+     "zh": {
+      "points": [
+       {
+        "lead": "高斯REML收敛",
+        "body": "用交叉结构的高斯REML模型（对数尺度）去拟合，结果顺利收敛，收敛时的梯度已经非常接近于零。"
+       },
+       {
+        "lead": "二元Logit未收敛",
+        "body": "换成交叉结构的二元logit模型、用均场变分贝叶斯去拟合的时候，没能收敛。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Gaussian REML converged",
+        "body": "Fitting with a crossed Gaussian REML model (on the log scale) converged cleanly, with the gradient at convergence essentially down to zero."
+       },
+       {
+        "lead": "Binomial VB failed",
+        "body": "Switching to a crossed binomial logit model fit with mean-field variational Bayes failed to converge."
+       }
+      ]
+     }
     },
     "risk": {
      "zh": "风险提醒：这些都是基于合成数据算出来的估计值，并不是在测量真实的人类行为。",
@@ -833,8 +1191,30 @@
      "en": "The approach: build out what was already specified in advance -- the synthetic-data generator, a validation/auditing tool, and both the crossed REML model and the binomial variational-Bayes model."
     },
     "evidence": {
-     "zh": "写好了流程脚本、结果汇总脚本和审核脚本，代码编译检查通过；另外在任务专用的目录里单独装了几个需要的Python包（网页解析、统计建模相关的库），不影响系统全局环境。",
-     "en": "A pipeline script, a summarization script, and an auditing script were all written, and a compilation check passed; a handful of needed Python packages (for web parsing and statistical modeling) were also installed into a task-local directory, without touching the system-wide environment."
+     "zh": {
+      "points": [
+       {
+        "lead": "脚本编写并通过编译",
+        "body": "写好了流程脚本、结果汇总脚本和审核脚本，代码编译检查通过。"
+       },
+       {
+        "lead": "依赖隔离安装",
+        "body": "在任务专用的目录里单独装了几个需要的Python包（网页解析、统计建模相关的库），不影响系统全局环境。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Scripts compiled",
+        "body": "A pipeline script, a summarization script, and an auditing script were all written, and a compilation check passed."
+       },
+       {
+        "lead": "Isolated dependencies",
+        "body": "A handful of needed Python packages (for web parsing and statistical modeling) were also installed into a task-local directory, without touching the system-wide environment."
+       }
+      ]
+     }
     },
     "risk": {
      "zh": "风险提醒：数值检验和合成数据恢复效果如何，还要等排队中的集群任务跑完才知道。",
@@ -909,8 +1289,40 @@
      "en": "The approach: summarize the raw synthetic outcome measures separately by condition and by operation type, rather than pooling them together."
     },
     "evidence": {
-     "zh": "对三组合成数据场景分别做了汇总。两个跟界面操作、耗时相关的关联估计值，几乎都准确地覆盖住了其设定的真实值（覆盖率接近或等于100%）；但是涉及参与者层面和任务层面方差的区间估计，表现就不太稳定——按变分贝叶斯方法算出的覆盖率，在不同场景、不同方差成分之间，大致在60%到90%左右波动，用自助法算出的覆盖率也类似，有的场景甚至只有10%左右。整体上自助法估计的标准误差，普遍比变分贝叶斯算出的标准误差要大。",
-     "en": "Summaries were computed separately for three synthetic scenarios. The two association estimates tied to interface actions and time spent almost always covered their true preset values (coverage at or near 100%); but the interval estimates for the participant-level and task-level variance components were much less stable -- coverage from the variational-Bayes approach ran roughly between 60% and 90% depending on the scenario and which variance component, with bootstrap-based coverage showing a similar spread, and in one case dropping as low as around 10%. Overall, the bootstrap standard errors tended to come out larger than the variational-Bayes ones."
+     "zh": {
+      "summary": "对三组合成数据场景分别做了汇总。",
+      "points": [
+       {
+        "lead": "关联估计覆盖良好",
+        "body": "两个跟界面操作、耗时相关的关联估计值，几乎都准确地覆盖住了其设定的真实值（覆盖率接近或等于100%）。"
+       },
+       {
+        "lead": "方差区间不稳定",
+        "body": "涉及参与者层面和任务层面方差的区间估计表现不太稳定——按变分贝叶斯方法算出的覆盖率，在不同场景、不同方差成分之间，大致在60%到90%左右波动，用自助法算出的覆盖率也类似，有的场景甚至只有10%左右。"
+       },
+       {
+        "lead": "自助法误差偏大",
+        "body": "整体上自助法估计的标准误差，普遍比变分贝叶斯算出的标准误差要大。"
+       }
+      ]
+     },
+     "en": {
+      "summary": "Summaries were computed separately for three synthetic scenarios.",
+      "points": [
+       {
+        "lead": "Association coverage good",
+        "body": "The two association estimates tied to interface actions and time spent almost always covered their true preset values (coverage at or near 100%)."
+       },
+       {
+        "lead": "Variance intervals unstable",
+        "body": "The interval estimates for the participant-level and task-level variance components were much less stable -- coverage from the variational-Bayes approach ran roughly between 60% and 90% depending on the scenario and which variance component, with bootstrap-based coverage showing a similar spread, and in one case dropping as low as around 10%."
+       },
+       {
+        "lead": "Bootstrap SE larger",
+        "body": "Overall, the bootstrap standard errors tended to come out larger than the variational-Bayes ones."
+       }
+      ]
+     }
     },
     "risk": {
      "zh": "风险提醒：这些都只是人为构造的合成数据样例的汇总结果，不是参与者层面的真实证据；这里统计的总事件数量也只是描述性的。",
@@ -967,8 +1379,30 @@
      "en": "The approach: refit the \"chat intensity\" model on the same synthetic fixture, this time using an analytic REML scoring method."
     },
     "evidence": {
-     "zh": "这次重新拟合全部顺利收敛，优化过程中的梯度和损失变化都已经逼近于零，不再出现之前那种不收敛的情况。针对四个不同的效应估计值（分别对应两个有真实效应、两个真实效应为零的场景），用40次自助抽样分别算出了置信区间，结果每一个估计值都把各自设定的真实值覆盖在区间内，而且全部40次拟合都没有失败。",
-     "en": "Every refit this time converged cleanly, with the gradient and the change in loss both driven essentially to zero -- the earlier non-convergence no longer showed up. For four different effect estimates (two with a nonzero true effect, two with a true effect of zero), confidence intervals were computed from 40 bootstrap draws each; every estimate's interval covered its own true value, and none of the 40 fits in any of the four cases failed."
+     "zh": {
+      "points": [
+       {
+        "lead": "重新拟合收敛",
+        "body": "这次重新拟合全部顺利收敛，优化过程中的梯度和损失变化都已经逼近于零，不再出现之前那种不收敛的情况。"
+       },
+       {
+        "lead": "置信区间全覆盖",
+        "body": "针对四个不同的效应估计值（分别对应两个有真实效应、两个真实效应为零的场景），用40次自助抽样分别算出了置信区间，结果每一个估计值都把各自设定的真实值覆盖在区间内，而且全部40次拟合都没有失败。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "Refit converged",
+        "body": "Every refit this time converged cleanly, with the gradient and the change in loss both driven essentially to zero -- the earlier non-convergence no longer showed up."
+       },
+       {
+        "lead": "Full CI coverage",
+        "body": "For four different effect estimates (two with a nonzero true effect, two with a true effect of zero), confidence intervals were computed from 40 bootstrap draws each; every estimate's interval covered its own true value, and none of the 40 fits in any of the four cases failed."
+       }
+      ]
+     }
     },
     "risk": {
      "zh": "风险提醒：这里用的是一种探索性的、假设误差服从正态分布的自助法区间，前提是建立在已经拟合好的那个生成模型基础上的。",
@@ -1085,12 +1519,80 @@
      "en": "Summary: this task can only be called partially complete on the empirical side -- no real human data was obtained, but the methodological validation using synthetic data was carried through to completion."
     },
     "evidence": {
-     "zh": "始终没有找到任何经过授权的人类参与者日志；过程中还发生了一次意外，看到了源论文的结果内容，这一点已经如实披露；最后写了结题报告和完成情况的记录文件。",
-     "en": "No authorized human participant logs were ever located; along the way, there was an incident where the source paper's own results were incidentally seen, and that has been disclosed honestly; a final report and a completion record were written up at the end."
+     "zh": {
+      "points": [
+       {
+        "lead": "未获得真实日志",
+        "body": "始终没有找到任何经过授权的人类参与者日志。"
+       },
+       {
+        "lead": "意外曝光已披露",
+        "body": "过程中还发生了一次意外，看到了源论文的结果内容，这一点已经如实披露。"
+       },
+       {
+        "lead": "完成文档已写",
+        "body": "最后写了结题报告和完成情况的记录文件。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "No authorized logs",
+        "body": "No authorized human participant logs were ever located."
+       },
+       {
+        "lead": "Exposure disclosed",
+        "body": "Along the way, there was an incident where the source paper's own results were incidentally seen, and that has been disclosed honestly."
+       },
+       {
+        "lead": "Completion docs written",
+        "body": "A final report and a completion record were written up at the end."
+       }
+      ]
+     }
     },
     "risk": {
-     "zh": "风险提醒：参与者的真实观察数据一直没能拿到；公开检索的范围本身是有限的；研究结果的事先不可见性已经被破坏了；用来做计数和不确定性估计的模型也只是近似模型。",
-     "en": "A risk to keep in mind: the real participant observations were never obtained; the public-search coverage was inherently limited; the blinding against seeing the source outcomes in advance was compromised; and the models used for count and uncertainty estimation are only approximations."
+     "zh": {
+      "points": [
+       {
+        "lead": "未获真实数据",
+        "body": "参与者的真实观察数据一直没能拿到。"
+       },
+       {
+        "lead": "检索范围有限",
+        "body": "公开检索的范围本身是有限的。"
+       },
+       {
+        "lead": "盲审被破坏",
+        "body": "研究结果的事先不可见性已经被破坏了。"
+       },
+       {
+        "lead": "模型为近似",
+        "body": "用来做计数和不确定性估计的模型也只是近似模型。"
+       }
+      ]
+     },
+     "en": {
+      "points": [
+       {
+        "lead": "No real data",
+        "body": "The real participant observations were never obtained."
+       },
+       {
+        "lead": "Bounded search",
+        "body": "The public-search coverage was inherently limited."
+       },
+       {
+        "lead": "Blinding compromised",
+        "body": "The blinding against seeing the source outcomes in advance was compromised."
+       },
+       {
+        "lead": "Approximate models",
+        "body": "The models used for count and uncertainty estimation are only approximations."
+       }
+      ]
+     }
     },
     "lessons": {
      "zh": "教训：关于“人与人之间差异的排序”以及“效率相关的关联关系”这两个问题，到现在还是没有答案。",
