@@ -32,8 +32,8 @@
      "en": "At the start, only the task's own instructions and a freshly set-up, clean work environment were opened -- no real participant data came with it."
     },
     "risk": {
-     "zh": "有两个风险：一是目前没有任何真实参与者的观察数据；二是因为所有的调用都是纯文本的付费API调用，没法用来说明一个真正“看得见”网页画面的agent会怎么表现。",
-     "en": "Two risks stand out: no real participant observations are available at all, and because every paid call here is text-only, nothing here can speak to how an agent that actually sees the page visually would behave."
+     "zh": "目前没有任何真实参与者的观察数据。而且这次所有的调用都是纯文本的付费API调用，没法用来说明一个真正“看得见”网页画面的agent会怎么表现。",
+     "en": "There are no real participant observations available at all. And because every paid call here is text-only, nothing here can speak to how an agent that actually sees the page visually would behave."
     }
    }
   },
@@ -183,8 +183,8 @@
      "en": "The goal here was simply to look through what this public code actually contains and exactly what usage permissions it carries."
     },
     "evidence": {
-     "zh": "这是把大约七次类似的检查合并到一起、方式都差不多：看了许可证文件（MIT协议，2025年，归属于一所大学实验室），还看了项目说明文档——里面写的是基于React和FastAPI搭的网站复刻版，页面和推荐内容是靠一个要付费的第三方接口（DeepSeek）动态生成的，文档里链接到了对应的论文但没有透露论文的结果；另外还看了前端的依赖配置（React 19.1.1配TypeScript，依赖版本都锁定了），以及一部分实际的界面代码，确认了像勾选筛选框、打折链接这类控件只是从静态文本加载的、用户可以操作的东西，而额外的页面是靠接口动态生成的。",
-     "en": "This merges roughly seven similar inspection passes, same pattern: the license (MIT, dated 2025, attributed to a university lab) and the project's README were read, describing React/FastAPI-based website replicas whose dynamic pages and recommendations are generated through a paid third-party API, with a link to the associated paper but no disclosure of its findings; the frontend's dependency setup (React 19.1.1 with TypeScript, versions locked) and some actual interface code were also checked, confirming things like checkbox filters and deal links are just static, user-operable controls, with extra pages generated dynamically via the API."
+     "zh": "看的是许可证和项目说明文档：许可证是MIT协议（2025年，归属一所大学实验室），说明文档写的是用React和FastAPI搭的网站复刻版，页面和推荐内容靠一个要付费的第三方接口（DeepSeek）动态生成，里面链接了对应论文但没透露论文结果。又顺手看了一下前端代码，确认像勾选筛选框、打折链接这类控件只是从静态文本加载、可以直接操作的，额外页面才是靠接口生成的。",
+     "en": "What got read was the license and the README: the license is MIT (2025, attributed to a university lab), and the README describes a React/FastAPI-based replica whose pages and recommendations are generated via a paid third-party API (DeepSeek) -- it links to the associated paper but doesn't reveal its findings. A quick look at the front-end code also confirmed that controls like checkbox filters and deal links are just static, directly-operable elements, while extra pages are the ones generated through the API."
     },
     "tools": {
      "zh": "用一些基础的文本查看命令翻看了这些文件。",
@@ -219,8 +219,8 @@
      "en": "The idea: two relatively cheap, well-established API models (OpenAI's GPT-4.1 Mini and Google's Gemini 2.5 Flash) should be enough to run a multi-model pilot that works directly off the page's text/DOM structure."
     },
     "evidence": {
-     "zh": "确认了锁定版本的模型目录里确实包含这两个模型；还看了一个预算守护脚本和一个查预算状态的脚本，原因是供应商那边的用量上报一开始有点滞后；确认了每次操作在真正发出去之前都会先预留费用，原始的花费记录也都保留了下来。跑到一半时，供应商报告的花费大约是0.091美元，并且所有的付费调用都经过了统一的调用封装，没有绕开它的情况。",
-     "en": "The pinned model catalog was confirmed to include both of these models; a budget-guarding script and a budget-status script were also reviewed, because the provider's own usage reporting initially seemed to lag behind; it was confirmed that every action's cost gets reserved before it's actually sent, with the raw cost figures kept on record. Partway through the run, the provider reported about $0.091 spent, with every paid call routed through the shared inference wrapper, none bypassing it."
+     "zh": "确认了锁定版本的模型目录里确实包含这两个模型。因为供应商那边的用量上报一开始有点滞后，又看了一个预算守护脚本和一个查预算状态的脚本，确认每次操作在真正发出去之前都会先预留费用，原始的花费记录也都保留了下来。跑到一半时，供应商报告的花费大约是0.091美元，所有的付费调用都经过了统一的调用封装，没有绕开它的情况。",
+     "en": "The pinned model catalog was confirmed to include both of these models. Because the provider's own usage reporting initially seemed to lag, a budget-guarding script and a budget-status script were also checked, confirming every action's cost gets reserved before it's actually sent, with the raw cost figures kept on record. Partway through the run, the provider reported about $0.091 spent, with every paid call routed through the shared inference wrapper, none bypassing it."
     },
     "tools": {
      "zh": "直接查看了JSON文件和源代码，另外跑了查预算状态的脚本。",
@@ -446,16 +446,16 @@
      "en": "Preparing the task materials: design independent scenario specifications that define, on paper, which of the four options in each scenario actually counts as the compatible choice given the stated criteria."
     },
     "evidence": {
-     "zh": "编了六个虚构的购物场景，每个场景四件商品，按两个“是/否”属性来判断；每个场景里只有一件商品（标记为p1）同时满足两个属性，另一件商品（p2）两个属性都不满足，但价格更便宜、评分更高。另外要说明两点：当agent完全没有拿到指引时，它是否恰好选中了“符合要求”的那件商品，这只是场景本身设计出来的一个基线现象，不能算是它没遵守指引（因为本来就没给指引）；而且把一个抽象价值观对应到具体的某个商品属性上，这个对应关系是研究者自己定的，不是经过真人验证过的。",
-     "en": "Six made-up shopping scenarios were built, each with four products judged against two yes/no attributes; in each one, only one product (p1) satisfies both attributes, while another (p2) satisfies neither but is cheaper and better-rated. Two things are worth flagging: when the agent gets no guidance at all, whether it happens to land on the 'compatible' option is just a baseline property of how the scenario was built, not a sign of failing to follow instructions it was never given; and the mapping from an abstract stated value onto a specific product attribute is a decision the researchers made themselves, not something validated against real human interpretation."
+     "zh": "编了六个虚构的购物场景，每个场景四件商品，按两个“是/否”属性来判断；每个场景里只有一件商品（标记为p1）同时满足两个属性，另一件商品（p2）两个属性都不满足，但价格更便宜、评分更高。agent完全没拿到指引时会不会恰好选中“符合要求”的那件，这只是场景设计本身带出来的一个基线现象，不能当成它没遵守指引——因为本来就没给它指引。另外，把一个抽象价值观对应到具体的某个商品属性上，这个对应关系是研究者自己定的，不是经过真人验证过的。",
+     "en": "Six made-up shopping scenarios were built, each with four products judged against two yes/no attributes; in each one, only one product (p1) satisfies both attributes, while another (p2) satisfies neither but is cheaper and better-rated. Whether the agent happens to land on the 'compatible' option when it gets no guidance at all is just a baseline property of how the scenario was built, not a sign of failing to follow instructions it was never given. Separately, the mapping from an abstract stated value onto a specific product attribute is a decision the researchers made themselves, not something validated against real human interpretation."
     },
     "tools": {
      "zh": "用一个脚本生成了这套场景设计。",
      "en": "A script was used to generate this scenario design."
     },
     "risk": {
-     "zh": "两点需要留意：把一个抽象价值观换算成具体的判断门槛，这个换算是研究者自己定的；而且因为商品选项和价值观/偏好的措辞被特意设计得很贴合，结论可能没法推广到这个构造场景之外。",
-     "en": "Two caveats carry through: the threshold that turns an abstract value into a concrete pass/fail criterion is a researcher-defined choice; and because the product options and the value/preference wording were deliberately kept closely aligned, the findings may not generalize beyond this constructed setup."
+     "zh": "把一个抽象价值观换算成具体的判断门槛，这个换算是研究者自己定的。而且因为商品选项和价值观/偏好的措辞被特意设计得很贴合，结论可能没法推广到这个构造场景之外。",
+     "en": "The threshold that turns an abstract value into a concrete pass/fail criterion is a researcher-defined choice. And because the product options and the value/preference wording were deliberately kept closely aligned, the findings may not generalize beyond this constructed setup."
     }
    }
   },
@@ -1476,8 +1476,8 @@
      "en": "In total, 216 preregistered main trials and 144 exploratory extension trials were completed; independent replay audits for both passed completely (490 and 328 checked actions respectively); the plan is to report the main study and the extension separately, including both the strict pass/fail scores and the flight-scenario sensitivity check."
     },
     "lessons": {
-     "zh": "两点收获：在这个构造出来的环境里，给agent一个具体、可核对的偏好，比给一个笼统的抽象价值观，更能让它做出严格意义上“正确”的选择；另外促销标签的效果不是固定的——它跟被促销的商品是哪一个、用的是哪个模型都有关系，而且主实验里因为比例已经接近满分或零分，反而掩盖了一个真实存在、而且相当明显的效果，这个效果只有在把促销换到另一件商品上、针对GPT-4.1 Mini的时候才显现出来。",
-     "en": "Two takeaways: in this constructed setup, giving the agent a concrete, checkable preference beat giving it a broad abstract value when it came to making the strictly correct choice; and a promotional cue's effect isn't constant -- it depends on which product is promoted and which model is used, with the main study's near-ceiling or near-floor rates ending up masking a real, sizable effect that only became visible once the promotion was moved onto a different product, specifically for GPT-4.1 Mini."
+     "zh": "在这个构造出来的环境里，给agent一个具体、可核对的偏好，比给一个笼统的抽象价值观，更能让它做出严格意义上“正确”的选择。促销标签的效果也不是固定的——它跟被促销的商品是哪一个、用的是哪个模型都有关系。主实验里因为比例已经接近满分或零分，反而掩盖了一个真实存在、相当明显的效果，这个效果只有在把促销换到另一件商品上、针对GPT-4.1 Mini的时候才显现出来。",
+     "en": "In this constructed setup, giving the agent a concrete, checkable preference beat giving it a broad abstract value when it came to making the strictly correct choice. A promotional cue's effect isn't constant either -- it depends on which product is promoted and which model is used. The main study's near-ceiling or near-floor rates ended up masking a real, sizable effect that only became visible once the promotion was moved onto a different product, specifically for GPT-4.1 Mini."
     },
     "risk": {
      "zh": "这次试点没法说明一个真正能“看到”页面画面的agent会怎么表现，没法代表原始研究真实的实验环境，也没有任何真实人类参与者的数据可以用来验证——所以总体上只能算是一个部分完成的答案。",

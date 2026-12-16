@@ -32,16 +32,16 @@
      "en": "The research question is whether giving users actionable privacy controls (things they can actively operate, like toggles or prompts) affects privacy protection, user frustration, and workload differently depending on the task."
     },
     "evidence": {
-     "zh": "一开始检查了任务说明，发现这次任务本身没有附带任何真实参与者的数据；另外查了一下实验预算，目前花费是0美元，还剩5美元额度。",
-     "en": "A first check of the task instructions showed that no real participant data came bundled with this task. A budget check also showed $0 spent so far, with $5 of allowance remaining."
+     "zh": "先看了任务说明，这次没有真参与者的数据。又查了一下预算，还没花，剩 5 美元。",
+     "en": "The task instructions were checked first — no real participant data this time. A budget check showed nothing spent yet, $5 remaining."
     },
     "risk": {
      "zh": "风险是：这项研究里参与者的真实观察数据，可能没有办法从公开渠道拿到。",
      "en": "The risk is that the actual participant observations for this study might not be obtainable through public channels."
     },
     "tools": {
-     "zh": "查看了任务说明文件和任务素材清单，还用了一个查询预算余额的脚本。",
-     "en": "The task instructions and the task asset list were reviewed, along with a script that checks the remaining budget."
+     "zh": "看了任务说明和素材清单，还查了一下预算余额。",
+     "en": "The task instructions and asset list were reviewed, and the remaining budget was checked."
     }
    }
   },
@@ -181,16 +181,16 @@
    ],
    "plain": {
     "hyp": {
-     "zh": "设想：这类公开可查的资料来源（论文数据库、代码托管平台、学术检索接口等）可能会透露研究的元信息，或者关联的数据。",
-     "en": "The idea here: these publicly queryable sources (paper databases, code-hosting platforms, academic search endpoints) might reveal study metadata or linked data."
+     "zh": "设想：论文数据库、代码托管网站这类公开渠道，可能会透露一些研究背景信息或相关数据。",
+     "en": "The idea: public places like paper databases and code-hosting sites might reveal some background info or related data about the study."
     },
     "evidence": {
-     "zh": "依次查询了论文在 arXiv 上的摘要页、Crossref 的文献元数据接口、GitHub 的仓库搜索、Zenodo 和 OSF 这两个数据托管平台、ACM 数字图书馆的论文页面及其补充材料下载，以及几个通用搜索引擎，一共检查了二十多个类似的候选来源，方式都差不多。",
-     "en": "The paper's abstract page on arXiv, Crossref's metadata lookup, a GitHub repository search, the Zenodo and OSF data-hosting platforms, the ACM Digital Library's paper page and its supplementary-material download, and a couple of general search engines were all checked in turn -- more than twenty similar candidate sources in total, all queried the same way."
+     "zh": "试了二十多个能公开查到论文资料的地方，比如 arXiv、GitHub 和几个学术数据库。每次都只是看一眼页面内容，没有下载或修改任何东西。",
+     "en": "More than twenty public places that might have info on the paper were tried — things like arXiv, GitHub, and a few academic databases. Each time was just a look at the page, nothing downloaded or changed."
     },
     "tools": {
-     "zh": "用网络请求工具发起了只读的查询和搜索请求，没有发布任何内容，也没有碰账户相关的操作。",
-     "en": "A web-request tool was used to send read-only queries and searches; nothing was published and no account-related actions were taken."
+     "zh": "只发了只读的查询请求，没有发布任何内容，也没碰账户相关的操作。",
+     "en": "Only read-only queries were sent — nothing was published, and no account-related action was taken."
     }
    }
   },
@@ -226,16 +226,16 @@
      "en": "The idea: the pages and endpoint responses already fetched can be used to support further discovery."
     },
     "evidence": {
-     "zh": "逐个访问了 arXiv 摘要页、Crossref、GitHub 搜索、Zenodo、OSF、ACM 论文页及其补充材料链接等十几个来源，大多数都成功返回了内容（ACM 的几个链接被拒绝访问，返回了403），每次访问都记录了访问时间和内容校验信息，确保抓到的内容可以核实、不被篡改。",
-     "en": "Over a dozen sources -- the arXiv abstract page, Crossref, a GitHub search, Zenodo, OSF, the ACM paper page and its supplementary-material links -- were fetched one by one; most returned content successfully (a few of the ACM links were refused with a 403), and each fetch recorded when it happened plus a content checksum, so the retrieved content could later be verified as unaltered."
+     "zh": "把上一步列出的十几个来源都打开看了一遍，大多数都能正常打开，只有几个链接被拒绝访问。每次打开都记了时间和一个校验码，方便以后确认内容没被改过。",
+     "en": "The dozen or so sources from the last step were all opened. Most loaded fine, though a few links were refused. Each was logged with a timestamp and a checksum, so the content can later be confirmed unchanged."
     },
     "risk": {
-     "zh": "抓下来的原始网页内容里可能包含了研究结果本身，所以展示的时候只挑选跟研究方法、元信息相关的部分，避免提前看到或泄露实际的研究结论。",
-     "en": "The raw fetched pages might contain the study's actual outcomes, so only the metadata- and methods-related parts are surfaced, to avoid prematurely seeing or exposing the real findings."
+     "zh": "抓下来的网页原文可能藏着研究结果，所以只挑方法和背景信息展示，不提前看结论。",
+     "en": "The raw fetched pages might contain the study's actual findings, so only methods- and background-related parts are shown — the conclusions aren't looked at early."
     },
     "tools": {
-     "zh": "用网络请求工具和命令行的网页抓取工具分别访问了这些来源。",
-     "en": "A web-request tool and a command-line page-fetching tool were used to access these sources."
+     "zh": "用了网络请求工具，还有一个抓取网页的命令行工具。",
+     "en": "A web-request tool was used, along with a command-line page-fetching tool."
     }
    }
   },
@@ -273,12 +273,12 @@
      "en": "The idea: starting from the paper's title, author list, and linked code repository can point toward more targeted next steps for discovery."
     },
     "evidence": {
-     "zh": "确认了论文标题（一种能感知内容、保护隐私的网页浏览智能体隐私保护方案）和完整的作者名单，并整理出了从 Crossref、GitHub、Zenodo、OSF、搜索引擎、arXiv 源文件、DataCite 等十几个不同来源各自提取出的元信息记录。",
-     "en": "The paper's title (about a content-aware privacy-protection scheme for web-browsing agents) and full author list were confirmed, and metadata records extracted from more than a dozen different sources -- Crossref, GitHub, Zenodo, OSF, search engines, the arXiv source files, DataCite, and others -- were organized."
+     "zh": "确认了论文标题和完整作者名单。又从十几个不同网站（比如 Crossref、GitHub、Zenodo、DataCite）各自提取出一份背景信息记录。",
+     "en": "The paper's title and full author list were confirmed. Background-info records were also pulled from about a dozen different sites — Crossref, GitHub, Zenodo, DataCite, and others."
     },
     "tools": {
-     "zh": "用网页解析工具提取元信息和链接，始终只挑元信息和链接，摘要和具体研究结果一律不展示；遇到一个解析器不支持 XML 时换成了 Python 自带的解析工具；另外还专门读取了一个官方说明页面的段落和链接。",
-     "en": "A web-parsing tool was used to pull out metadata and links -- always restricted to metadata and links, with abstracts and result snippets deliberately left out; when one parser didn't support XML, Python's own built-in parser was used instead; a separate official reference page's paragraphs and links were also extracted."
+     "zh": "只提取网页里的背景信息和链接，摘要和具体结果一律不看。中途一个工具不支持某种格式，换了个自带的工具接着做。",
+     "en": "Only background info and links were pulled from each page — abstracts and actual results were never looked at. One tool didn't support a format partway through, so a built-in alternative was swapped in."
     }
    }
   },
@@ -487,8 +487,8 @@
      "en": "There's still no access to the actual participant-to-condition allocation, any missing data, the exact wording of the scale items, how the workload scale is scored, or the raw event records."
     },
     "lessons": {
-     "zh": "教训一：“应该有84个任务槽位”只是按设计算出来的理论数字，不等于真的收集到了这么多次完整观察。教训二：不同条件下用的具体任务是不一样的，“使用场景”和“具体任务”这两件事不能混为一谈。",
-     "en": "Lesson one: the expected 84 task slots is just a number derived from the design on paper, not a confirmed count of completed observations. Lesson two: the specific tasks differ across conditions, so 'usage setting' and 'the specific task' shouldn't be conflated."
+     "zh": "“应该有84个任务槽位”只是按设计推算出来的数字，不代表真的收集到了这么多次完整观察。而且不同条件下用的具体任务并不一样，“使用场景”和“具体任务”不能混为一谈。",
+     "en": "The expected 84 task slots is just a number worked out from the design, not a confirmed count of real observations. And the specific tasks differ across conditions, so 'usage setting' and 'the actual task' aren't the same thing."
     }
    }
   },
@@ -702,8 +702,8 @@
      "en": "Conclusion: searching under the name 'PrivWeb' turned up no matching records on these platforms."
     },
     "evidence": {
-     "zh": "在 Zenodo 按关键词搜索、OSF 按标题筛选都没有查到对应记录；谷歌返回的是人机验证/重试页面，没法当成有效搜索结果，必应返回的是跟一个文具品牌完全不相关的结果，必应的另一个检索渠道（RSS）返回的是跟一家快递公司不相关的结果——这些都是检索本身没找到，而不能证明数据真的不存在；还查了一个同名的代码仓库快照，内容是加密货币相关的网站素材，跟这项研究无关；另一个同名仓库只是别人的 GitHub 个人主页配置，也无关；按“隐私”加作者姓名搜索仓库同样没有结果；另外还做了约十几次类似的检索，方式相同，结果都是没找到。",
-     "en": "Searching Zenodo by keyword and filtering OSF by title both returned nothing; Google returned a verification/retry page that can't count as a usable search result, Bing returned results tied to an unrelated stationery brand, and Bing's RSS channel returned results tied to an unrelated shipping company -- all of these are search failures, not proof that the data doesn't exist; a same-named code-repository snapshot was checked and turned out to contain cryptocurrency-website assets unrelated to this study; another same-named repository was just someone's personal GitHub profile configuration, also unrelated; searching repositories for 'privacy' plus the author's name likewise returned nothing; roughly another dozen similar searches were run the same way, all with no results."
+     "zh": "按“PrivWeb”这个名字查了 Zenodo 和 OSF，都没找到对应记录。谷歌和必应的结果也用不上——要么是人机验证页面，要么是完全不相关的东西（一个文具品牌、一家快递公司），这只能说明没搜到，不代表数据真的不存在。另外查了两个同名的代码仓库，一个是加密货币相关的素材，一个只是别人的 GitHub 主页设置，都跟这项研究无关。",
+     "en": "Searching under the name 'PrivWeb' on Zenodo and OSF found nothing. Google and Bing weren't useful either — one gave a verification page, the others returned completely unrelated results (a stationery brand, a shipping company) — which just means the search failed, not that the data doesn't exist. Two same-named code repositories were also checked: one held cryptocurrency-related files, the other was just someone else's GitHub profile setup, neither related to this study."
     }
    }
   },
@@ -721,12 +721,12 @@
    "tools_called": "",
    "plain": {
     "hyp": {
-     "zh": "源文件压缩包里只有论文正文、参考文献、排版用的样式文件和图片，没有看到单独的参与者数据表、操作日志、测量工具或者补充材料；图片本身的内容（可能包含结果图表）没有去查看。",
-     "en": "The source archive only contains the manuscript text, bibliography, layout/style files, and figures -- no separate participant data tables, logs, instruments, or supplementary files were found; the content of the figures themselves (which might include result charts) wasn't inspected."
+     "zh": "结论：源文件压缩包里没有单独的参与者数据、操作日志或测量工具文件。",
+     "en": "Conclusion: the source archive doesn't contain any separate participant data, logs, or instrument files."
     },
     "evidence": {
-     "zh": "源文件压缩包里只有论文正文、参考文献、排版用的样式文件和图片，没有看到单独的参与者数据表、操作日志、测量工具或者补充材料；图片本身的内容（可能包含结果图表）没有去查看。",
-     "en": "The source archive only contains the manuscript text, bibliography, layout/style files, and figures -- no separate participant data tables, logs, instruments, or supplementary files were found; the content of the figures themselves (which might include result charts) wasn't inspected."
+     "zh": "压缩包里只有论文正文、参考文献和排版样式文件，还有一些图片。图片本身有没有藏着结果图表，没有去看。",
+     "en": "The archive only has the manuscript text, references, and layout/style files, plus some figures. Whether the figures themselves hide result charts wasn't checked."
     }
    }
   },
@@ -785,8 +785,8 @@
      "en": "The exact wording of the scale anchors, whether any items are reverse-scored, how the subscales are weighted, and the translated wording are all still unknown."
     },
     "lessons": {
-     "zh": "教训一：除非论文给出了合理的合成评分方法，否则这几道隐私相关的题目应该分开来看——“愿不愿意用”跟“实际保护程度”不是一回事。教训二：工作负荷总分不等于“脑力负荷”这一项，“烦躁感”本来就已经是工作负荷量表里的一个子维度，不能重复算。",
-     "en": "Lesson one: unless the paper supplies a justified way to combine them, these privacy-related items should be analyzed separately -- willingness to use isn't the same thing as actual protection. Lesson two: the total workload score isn't the same as the 'mental demand' subscale, and frustration is already one of the workload scale's own subscales, so it shouldn't be double-counted."
+     "zh": "除非论文说明了怎么合成评分，不然这几道隐私题应该分开看——“愿不愿意用”跟“实际保护了多少”不是一回事。另外，工作负荷总分不等于“脑力负荷”这一项，“烦躁感”本来就是工作负荷量表里的一项，不能再重复算一次。",
+     "en": "Unless the paper explains how to combine them, these privacy items should be looked at separately — 'willing to use' isn't the same as 'actually protected.' Also, the total workload score isn't the same as the mental-demand item, and frustration is already part of that scale, so it shouldn't be counted twice."
     }
    }
   },

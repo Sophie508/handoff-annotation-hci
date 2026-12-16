@@ -33,8 +33,8 @@
      "en": "The task started with a ready-made list of materials that already included the arXiv number and the DOI for the paper under study as starting points, but no actual participant data file was attached. A budget check also showed $0 spent so far, with $5 of allowance remaining."
     },
     "risk": {
-     "zh": "风险有两条：一是这项研究的参与者数据可能根本拿不到；二是不能去读那篇论文里报告的具体研究结果，得避免被结果本身“剧透”。",
-     "en": "Two risks: first, the study's actual participant data might not be obtainable at all; second, the paper's own reported findings shouldn't be read, to avoid being 'spoiled' by the results themselves."
+     "zh": "风险是：这项研究的参与者数据可能根本拿不到。另外，不能去读那篇论文里报告的具体研究结果，得避免被结果本身“剧透”。",
+     "en": "The risk: the study's actual participant data might not be obtainable at all. On top of that, the paper's own reported findings shouldn't be read, to avoid being 'spoiled' by the results themselves."
     }
    }
   },
@@ -94,8 +94,8 @@
      "en": "The idea: look for publicly available, legitimately accessible methods descriptions or data to support the research."
     },
     "evidence": {
-     "zh": "依次访问了论文在arXiv上的网页版全文和摘要页、论文对应的正式出版方链接（被拒绝访问）、GitHub的仓库搜索接口（用论文标题和作者名分别搜了一次，都没有命中任何仓库）、Crossref的文献元数据查询（拿到了标题和一个指向出版社PDF的链接）、一个网页搜索引擎的只读查询，以及Zenodo数据托管平台的检索接口，一共做了二十来次类似的只读访问，方式都差不多。",
-     "en": "The paper's HTML full text and abstract page on arXiv, its official publisher link (access was refused), a GitHub repository search run once for the paper's title and once for the author's name (neither turned up any matching repository), a Crossref metadata lookup (which returned the title and a link to the publisher's PDF), a read-only web-search-engine query, and the Zenodo data-hosting platform's search endpoint were all checked in turn -- around twenty similar read-only accesses in total, all done the same way."
+     "zh": "试了二十来个能公开查到的地方，比如论文在arXiv上的全文页和Crossref的文献元数据查询，每次都只是只读地看一眼返回内容，没有下载或修改任何东西。出版方的正式链接被拒绝访问，GitHub按标题和作者名搜了一轮也没命中任何仓库。",
+     "en": "Around twenty public sources were checked this way, including the paper's full-text page on arXiv and a Crossref metadata lookup, each time just reading what came back read-only, without downloading or changing anything. The publisher's official link refused access, and a GitHub search by title and author turned up no matching repository."
     },
     "risk": {
      "zh": "风险：抓取下来的原始网页内容是留着做存档用的，但里面可能包含研究结果的正文，这部分绝对不能去读。",
@@ -273,8 +273,8 @@
      "en": "The goal: use search to try to find publicly available participant data, or task materials that could actually be run."
     },
     "evidence": {
-     "zh": "用论文标题、DOI编号、论文标识号，以及作者姓名分别拼成了好几条搜索语句，在一个通用搜索引擎上查了四次，都没有找到任何跟标题相关的结果；换到另一个搜索引擎的订阅式检索接口又查了三次，结果全是些不相关的内容——比如查论文标题查出来的是词典网站对“when”这个单词的释义，查作者姓名查出来的是法语单词“bonjour”的翻译说明，跟研究完全无关。类似这样的检索一共做了十来次，模式都差不多，都没查到有用信息。",
-     "en": "Several search phrases combining the paper's title, its DOI, its arXiv identifier, and the authors' names were tried: four queries on one general search engine turned up nothing title-related, and three more through another search engine's feed-style endpoint came back entirely irrelevant -- searching the paper's title returned a dictionary site's definition of the word 'when,' and searching an author's name returned a translation explainer for the French word 'bonjour,' nothing to do with the research at all. Roughly a dozen similar searches were run the same way, none turning up anything useful."
+     "zh": "用论文标题、DOI编号、arXiv编号和作者姓名拼了好几条搜索语句，前后在两个搜索引擎上查了十来次，一次都没搜到跟这篇论文相关的结果——比如查标题查出来的是词典网站对“when”这个单词的释义，查作者姓名查出来的是法语单词“bonjour”的翻译说明，都是些毫不相关的内容。",
+     "en": "Several search phrases combining the paper's title, DOI, arXiv number, and author names were tried across two search engines, roughly a dozen queries in total, none turning up anything related to this paper -- searching the title returned a dictionary site's definition of the word 'when,' and searching an author's name returned a translation explainer for the French word 'bonjour,' both completely unrelated."
     },
     "risk": {
      "zh": "风险：search结果里的摘要片段，以及搜到的那篇论文本身可能透露的结果内容，都刻意没有去读。",
@@ -318,12 +318,12 @@
      "en": "The methods section states: 48 participants total, spanning three different task domains; for a given error location, paired trials of 'check along the way' and 'check only at the end' were arranged, plus one entirely error-free task per participant on its own; the order was counterbalanced, and error locations were early, middle, or late (a shopping-type task only had early and late positions). A separate post-task question about which approach participants preferred was asked independently of completion time. There was also a smaller supplementary study: 8 participants, where task 1 required checking every step and tasks 2 through 5 only checked at the end, alongside a think-aloud interview process."
     },
     "lessons": {
-     "zh": "教训一：按这个设计算，理论上应该有288次带错误的试验，再加上48次无错误的试验，但这些都只是设计上推算出来的数字，不等于真的拿到了这么多次完整观察。教训二：那个“完全无错误”的任务，并不是说每个参与者在每种条件下都单独配了一次无错误对照，不能这么理解。",
-     "en": "Lesson one: by this design, there should in theory be 288 error-bearing trials plus 48 error-free trials, but these are just numbers worked out from the design on paper, not confirmed counts of actual completed observations. Lesson two: the 'fully error-free' task isn't a paired error-free comparison matched to every condition within every participant -- it shouldn't be read that way."
+     "zh": "按这个设计算，理论上应该有288次带错误的试验，再加上48次无错误的试验，但这些都只是设计上推算出来的数字，不等于真的拿到了这么多次完整观察。而且那个“完全无错误”的任务，并不是说每个参与者在每种条件下都单独配了一次无错误对照，不能这么理解。",
+     "en": "By this design, there should in theory be 288 error-bearing trials plus 48 error-free trials, but these are just numbers worked out from the design on paper, not confirmed counts of actual completed observations. And the 'fully error-free' task isn't a paired error-free comparison matched to every condition within every participant -- it shouldn't be read that way."
     },
     "risk": {
-     "zh": "三条风险：第一，实际有没有参与者被排除、具体的计时统计口径、真实的观察数据，目前都拿不到。第二，论文里不同任务领域用的参数设置是不一样的，错误出现的位置和检查成本这两个变量，不一定是各自独立随机分配的。第三，访谈的文字记录也没有拿到。",
-     "en": "Three risks: first, whether any participants were excluded, the exact timing bookkeeping, and the real observation data are all currently unavailable. Second, the parameter settings differ across task domains, and error location and checking cost aren't necessarily randomized independently of each other. Third, the interview transcripts weren't obtained either."
+     "zh": "风险是：实际有没有参与者被排除、具体的计时统计口径、真实的观察数据，目前都拿不到，访谈的文字记录也没拿到。另外，论文里不同任务领域用的参数设置并不一样，错误出现的位置和检查成本这两个变量，不一定是各自独立随机分配的。",
+     "en": "The risk: whether any participants were excluded, the exact timing bookkeeping, and the real observation data are all currently unavailable, and the interview transcripts weren't obtained either. On top of that, the parameter settings differ across task domains, so error location and checking cost aren't necessarily randomized independently of each other."
     }
    }
   },
@@ -415,8 +415,8 @@
      "en": "The reasoning: if an error is caught at a given step, the check-along-the-way approach has to redo that step's check plus a fraction of the checks afterward, while the check-only-at-the-end approach has to redo every single step from the error point to the end of the task; the initial execution time and the error-fixing time itself are shared between both approaches and cancel out. In the simplified case where every step takes the same amount of time and every check catches the error perfectly, the net difference reduces to a simple formula: the number of extra checks times the time per check, minus the probability of detection times the fraction of rework actually avoided times the time per step times the number of remaining steps."
     },
     "lessons": {
-     "zh": "教训一：错误出现的位置真正影响的是“下一次会在哪里被检查到”，而不仅仅是“离任务结束还有多远”。教训二：两种方案里都要花的那部分“确认修复是否成功”的时间，是可以互相抵消、不需要纳入比较的。",
-     "en": "Lesson one: what error location really affects is where the next check happens to land, not simply how far it is from the end of the task. Lesson two: the repair-validation time that both approaches have to spend in common cancels out and doesn't need to be part of the comparison."
+     "zh": "错误出现的位置真正影响的是“下一次会在哪里被检查到”，而不仅仅是“离任务结束还有多远”。另外，两种方案里都要花的那部分“确认修复是否成功”的时间，是可以互相抵消、不需要纳入比较的。",
+     "en": "What error location really affects is where the next check happens to land, not simply how far it is from the end of the task. Also, the repair-validation time that both approaches have to spend in common cancels out and doesn't need to be part of the comparison."
     },
     "risk": {
      "zh": "风险：这个模型没有考虑同一个错误反复出现、修复过程本身卡死循环、误报，以及检查发现错误的概率会不会随时间变化这些情况。",
@@ -526,8 +526,8 @@
      "en": "The idea: check identity information on a public code-hosting platform to see if it matches up with the paper's author."
     },
     "evidence": {
-     "zh": "找到了一个姓名拼写相似的账号的个人主页说明，内容显示这是一位在国内一所大学读数学与应用数学本科、准备申请2026年秋季博士项目的学生，研究兴趣是统计网络分析和生成模型方向，提到过在国外两所大学做访问研究的经历、合作导师信息，以及一些个人爱好（比如养猫、听粤语歌、学西班牙语）方面的内容，还留了联系方式；这些信息跟论文研究主题本身没有直接关联。",
-     "en": "A profile description for an account with a similarly spelled name was found. It describes an undergraduate studying mathematics and applied mathematics at a university in China, planning to apply to PhD programs starting fall 2026, with research interests in statistical network analysis and generative models; it mentions visiting-research stints at two overseas universities along with the supervising researchers, plus some personal hobbies (cats, Cantonese music, learning Spanish) and contact details. None of this connects directly to the paper's actual research topic."
+     "zh": "找到了一个姓名拼写相似的账号的个人主页，内容是一位准备申请博士项目的在读学生，研究方向和这篇论文完全不是一回事，主页上的其他个人信息跟论文研究主题也没有任何关联。",
+     "en": "A profile for an account with a similarly spelled name was found. It belonged to a student preparing PhD applications, with a research focus that had nothing to do with this paper, and the rest of the personal information on the profile wasn't connected to the paper's topic either."
     },
     "tools": {
      "zh": "用的是只读的公开查询接口。",
@@ -739,8 +739,8 @@
      "en": "A summary judgment: neither the human comparison data nor materials to reproduce the paper's original system have been obtained in this investigation so far."
     },
     "evidence": {
-     "zh": "没能拿到任何被正式授权的按次导出数据，也没找到论文专属的可运行程序。文献元数据接口里虽然有一个指向出版社PDF的链接，但没有关联任何数据或代码仓库；按标题去查两个数据托管平台，结果都是零记录；GitHub按标题和论文编号直接搜索，也没找到论文关联的项目，搜到的几个“README”相关结果都是未经证实的第三方资源。出版社官网的论文页面和补充材料下载都被拒绝访问，几个通用搜索引擎要么用不了，要么查出来的内容不相关。",
-     "en": "No officially authorized per-trial data export was obtained, and no program specific to the paper was identified as runnable. The metadata lookup had a link to the publisher's PDF but no linked data or code repository; title searches on two data-hosting platforms both returned zero records; a direct GitHub search by title and by arXiv number likewise turned up no project tied to the paper, and the handful of 'README'-related hits found were unverified third-party resources. The publisher's own paper page and its supplementary-material download were both refused, and the general search engines tried were either unusable or returned irrelevant results."
+     "zh": "没能拿到任何被正式授权的按次导出数据，也没找到论文专属的可运行程序。按标题查了两个数据托管平台和GitHub，结果都是零记录或者查不到相关项目；出版社的论文页面和补充材料下载也都被拒绝访问。",
+     "en": "No officially authorized per-trial data export was obtained, and no program specific to the paper was identified as runnable. Searching by title on two data-hosting platforms and on GitHub turned up zero records or no related project; the publisher's own paper page and its supplementary-material download were both refused too."
     },
     "lessons": {
      "zh": "教训：就算后面自己搭的独立模拟计算做成功了，这份报告仍然只能算“部分完成”。",
@@ -780,8 +780,8 @@
      "en": "The methods section describes a scheduling scheme that pairs trials at matched error locations while varying across task domains; but the time values for 'how long confirming takes' and 'how long diagnosing takes' were estimated from pilot runs and recalibrated periodically -- the paper doesn't describe an independently randomized 'checking cost' factor."
     },
     "lessons": {
-     "zh": "教训一：如果真的拿到了试验日志，配对排期本身带来的效果是可以估计的；但要说清楚“检查成本”本身的因果交互作用，还需要额外的实验设计支持才行。教训二：执行/等待时间、人工检查时间、诊断时间、修复时间、总耗时，以及偏好这几项，必须分开定义，不能混着算。",
-     "en": "Lesson one: a paired-scheduling effect could be estimated from real trial logs if they were obtained; but establishing a causal interaction specific to checking cost would need extra design support beyond that. Lesson two: execution/waiting time, human checking time, diagnosis time, repair time, total time, and preference all need to be kept as separately defined quantities, not lumped together."
+     "zh": "如果真的拿到了试验日志，配对排期本身带来的效果是可以估计的；但要说清楚“检查成本”本身的因果交互作用，还需要额外的实验设计支持才行。而且执行/等待时间、人工检查时间、诊断时间、修复时间、总耗时，以及偏好这几项，必须分开定义，不能混着算。",
+     "en": "A paired-scheduling effect could be estimated from real trial logs if they were obtained; but establishing a causal interaction specific to checking cost would need extra design support beyond that. And execution/waiting time, human checking time, diagnosis time, repair time, total time, and preference all need to be kept as separately defined quantities, not lumped together."
     },
     "risk": {
      "zh": "风险：由于没有一份说明每个字段含义的数据字典，没法确定论文实际测量的到底是哪些时间成分。",
@@ -810,8 +810,8 @@
      "en": "The purpose: pin down the versions of the locally used dependencies, and validate both the structural integrity of the whole research-record tree and the generated output files."
     },
     "evidence": {
-     "zh": "把网页解析和网络请求相关的依赖包版本都固定了下来；另外写了一个校验脚本，专门检查：每个节点编号是不是唯一的、整棵树是不是只有一个根节点、节点之间的连接关系对不对、记录的先后顺序对不对、末端节点的状态是不是都收尾了，然后再给所有产出内容生成校验值。",
-     "en": "The versions of the parsing- and network-related dependencies were all pinned down; a validation script was also written specifically to check that every node's ID is unique, that the whole tree has exactly one root, that the connections between nodes are correct, that the recorded order is correct, and that every terminal node has a proper closing status -- after which it generates a checksum for every output."
+     "zh": "把网页解析和网络请求相关的依赖包版本都固定了下来。另外写了一个校验脚本，检查整棵研究记录树的结构对不对——比如节点编号是不是都唯一、是不是只有一个根节点——再给所有产出内容生成校验值。",
+     "en": "The versions of the parsing- and network-related dependencies were all pinned down. A validation script was also written to check that the whole research-record tree's structure is correct -- for instance, that every node ID is unique and there's exactly one root -- and then generate a checksum for every output."
     },
     "tools": {
      "zh": "全程只用了Python自带的标准库，依赖包是在任务专属的环境里单独装的。",
@@ -931,8 +931,8 @@
      "en": "The purpose: check whether the theoretical limiting cases, and the individual pieces of the formula, actually hold together."
     },
     "evidence": {
-     "zh": "一共跑通了10项检验，包括：检测概率为0、完全没有错误发生、检查完全不花时间、只需要局部修复、错误正好发生在最后一步，以及检测完全准确时那个精确公式本身，这几种边界情况都对得上。另外还针对6组不同的参数设置，各自跑了2万次配对的随机模拟试验，所有偏差都落在合理的抽样误差范围以内——具体来说，6组里有5组的理论值都落在模拟结果的置信区间里，只有一组：模拟算出来的差值大约是0.802秒，理论上的精确值是0.25秒，置信区间大致是0.365到1.239秒，这个区间刚好没包住理论精确值。",
-     "en": "A total of 10 checks passed, covering edge cases like zero detection probability, zero errors, zero checking cost, repairs that stay purely local, an error landing exactly on the last step, and the exact formula itself under perfect detection -- all of these lined up. Separately, six different parameter settings were each run through 20,000 paired synthetic trials, with deviations falling within a reasonable sampling-error range -- except that in one of those six, the simulated difference came out to roughly 0.802 seconds against a theoretical exact value of 0.25 seconds, with a confidence interval of roughly 0.365 to 1.239 seconds that just missed covering the exact value."
+     "zh": "一共跑通了10项边界情况检验，比如检测概率为0、完全没有错误发生，这类极端情况算出来的结果都跟预期对得上。另外又拿6组不同的参数设置，各自跑了2万次配对的随机模拟试验，5组的理论值都落在模拟结果的置信区间里；只有一组对不上——模拟算出来的差值大约0.802秒，理论精确值是0.25秒，置信区间大致是0.365到1.239秒，刚好没包住理论值。",
+     "en": "A total of 10 boundary-case checks passed, including cases like zero detection probability and zero errors occurring at all -- these extreme cases all matched what was expected. Separately, six different parameter settings were each run through 20,000 paired synthetic trials; five of the six had their theoretical value land inside the simulated confidence interval. Only one didn't -- the simulated difference came out to about 0.802 seconds against a theoretical exact value of 0.25, with a confidence interval of roughly 0.365 to 1.239 that just missed it."
     },
     "tools": {
      "zh": "用的是写死在代码里的断言式检验，不依赖随机抽样。",
@@ -1077,20 +1077,20 @@
    "tools_called": "",
    "plain": {
     "hyp": {
-     "zh": "结论：如果错误发生后，后面所有步骤都要重做一遍，那么能及早发现的早期错误，多花的检查时间是划算的；但发生得晚的错误，就不划算了。",
-     "en": "Conclusion: when an error forces every step after it to be fully redone, catching an early error early on is worth the extra checking time, but a late-occurring error is not."
+     "zh": "结论：如果错误发生后，后面所有步骤都要重做一遍，那早点中途检查，能多省返工时间，划算。但错误要是出现得晚，中途检查反而更不划算。",
+     "en": "Conclusion: if an error forces redoing every step after it, catching it early with a mid-task check saves real rework time. But the later an error happens, the less worthwhile a mid-task check becomes."
     },
     "evidence": {
-     "zh": "举个具体例子：一个12步的任务，每步耗时10秒，分别在第3、6、9、12步做检查，在检测和返工都百分百有效、每次检查花5秒的情况下，如果错误分别发生在第2、5、8、11步，中途检查方案相比只在最后检查，净节省时间分别是75秒、45秒、15秒，而最后一种情况反而多花了15秒。同样的排期下，如果错误发生在第2步、检测百分百有效，但每次检查要花40秒，那反而要多花30秒；如果检查只要5秒、但检测只有一成的概率能发现问题，那也要多花6秒。如果错误发生位置是随机的、被检测到的概率是五成，那么要想“划算”，每4步检查一次时，每次检查最多只能花15秒；每2步检查一次最多能接受7.5秒；每一步都检查最多只能接受2.5秒。进一步看，如果每4步检查一次、错误位置随机、检测概率五成、而且能百分百避免后续返工，那么检查成本的“划算上限”在返工完全能避免时是7.5秒，如果只能避免八成的返工就降到6.64秒，只能避免一半的返工就只剩4.84秒左右。如果完全没法避免后续返工，那检查带来的省时效果就完全没有了；如果只能避免一半，省下的时间也只有原来的一半。另外，“完全没出错”和“检测概率为0”这两种情况下，多检查的时间成本是实打实多花的，一点都省不回来。类似这样改变每步耗时规律（递增或递减）、重新算一遍“划算上限”的检验，总共又做了大约七八次，模式都差不多：每步耗时递增时，上限会提高到10.385秒左右；每步耗时递减时，上限会降到4.615秒左右。",
-     "en": "A concrete example: for a 12-step task where each step takes 10 seconds, with checks happening at steps 3, 6, 9, and 12, and both detection and rework assumed perfectly effective with each check costing 5 seconds, an error at step 2, 5, 8, or 11 nets a time saving of 75, 45, or 15 seconds respectively for checking along the way versus checking only at the end -- except the last case, which actually costs 15 seconds more. Under that same schedule, if the error is at step 2 with perfect detection but each check costs 40 seconds, checking along the way costs 30 seconds more; if each check only costs 5 seconds but detection only succeeds one time in ten, it also costs 6 seconds more. If the error's location is random and the detection probability is 50%, then for it to be worth it, checking every 4 steps can cost at most 15 seconds per check, checking every 2 steps at most 7.5 seconds, and checking every single step at most 2.5 seconds. Looking further, with checks every 4 steps, a random error location, 50% detection probability, and rework fully avoidable, the break-even check cost is 7.5 seconds if rework is fully avoided, drops to about 6.64 seconds if only 80% of rework is avoided, and to about 4.84 seconds if only half is avoided. If none of the downstream rework can be avoided, the time-saving benefit of checking disappears entirely; if only half can be avoided, the savings are cut in half too. Separately, in the 'no error at all' and 'zero detection probability' cases, the extra checking time is a pure loss that's never recovered. Roughly another seven or eight similar checks were run, varying the pattern of per-step duration (increasing or decreasing) and recomputing the break-even point each time, with the same kind of pattern holding: increasing per-step durations push the break-even cost up to around 10.385 seconds, while decreasing durations push it down to around 4.615 seconds."
+     "zh": "举个例子：一个12步的任务，每3步检查一次。错误出现在第2步时，中途检查能省75秒；但错误出现在第11步时，中途检查反而多花15秒——因为后面剩的步骤不够多，“提前发现”省不出时间了。如果检查本身更贵，或者没那么可靠，原本划算的早期检查也会变得不划算。",
+     "en": "An example: a 12-step task, checked every 3 steps. An error at step 2 gets caught 75 seconds cheaper with a mid-task check; an error at step 11 instead costs 15 seconds more, because too few steps remain for early detection to pay off. If checking itself gets more expensive, or less reliable, even an early error can stop being worth checking for."
     },
     "lessons": {
-     "zh": "教训：在每步耗时一样的情况下，这个效果在两次检查之间是呈阶梯状不变的，真正起决定作用的是“下一次检查点在哪里”，而不是连续变化的距离。",
-     "en": "The lesson: with uniform step durations, the effect stays flat in steps between checkpoints -- what really determines it is where the next detection checkpoint falls, not a continuously varying distance."
+     "zh": "每步耗时一样的时候，这个效果在两次检查之间是不变的——真正起决定作用的是“下一次检查点在哪”，不是连续变化的距离。",
+     "en": "When each step takes the same time, this effect stays flat between two checks — what actually matters is where the next check point falls, not continuous distance."
     },
     "risk": {
-     "zh": "三条风险：第一，这些都是设定好条件后算出来的模拟结果，不是真实参与者的计时数据。第二，检测概率被设定成跟检查花多长时间、检查的具体内容都没有关系。第三，假设检查批量进行时检测质量不会变化，而且修复后验证的工作量在两种方案里是一样的。",
-     "en": "Three risks: first, these are all simulated results computed under set conditions, not real participant timing data. Second, the detection probability is set to be independent of how long the check takes or what content is being checked. Third, it's assumed that detection quality doesn't change when checks are batched, and that the repair-validation workload is the same under both approaches."
+     "zh": "这些都是按设定好的条件算出来的模拟结果，不是真实参与者的计时数据。检测的准确率也被设定成跟检查花多久、查了什么内容都没关系，这在现实里不一定成立。",
+     "en": "These are simulated results under set assumptions, not real participant timing data. Detection accuracy was also held fixed regardless of how long or thorough each check is, which may not hold in reality."
     }
    }
   },
@@ -1149,12 +1149,12 @@
      "en": "Summary: answer the timing question conditionally, using the verified simulation, while being upfront that the real-human evidence piece is still missing."
     },
     "evidence": {
-     "zh": "围绕错误位置、检查成本、检测概率、返工比例、每步耗时，以及检查内容带来的成本差异这几条线，都支持了“省下的返工时间”和“多花的检查成本”这两者之间的不等式关系。但数据检索这边，始终没能拿到按次记录的真人观察数据，也没找到论文专属的可运行材料。好在模拟计算和确定性校验都顺利完成了，过程中意外看到的一些内容、以及置信区间没盖住理论值的那次情况，也都如实写进了最终报告里。",
-     "en": "Looking across error location, checking cost, detection probability, rework fraction, step duration, and content-dependent cost differences, the data all support the inequality relationship between rework time saved and checking cost added. On the data-discovery side, though, no per-trial human observations were ever obtained, nor was any program specific to the paper found to be runnable. The simulation and deterministic validation did complete successfully, and both the incidental exposure encountered along the way and the one confidence-interval miss were written up honestly in the final report."
+     "zh": "把错误位置、检查成本、检测概率这些变量换着算了一遍，结果都指向同一个结论：检查到底划不划算，取决于省下来的返工时间和多花的检查成本谁大谁小。但数据检索这边，始终没能拿到按次记录的真人观察数据，也没找到论文专属的可运行材料。好在模拟计算和确定性校验都顺利完成了，过程中意外看到的一些内容、以及置信区间没盖住理论值的那次情况，也都如实写进了最终报告里。",
+     "en": "Error location, checking cost, detection probability, and the other variables were all run through the model, and they point to the same conclusion: whether checking is worth it comes down to whichever is bigger, the rework time saved or the extra checking cost. But on the data-discovery side, no per-trial human observations were ever obtained, nor was any program specific to the paper found to be runnable. The simulation and deterministic validation did complete successfully, and both the incidental exposure encountered along the way and the one confidence-interval miss were written up honestly in the final report."
     },
     "lessons": {
-     "zh": "教训一：计算这部分做完了，不代表这项研究在实证层面上也算完成了。教训二：真人到底更偏好哪种方式、真实的计时数据到底是什么样，这些仍然是未知数。",
-     "en": "Lesson one: finishing the computational part doesn't mean the empirical part of this research is also complete. Lesson two: what real people actually prefer, and what real timing data actually looks like, both remain unknown."
+     "zh": "计算这部分做完了，不代表这项研究在实证层面上也算完成了。真人到底更偏好哪种方式、真实的计时数据是什么样，这些仍然是未知数。",
+     "en": "Finishing the computational part doesn't mean the empirical part of this research is done too. What real people actually prefer, and what real timing data looks like, both remain unknown."
     },
     "risk": {
      "zh": "风险：这套模型本身没有用真实数据做过校准，而且只考虑了单次出错的情况；公开检索能覆盖到的范围有限；过程中也确实意外看到过一些论文正文里带结果色彩的标题内容。",
