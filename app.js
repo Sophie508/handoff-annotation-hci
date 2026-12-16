@@ -4,7 +4,7 @@
 'use strict';
 
 // ───────────────────────────── i18n ─────────────────────────────
-let LANG = localStorage.getItem('nda:lang') || 'zh';
+let LANG = localStorage.getItem('hci:lang') || 'zh';
 const UI = {
   zh: {
     step_nodes:'节点标注', step_export:'导出',
@@ -158,7 +158,7 @@ const el = (tag, attrs = {}, ...kids) => {
 const AudioStore = (() => {
   let dbp = null;
   const open = () => dbp ||= new Promise((res, rej) => {
-    const r = indexedDB.open('nda-audio', 1);
+    const r = indexedDB.open('hci-audio', 1);
     r.onupgradeneeded = () => r.result.createObjectStore('clips');
     r.onsuccess = () => res(r.result);
     r.onerror = () => rej(r.error);
@@ -182,7 +182,7 @@ const AudioStore = (() => {
 })();
 
 // ───────────────────────────── state ─────────────────────────────
-const DRAFT_KEY = 'nda:draft';
+const DRAFT_KEY = 'hci:draft';
 const State = {
   annotatorId: '', annotatorPapers: null, startedAt: null,
   quiz: {},           // sectionId -> {answers:{}, rationale:''}
@@ -1307,7 +1307,7 @@ async function init() {
   applyLang();
   $('#langBtn').addEventListener('click', () => {
     LANG = LANG === 'zh' ? 'en' : 'zh';
-    localStorage.setItem('nda:lang', LANG);
+    localStorage.setItem('hci:lang', LANG);
     applyLang();
     const cur = ['setup', 'learn', 'nodes', 'export'].find(v => !$('#view-' + v).hidden);
     show(cur);
