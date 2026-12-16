@@ -1,0 +1,1102 @@
+{
+ "tree_id": "D/hci/h4_delegation_variation",
+ "dataset": "D",
+ "benchmark": "hci_traj",
+ "subject_model": "codex exec (gpt-6-astra via ChatGPT auth; experimental calls only through OpenRouter, capped at $5/task)",
+ "task": "h4_delegation_variation",
+ "question": "Determine whether authorized human logs support crossed participant/task analysis; otherwise validate only a synthetic pipeline.",
+ "source_format": "merged_sametype",
+ "nodes": {
+  "n0000": {
+   "id": "n0000",
+   "parent": null,
+   "node_type": "ROOT",
+   "status": "complete",
+   "current_hypothesis": "Determine whether authorized human logs support crossed participant/task analysis; otherwise validate only a synthetic pipeline.",
+   "key_evidence": [
+    "Fresh task manifest has no supplied data assets.",
+    "Experimental budget check: $0 used, $5 remaining."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Source results must remain unread."
+   ],
+   "tools_called": [
+    "task_manifest.json",
+    "task_assets.json",
+    "python tools/budget_status.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "研究问题是：能不能拿到经过授权的真实参与者日志，用来做“参与者×任务”交叉分析；如果拿不到，就只验证一套合成数据的分析流程。",
+     "en": "The research question is whether authorized real participant logs can be obtained to run a crossed participant-by-task analysis; if not, the fallback is only to validate a synthetic-data pipeline."
+    },
+    "evidence": {
+     "zh": "先检查了这次任务的清单，发现没有附带任何现成的数据素材；又查了一下实验预算，目前花费是0美元，还剩5美元额度。",
+     "en": "A check of the task manifest showed no data assets were bundled with this task; a budget check showed $0 spent so far with $5 of allowance remaining."
+    },
+    "risk": {
+     "zh": "风险是：这项研究背后论文本身报告的结果，必须保持不被看到。",
+     "en": "The risk is that the source paper's own reported results must stay unseen throughout."
+    },
+    "tools": {
+     "zh": "查看了任务清单和任务素材列表这两个文件，还跑了一个查询预算余额的脚本。",
+     "en": "The task manifest and task asset list files were reviewed, along with a script that checks the remaining budget."
+    }
+   }
+  },
+  "n0001": {
+   "id": "n0001",
+   "parent": "n0000",
+   "node_type": "QUESTION",
+   "status": "complete",
+   "current_hypothesis": "Can public authorized participant-level logs be obtained from identifier-linked resources?",
+   "key_evidence": "",
+   "lessons": "",
+   "main_risk": [
+    "Individual variance is not evidence of measured psychological traits."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "设问：能不能通过论文标识符（比如DOI、arXiv编号）关联到的公开资源，找到经过授权的参与者个人层级的日志数据？",
+     "en": "The question posed: can participant-level logs be obtained through publicly accessible resources linked to the paper's identifiers (such as its DOI or arXiv number)?"
+    },
+    "risk": {
+     "zh": "风险提醒：就算看到参与者之间表现有差异，也不能把这种差异当成是测量到了某种心理特质。",
+     "en": "A risk to keep in mind: even if variation between participants shows up, that variation on its own isn't evidence of any measured psychological trait."
+    }
+   }
+  },
+  "n0003": {
+   "id": "n0003",
+   "parent": "n0001",
+   "node_type": "SEARCH",
+   "status": "complete",
+   "current_hypothesis": "Discover metadata or associated public data without reading outcome content.",
+   "key_evidence": [
+    "https://arxiv.org/abs/2608.19551",
+    "https://api.crossref.org/works/10.1145/3841580.3841625",
+    "https://doi.org/10.1145/3841580.3841625",
+    "https://api.github.com/search/repositories?q=%22Delegating%20or%20Doing%22",
+    "https://api.github.com/search/repositories?q=%222608.19551%22",
+    "https://zenodo.org/api/records?q=%22Delegating%20or%20Doing%22&size=10",
+    "https://api.datacite.org/dois?query=titles.title%3A%22Delegating%20or%20Doing%22&page[size]=10",
+    "https://api.github.com/search/repositories?q=delegAgents",
+    "https://api.github.com/search/repositories?q=%22Gavin%20Dizon%22",
+    "https://zenodo.org/api/records?q=delegAgents&size=10"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Do not display README prose or source-paper summaries."
+   ],
+   "tools_called": [
+    "requests.get",
+    "scripts/search_more.py",
+    "requests"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：只去找论文的元信息或者关联的公开数据，不去读里面的研究结果内容。",
+     "en": "The approach: look only for metadata or associated public data about the paper, without reading any of its reported findings."
+    },
+    "evidence": {
+     "zh": "依次查询了论文在 arXiv 上的摘要页、Crossref 和 DOI 解析接口、GitHub 的仓库搜索（分别按论文标题、arXiv编号、代码库名称、作者姓名几种方式查）、Zenodo 和 DataCite 这两个数据托管/索引平台，一共做了三十来次类似的检索，方式都差不多。",
+     "en": "The paper's arXiv abstract page, the Crossref and DOI resolution endpoints, and GitHub repository search (tried by paper title, arXiv number, repository name, and author name) were all queried, along with the Zenodo and DataCite data-hosting/indexing platforms -- around thirty similar searches in total, all following the same pattern."
+    },
+    "risk": {
+     "zh": "风险提醒：展示的时候不能把仓库的说明文档原文或者论文摘要之类的内容贴出来。",
+     "en": "A risk to keep in mind: the raw text of repository README files or paper abstracts must not be surfaced."
+    },
+    "tools": {
+     "zh": "用网络请求工具发起查询，另外还跑了一个专门做扩展检索的脚本。",
+     "en": "A web-request tool was used to send the queries, along with a script written specifically to run the extended searches."
+    }
+   }
+  },
+  "n0004": {
+   "id": "n0004",
+   "parent": "n0003",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Metadata-only response inspection.",
+   "key_evidence": [
+    "sources/arxiv.json",
+    "HTTP 200",
+    "sources/github_title.json",
+    "sources/github_arxiv.json",
+    "sources/zenodo_title.json",
+    "sources/datacite_title.json",
+    "sources/github_system.json",
+    "sources/github_author.json",
+    "sources/zenodo_system.json",
+    "sources/osf_title.json"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Metadata response may omit supplemental resources.",
+    "A failed or empty search does not prove data do not exist."
+   ],
+   "tools_called": [
+    "scripts/discover.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：只检查这些查询返回的元信息内容，不去看别的。",
+     "en": "The approach: inspect only the metadata content returned by these queries, nothing else."
+    },
+    "evidence": {
+     "zh": "查看了来自 arXiv、GitHub（按标题、按arXiv编号、按系统名称、按作者几种查法）、Zenodo、DataCite、OSF等来源返回的响应，大多数都成功返回了（HTTP 200），另外还有类似的检查做了约二十次，方式相同。",
+     "en": "Responses from arXiv, GitHub (searched by title, by arXiv number, by system name, by author), Zenodo, DataCite, and OSF were reviewed, with most returning successfully (HTTP 200); around twenty more similar checks were done the same way."
+    },
+    "risk": {
+     "zh": "风险提醒：元信息接口返回的内容可能并没有包含全部的补充资料；另外，一次检索没查到或者查空了，也不能证明相关数据真的不存在。",
+     "en": "A risk to keep in mind: a metadata response might simply omit supplemental resources that do exist; and a failed or empty search doesn't prove the data isn't out there."
+    },
+    "tools": {
+     "zh": "用了一个专门做资料发现的脚本。",
+     "en": "A script written for this discovery work was used."
+    }
+   }
+  },
+  "n0006": {
+   "id": "n0006",
+   "parent": "n0003",
+   "node_type": "FAILURE",
+   "status": "pruned",
+   "current_hypothesis": "Metadata-only response inspection.",
+   "key_evidence": [
+    "sources/crossref.json",
+    "HTTP 404",
+    "sources/doi.json",
+    "sources/acm_supp.json"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Metadata response may omit supplemental resources.",
+    "A failed or empty search does not prove data do not exist."
+   ],
+   "tools_called": [
+    "scripts/discover.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：只检查这些查询返回的元信息内容，不去看别的。",
+     "en": "The approach: inspect only the metadata content returned by these queries, nothing else."
+    },
+    "evidence": {
+     "zh": "查了 Crossref 和 DOI 解析接口，结果都是“未找到”（HTTP 404），另外 ACM 的补充材料链接也没能访问到。",
+     "en": "The Crossref and DOI-resolution endpoints were checked, both returning \"not found\" (HTTP 404); the ACM supplementary-material link also couldn't be accessed."
+    },
+    "risk": {
+     "zh": "风险提醒：元信息接口返回的内容可能并没有包含全部的补充资料；另外，一次检索没查到或者查空了，也不能证明相关数据真的不存在。",
+     "en": "A risk to keep in mind: a metadata response might simply omit supplemental resources that do exist; and a failed or empty search doesn't prove the data isn't out there."
+    },
+    "tools": {
+     "zh": "用了一个专门做资料发现的脚本。",
+     "en": "A script written for this discovery work was used."
+    }
+   }
+  },
+  "n0009": {
+   "id": "n0009",
+   "parent": "n0001",
+   "node_type": "FAILURE",
+   "status": "pruned",
+   "current_hypothesis": "HTML parser requires a task-local dependency.",
+   "key_evidence": [
+    "methods.py import failed because installation was still running.",
+    "Import failed before any model fitting.",
+    "Shell test returned false immediately after scheduler completion; subsequent directory listing and job log showed all 30 fixtures complete."
+   ],
+   "lessons": [
+    "Wait for dependency install before retrying."
+   ],
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "遇到的问题：要解析网页内容的代码，需要先装好一个这次任务专用的依赖包才能用。",
+     "en": "The problem hit: the code meant to parse HTML needed a task-local dependency package installed first before it would work."
+    },
+    "evidence": {
+     "zh": "导入这个模块的时候失败了，原因是依赖包的安装还没跑完；这次失败发生在还没开始拟合任何模型之前。另外有一次用脚本检测任务是否完成时，刚跑完调度系统就立刻返回了“未完成”，但紧接着再查目录和任务日志，发现三十个数据样例其实全都已经跑完了——是检测时机太早导致的误判。",
+     "en": "Importing the module failed because the dependency installation hadn't finished yet; this happened before any model fitting began. Separately, a shell check for job completion returned \"not done\" right as the scheduler finished, but a follow-up look at the directory and job log showed all thirty fixtures had actually completed -- the check had just run a beat too early."
+    },
+    "lessons": {
+     "zh": "教训：下次要先等依赖包装完，再重试。",
+     "en": "The lesson: wait for the dependency install to finish before retrying."
+    }
+   }
+  },
+  "n0010": {
+   "id": "n0010",
+   "parent": "n0003",
+   "node_type": "SEARCH",
+   "status": "complete",
+   "current_hypothesis": "Find methods and data availability in arXiv HTML while excluding results and abstract.",
+   "key_evidence": [
+    "https://arxiv.org/html/2608.19551v2"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "requests",
+    "BeautifulSoup"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：去看论文在 arXiv 上的网页版全文，专门找方法部分和数据可用性说明，但跳过摘要和结果部分。",
+     "en": "The approach: check the paper's HTML full-text version on arXiv specifically for the methods section and any data-availability statement, while skipping the abstract and results."
+    },
+    "evidence": {
+     "zh": "访问了论文的 arXiv 网页版全文地址。",
+     "en": "The paper's HTML full-text page on arXiv was accessed."
+    },
+    "tools": {
+     "zh": "用网络请求工具抓取页面，再用网页解析工具处理内容。",
+     "en": "A web-request tool was used to fetch the page, with a web-parsing tool used to process the content."
+    }
+   }
+  },
+  "n0011": {
+   "id": "n0011",
+   "parent": "n0010",
+   "node_type": "FAILURE",
+   "status": "pruned",
+   "current_hypothesis": "CSS selector helper unavailable.",
+   "key_evidence": [
+    "BeautifulSoup loaded, but soupsieve missing."
+   ],
+   "lessons": [
+    "Use built-in find_all instead of optional CSS selectors."
+   ],
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "遇到的问题：网页解析工具能正常加载，但它用来做CSS选择器查询的一个辅助库没装上。",
+     "en": "The problem hit: the web-parsing tool loaded fine, but a helper library it needed for CSS-selector-style queries wasn't installed."
+    },
+    "evidence": {
+     "zh": "网页解析工具本身加载成功了，但报错说缺少CSS选择器相关的依赖。",
+     "en": "The web-parsing tool itself loaded successfully, but it reported a missing dependency needed for CSS-selector queries."
+    },
+    "lessons": {
+     "zh": "教训：改用这个工具自带的、不依赖额外库的查找方法，不用CSS选择器这种可选功能。",
+     "en": "The lesson: switch to the tool's own built-in lookup method instead, rather than relying on the optional CSS-selector feature."
+    }
+   }
+  },
+  "n0013": {
+   "id": "n0013",
+   "parent": "n0010",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Inspect section headings and repository URLs only.",
+   "key_evidence": [
+    "sources/html_structure.json",
+    "HTTP 200"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Heading titles can contain findings; record any exposure."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "思路：只看论文的章节标题和里面提到的代码仓库地址，不读正文。",
+     "en": "The approach: look only at the paper's section headings and any repository URLs mentioned, without reading the body text."
+    },
+    "evidence": {
+     "zh": "成功抓取并整理出了页面的结构信息（HTTP 200）。",
+     "en": "The page's structural information was fetched and organized successfully (HTTP 200)."
+    },
+    "risk": {
+     "zh": "风险提醒：章节标题本身有可能就带出了研究结果的信息，一旦看到这种情况要如实记录下来。",
+     "en": "A risk to keep in mind: section headings themselves might incidentally reveal result-like information, and any such exposure needs to be recorded honestly."
+    }
+   }
+  },
+  "n0022": {
+   "id": "n0022",
+   "parent": "n0013",
+   "node_type": "UNCERTAINTY",
+   "status": "needs_review",
+   "current_hypothesis": "Broad heading extraction caused limited incidental answer exposure.",
+   "key_evidence": [
+    "Saw discussion heading: Chat Interactions (or Lack Thereof) in AI-First Condition.",
+    "No outcome paragraphs, numerical results, outcome tables, or conclusion text read."
+   ],
+   "lessons": [
+    "Only exact allowlisted method sections will be extracted next."
+   ],
+   "main_risk": [
+    "The heading suggests a behavioral pattern; it cannot serve as evidence or a simulation target."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "意外情况：把论文所有章节标题都抓了一遍之后，发现有限度地意外看到了一点跟结果相关的线索。",
+     "en": "An unexpected snag: pulling every section heading from the paper ended up giving a small, incidental peek at something result-related."
+    },
+    "evidence": {
+     "zh": "看到了一条讨论部分的小标题，大意是“AI优先条件下的聊天互动（或缺失）”；但没有读到任何正文结论段落、具体数字结果、结果表格或结论文字。",
+     "en": "One discussion-section heading was seen, roughly meaning \"chat interactions (or the lack of them) in the AI-first condition\" -- but no outcome paragraphs, numerical results, result tables, or conclusion text were read."
+    },
+    "risk": {
+     "zh": "风险提醒：这条标题暗示了某种行为模式，但它不能当作证据，也不能拿来当合成数据模拟的目标值。",
+     "en": "A risk to keep in mind: this heading hints at some behavioral pattern, but it can't be used as evidence, nor as a target value for the synthetic simulation."
+    },
+    "lessons": {
+     "zh": "教训：接下来只去提取明确列入白名单的方法相关章节，不再大范围抓标题。",
+     "en": "The lesson: from here on, only extract the specific methods-related sections on an explicit allowlist, rather than broadly pulling all headings."
+    }
+   }
+  },
+  "n0023": {
+   "id": "n0023",
+   "parent": "n0013",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Read only study design, apparatus/tasks and measurement sections.",
+   "key_evidence": [
+    "sources/methods_extract.json"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Reported study design is not participant-level empirical evidence."
+   ],
+   "tools_called": [
+    "scripts/extract_methods.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：只读跟研究设计、实验装置/任务、以及测量方式相关的章节。",
+     "en": "The approach: read only the sections covering the study design, the apparatus or tasks, and the measurement methods."
+    },
+    "evidence": {
+     "zh": "提取并保存了方法部分的内容。",
+     "en": "The content of the methods section was extracted and saved."
+    },
+    "risk": {
+     "zh": "风险提醒：论文里描述的研究设计本身，并不等于参与者层面的真实实证数据。",
+     "en": "A risk to keep in mind: the study design as described in the paper isn't itself participant-level empirical evidence."
+    },
+    "tools": {
+     "zh": "用了一个专门提取方法部分内容的脚本。",
+     "en": "A script written specifically to extract the methods-section content was used."
+    }
+   }
+  },
+  "n0024": {
+   "id": "n0024",
+   "parent": "n0001",
+   "node_type": "UNCERTAINTY",
+   "status": "needs_review",
+   "current_hypothesis": "DataCite metadata unexpectedly included the source abstract and exposed published outcomes.",
+   "key_evidence": [
+    "sources/datacite_title.json contains an abstract with condition findings and a participant-variation estimate. It appeared in tool output."
+   ],
+   "lessons": [
+    "The source-outcome blinding is compromised. Do not treat these statements as evidence; empirical question remains unanswered without logs.",
+    "Whitelist metadata fields before printing all further repository responses."
+   ],
+   "main_risk": [
+    "Cannot undo exposure; final report must disclose contamination. Synthetic parameters must not reproduce published estimates."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "意外情况：本来只是去查 DataCite（一个学术数据索引平台）的元信息，结果意外带出了论文的摘要原文，里面包含了各实验条件下的发现和一个参与者差异程度的估计值。",
+     "en": "An unexpected snag: a routine check of DataCite (an academic data-indexing platform) metadata unexpectedly surfaced the paper's actual abstract text, which included findings by condition and an estimate of how much participants varied."
+    },
+    "evidence": {
+     "zh": "查询返回的内容里带了摘要原文，提到了各条件下的发现以及一个参与者间差异的估计数字，这些内容直接出现在了工具的输出里。",
+     "en": "The query response carried the raw abstract, which mentioned findings by condition and a number estimating variation between participants -- this content showed up directly in the tool's output."
+    },
+    "risk": {
+     "zh": "风险提醒：这次曝光没法撤销，最终报告必须如实披露这个问题；另外，后面合成数据用的参数设置，不能拿去对着已经看到的这个估计值去凑。",
+     "en": "A risk to keep in mind: this exposure can't be undone, and the final report has to disclose it honestly; separately, the parameters used for the synthetic data must not be tuned to reproduce the estimate that was seen."
+    },
+    "lessons": {
+     "zh": "教训一：这下子“不能提前看到研究结果”这条原则已经被破坏了，不能把这些陈述当成证据用，在拿到真实日志之前，这个实证问题仍然算没有答案。教训二：以后打印任何仓库返回的内容之前，先过滤只留白名单里的安全字段。",
+     "en": "Lesson one: the rule against seeing the source outcomes ahead of time has now been broken; these statements can't be treated as evidence, and the empirical question remains unanswered until real logs are in hand. Lesson two: from now on, filter any repository response down to an allowlist of safe fields before printing it."
+    }
+   }
+  },
+  "n0029": {
+   "id": "n0029",
+   "parent": "n0004",
+   "node_type": "EXTRACTION",
+   "status": "pruned",
+   "current_hypothesis": "No matching resources returned by this specific query.",
+   "key_evidence": [
+    "https://api.github.com/search/repositories?q=%22Gavin%20Dizon%22",
+    "https://zenodo.org/api/records?q=delegAgents&size=10",
+    "Repository README describes calendar/meeting/SMS agents, not a CRUD study.",
+    "Commit cde3741a16ea636c30906dbdd0375455bcfe2451; tree has no participant data.",
+    "No repository license declared.",
+    "[]",
+    "[\"https://arxiv.org/abs/2608.19551\"]"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "结论：这次检索没有查到任何匹配的资源。",
+     "en": "Conclusion: this particular search returned no matching resources."
+    },
+    "evidence": {
+     "zh": "按作者姓名搜索 GitHub 仓库、按项目代号搜索 Zenodo，都没有查到相关结果；唯一查到的一个同名仓库，说明文档里写的是日历/会议安排/短信类的智能体项目，跟这项CRUD类研究没关系；看了一下某次提交记录，代码树里也没有参与者数据；这个仓库也没有声明任何开源许可证；另外还有两次检索直接返回了空结果，以及一个只链接回论文本身的结果。",
+     "en": "Searching GitHub repositories by the author's name and searching Zenodo by the project codename both returned nothing relevant; the one same-named repository that did turn up describes calendar-scheduling, meeting, and SMS-agent projects in its README, unrelated to this CRUD-style study; a look at one of its commits showed the code tree held no participant data; the repository also declares no open-source license; two more searches came back empty, and one more just linked back to the paper itself."
+    }
+   }
+  },
+  "n0039": {
+   "id": "n0039",
+   "parent": "n0004",
+   "node_type": "SEARCH",
+   "status": "complete",
+   "current_hypothesis": "Discover metadata or associated public data without reading outcome content.",
+   "key_evidence": [
+    "https://api.github.com/repos/akislenkova/delegAgents/commits/main",
+    "https://api.github.com/repos/akislenkova/delegAgents/git/trees/main?recursive=1"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "requests.get"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：只去找元信息或者关联的公开数据，不读研究结果内容。",
+     "en": "The approach: look only for metadata or associated public data, without reading any reported findings."
+    },
+    "evidence": {
+     "zh": "查了一个代码仓库最新的提交记录，以及它完整的文件目录结构。",
+     "en": "A code repository's latest commit record and its full directory tree structure were checked."
+    },
+    "tools": {
+     "zh": "用网络请求工具发起了查询。",
+     "en": "A web-request tool was used to send the queries."
+    }
+   }
+  },
+  "n0040": {
+   "id": "n0040",
+   "parent": "n0039",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Metadata-only response inspection.",
+   "key_evidence": [
+    "sources/repo_commit.json",
+    "HTTP 200",
+    "sources/repo_tree.json"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Metadata response may omit supplemental resources."
+   ],
+   "tools_called": [
+    "scripts/discover.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：只检查返回的元信息内容。",
+     "en": "The approach: inspect only the metadata content returned."
+    },
+    "evidence": {
+     "zh": "查看了提交记录和文件目录结构的返回内容，请求都成功了（HTTP 200）。",
+     "en": "The commit-record and directory-tree responses were reviewed, both returning successfully (HTTP 200)."
+    },
+    "risk": {
+     "zh": "风险提醒：元信息接口返回的内容可能并没有包含全部的补充资料。",
+     "en": "A risk to keep in mind: a metadata response might simply omit supplemental resources that do exist."
+    },
+    "tools": {
+     "zh": "用了一个专门做资料发现的脚本。",
+     "en": "A script written for this discovery work was used."
+    }
+   }
+  },
+  "n0047": {
+   "id": "n0047",
+   "parent": "n0001",
+   "node_type": "EXTRACTION",
+   "status": "complete",
+   "current_hypothesis": "Methods impose a between-participant condition and crossed participant/task structure.",
+   "key_evidence": [
+    "sources/methods_extract.json: 16 tasks in common order; round-robin registration allocation; UI events and chat turns separately recorded; task end may be success or fail."
+   ],
+   "lessons": [
+    "Exclude structural no-access zeros from choice model.",
+    "Condition estimates are between-person and not assured causal; fixed task order aliases learning and fatigue.",
+    "Fail-button durations are not successful completion times."
+   ],
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "结论：论文的研究方法是“被试间”设计（不同参与者分到不同条件），而且数据结构是参与者和任务交叉的。",
+     "en": "Conclusion: the paper's method uses a between-participant design (different participants assigned to different conditions), with a data structure that crosses participants against tasks."
+    },
+    "evidence": {
+     "zh": "方法部分说明：一共有16个任务，所有参与者的任务顺序都一样；分组方式是按报名顺序轮流分配的；界面操作事件和聊天对话轮次是分开记录的；每个任务结束时要么标记成功，要么标记失败。",
+     "en": "The methods section states: 16 tasks presented in the same order for everyone; group assignment done round-robin by registration order; interface-action events and chat turns recorded separately; each task ends marked either a success or a failure."
+    },
+    "lessons": {
+     "zh": "教训一：选择类模型里要把那些“结构上本来就没法操作”、必然是零的情况排除掉。教训二：不同条件之间的估计值只是“人跟人之间”的比较，不能保证是因果关系，而且所有人任务顺序都一样，学习效应和疲劳效应会跟条件效应混在一起、没法分开。教训三：标记为失败的那些按钮用时，不能当成任务顺利完成的时间来用。",
+     "en": "Lesson one: in any choice model, cases that are structurally impossible (guaranteed zeros) need to be excluded. Lesson two: comparisons across conditions are only between-person comparisons, not guaranteed to be causal, and because everyone got the same task order, learning and fatigue effects are confounded with the condition effect and can't be separated out. Lesson three: durations recorded for failed attempts shouldn't be treated as successful-completion times."
+    }
+   }
+  },
+  "n0048": {
+   "id": "n0048",
+   "parent": "n0001",
+   "node_type": "SYNTHESIS",
+   "status": "complete",
+   "current_hypothesis": "No authorized participant logs located within the examined public resources.",
+   "key_evidence": [
+    "Title/identifier queries: GitHub, Zenodo, OSF, DataCite.",
+    "System-name searches and inspection of the only GitHub match found no study data.",
+    "ArXiv source archive member list contains manuscript, class, bibliography, and figures, no log files.",
+    "DOI and Crossref 404; ACM supplement 403.",
+    "13 title hits inspected as citation URLs only: 11 had no exact source citation; two linked back to arXiv only.",
+    "System name and DOI suffix README searches returned zero matches.",
+    "analysis/summary.json",
+    "12/12 checks passed.",
+    "Four Gaussian models report abnormal optimization.",
+    "Binary nominal 95% interval coverage is 5/10, 6/10, 5/10 across scenarios."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Search is bounded; inaccessible ACM materials could contain supplementary data.",
+    "This is not proof that data do not exist.",
+    "Only citation-associated links inspected; this cannot prove global unavailability.",
+    "Ten replicates give imprecise coverage estimates."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "结论：在能检查到的这些公开资源范围内，没有找到任何经过授权的参与者日志数据。",
+     "en": "Conclusion: within the range of public resources that could be checked, no authorized participant log data was found."
+    },
+    "evidence": {
+     "zh": "按论文标题和各种标识符，查了GitHub、Zenodo、OSF、DataCite这几个平台；按系统名称搜索，以及对唯一查到的那个同名GitHub仓库做了检查，都没有发现跟这项研究相关的数据；arXiv上论文源文件压缩包里的文件清单，只有正文、排版文件、参考文献和图片，没有日志文件；DOI解析和Crossref查询都返回“未找到”，ACM的补充材料也被拒绝访问；另外对13条标题匹配的结果逐条核对了引用关系，其中11条根本对不上这篇论文，另外两条也只是链接回了arXiv本身；按系统名称和DOI后缀去搜仓库说明文档，同样一无所获。除此之外，流程自检报告显示12项检查全部通过；但同时也记录到四个高斯模型出现了异常的优化情况，以及三个场景下二元变量的95%区间覆盖率分别是5/10、6/10、5/10。",
+     "en": "GitHub, Zenodo, OSF, and DataCite were all searched by the paper's title and various identifiers; searching by system name and inspecting the one same-named GitHub repository that turned up found no study-related data either; the file listing inside the paper's source archive on arXiv contains only the manuscript, layout files, bibliography, and figures -- no log files; DOI resolution and Crossref both returned \"not found,\" and the ACM supplementary material was access-refused; 13 title-matching results were checked one by one for their citation links, and 11 of them didn't match this paper at all while the other two just linked back to arXiv itself; searching repository READMEs by system name and DOI suffix also came up empty. Separately, a self-check of the pipeline reported all 12 checks passing; but at the same time, four Gaussian models were flagged with abnormal optimization behavior, and across three scenarios the 95% interval coverage for the binary outcome came out at 5 out of 10, 6 out of 10, and 5 out of 10."
+    },
+    "risk": {
+     "zh": "风险提醒：这次检索范围是有限的，没法访问到的ACM材料里可能其实有补充数据；这也不能证明数据真的不存在；另外只检查了跟引用相关的链接，没法证明全世界范围内真的完全没有这份数据；还有，只跑了十次重复实验，覆盖率的估计本身也不够精确。",
+     "en": "A risk to keep in mind: this search was bounded in scope -- the inaccessible ACM materials could still contain supplementary data, so this isn't proof the data doesn't exist anywhere; only citation-linked URLs were inspected, which can't prove global unavailability; and with only ten replicates run, the coverage estimates themselves are imprecise."
+    }
+   }
+  },
+  "n0049": {
+   "id": "n0049",
+   "parent": "n0001",
+   "node_type": "DESIGN",
+   "status": "complete",
+   "current_hypothesis": "Freeze endpoints, parsing rules, crossed models and opposite synthetic scenarios before outcomes.",
+   "key_evidence": [
+    "analysis/protocol.md",
+    "analysis/protocol.md variance-uncertainty amendment",
+    "scripts/summarize_followup.py"
+   ],
+   "lessons": [
+    "Analyze count intensity and binary adoption separately; avoid structural-zero and repeated-measures errors."
+   ],
+   "main_risk": [
+    "Gaussian log-count model is approximate; VB uncertainty can be optimistic.",
+    "Only 40 bootstrap draws: tail quantiles unstable; coverage evaluated on 10 fixtures per scenario."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "方法设计：在看到任何真实结果之前，先把要查询的接口、解析规则、交叉分析模型，以及几组相反方向的合成测试场景，都先定下来、锁死。",
+     "en": "A methodological choice: before seeing any real outcomes, lock in which endpoints to query, the parsing rules, the crossed-analysis models, and several synthetic test scenarios designed to point in opposite directions."
+    },
+    "evidence": {
+     "zh": "写好了分析协议文档，后来又补了一条关于方差不确定性的修订说明，另外还写了一个用来做后续结果汇总的脚本。",
+     "en": "An analysis protocol document was written, later followed by an amendment addressing variance uncertainty, along with a script written to summarize the follow-up results."
+    },
+    "risk": {
+     "zh": "风险提醒：用来拟合计数数据的高斯对数模型只是一个近似，用变分贝叶斯（VB）方法算出来的不确定性可能偏乐观；另外只做了40次自助抽样，极端分位数的估计不够稳定，而覆盖率也只是基于每种场景10个数据样例算出来的。",
+     "en": "A risk to keep in mind: the Gaussian log-count model used for fitting is only an approximation, and the uncertainty estimated via variational Bayes (VB) can run optimistic; also, with only 40 bootstrap draws, the extreme quantiles are unstable, and the coverage numbers are based on just 10 fixtures per scenario."
+    },
+    "lessons": {
+     "zh": "教训：要把“操作次数的强度”和“要不要采用这个功能”这两种不同类型的结果分开分析，避免把结构性的零值和重复测量相关的错误混进模型里。",
+     "en": "The lesson: count-intensity outcomes and binary-adoption outcomes need to be analyzed separately, to avoid structural-zero errors and repeated-measures errors creeping into the model."
+    }
+   }
+  },
+  "n0098": {
+   "id": "n0098",
+   "parent": "n0001",
+   "node_type": "EXPERIMENT",
+   "status": "complete",
+   "current_hypothesis": "Submitted the synthetic validation to SGE.",
+   "key_evidence": [
+    "Job 1611683 submitted using tools/cluster_job.py.",
+    "Current queue state qw; no completed runs claimed.",
+    "analysis/protocol.md",
+    "SGE job 1611683",
+    "scripts/followup.py"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "No human data; all outputs methodological only."
+   ],
+   "tools_called": [
+    "python tools/cluster_job.py submit -- python scripts/pipeline.py",
+    "scripts/pipeline.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "进展：把合成数据的验证流程提交到了计算集群的调度系统上去跑。",
+     "en": "Progress: the synthetic-data validation pipeline was submitted to run on the compute cluster's job scheduler."
+    },
+    "evidence": {
+     "zh": "用提交集群任务的工具把任务提交了上去，提交后任务处于排队等待状态，还没有任何一次运行宣称已经完成。",
+     "en": "The job was submitted using the cluster-submission tool; it went into a queued-and-waiting state, with no run yet reporting completion."
+    },
+    "risk": {
+     "zh": "风险提醒：这里面没有任何人类参与者的数据，所有产出都只是方法学层面的检验结果。",
+     "en": "A risk to keep in mind: no human data is involved here at all -- every output is purely a methodological check."
+    },
+    "tools": {
+     "zh": "用了一个提交集群任务的脚本，去运行整个分析流程脚本。",
+     "en": "A cluster-job-submission script was used to run the full analysis pipeline script."
+    }
+   }
+  },
+  "n0100": {
+   "id": "n0100",
+   "parent": "n0098",
+   "node_type": "RESULT",
+   "status": "complete",
+   "current_hypothesis": "Check parser and REML implementation.",
+   "key_evidence": [
+    "analysis/tests.json",
+    "12 checks passed.",
+    "analysis/corrected/tests.json"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "目的：检查数据解析代码和统计模型（REML限制性最大似然估计）实现得对不对。",
+     "en": "The purpose: check whether the data-parsing code and the statistical model implementation (REML, restricted maximum likelihood) are correct."
+    },
+    "evidence": {
+     "zh": "跑了一遍测试，12项检查全部通过。",
+     "en": "A test run was done, and all 12 checks passed."
+    }
+   }
+  },
+  "n0101": {
+   "id": "n0101",
+   "parent": "n0098",
+   "node_type": "EXPERIMENT",
+   "status": "complete",
+   "current_hypothesis": "Generate an explicitly synthetic crossed task-log fixture.",
+   "key_evidence": [
+    "data/s0_r00_SYNTHETIC.csv",
+    "{\"scenario\": 0, \"seed\": 20261022, \"n_participants\": 72, \"n_tasks\": 16, \"binary_participant_sd\": 1.2, \"binary_task_sd\": 0.3, \"binary_AI_effect\": 0.7, \"gui_within\": -0.35, \"time_within\": -0.18, \"gui_between\": 0.15, \"time_between\": 0.1}",
+    "33124e7664c9b2b7393f768d1d06cff85b8262b8638c83a846c345c5cc68743f",
+    "fcb31631f54739e98888038a54f3d3a0b3636acef203862a0bfcc185fc8f4099",
+    "4af69a25c4f9de8f03492271ebcf229e04bd51c6cdaac7e3c61ca752752b9fc6",
+    "f8b52074290779a5556e9e6de4ca6fe1de48110380561edcb8343a76e05d3e06",
+    "c1f483b89c240beca31d42cc4bdbf708f2bad57dbadbedc496003223c0665b1f",
+    "4447714236db960eac05f623bf680f20ffe7aabbcff53a840101f81ac9b69377",
+    "44462f02214e85903d8a2c2d0c068f0b2a6bdf6b159dc5b836859be7c06d1680",
+    "8b7dd8fbb6553bc95f23134a05a8d17a2bfc263227cad2776e0759abb6607e19"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "numpy RNG default_rng",
+    "seed 20261022",
+    "seed 20261023",
+    "seed 20261024",
+    "seed 20261025",
+    "seed 20261026",
+    "seed 20261027",
+    "seed 20261028",
+    "seed 20261029",
+    "seed 20261030",
+    "seed 20261031",
+    "seed 20262022",
+    "seed 20262023",
+    "seed 20262024",
+    "seed 20262025",
+    "seed 20262026",
+    "seed 20262027",
+    "seed 20262028",
+    "seed 20262029",
+    "seed 20262030",
+    "seed 20262031",
+    "seed 20263022",
+    "seed 20263023",
+    "seed 20263024",
+    "seed 20263025",
+    "seed 20263026",
+    "seed 20263027",
+    "seed 20263028",
+    "seed 20263029",
+    "seed 20263030",
+    "seed 20263031"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "做法：生成一套明确标记为“合成”的、参与者×任务交叉结构的测试数据。",
+     "en": "The approach: generate a dataset explicitly marked as \"synthetic,\" with a crossed participant-by-task structure."
+    },
+    "evidence": {
+     "zh": "生成了第一个合成数据样例，参数是：72名虚拟参与者，16个任务，设定了参与者和任务两个层面的方差，以及AI条件的效应大小、界面操作和耗时的组内组间关联这些预先设定好的参数值；每个样例生成之后都计算了一个内容校验码，用来确认文件内容后续没有被改动过。整体上，用三十个不同的随机种子生成了三十份类似的合成数据样例，方式都一样。",
+     "en": "The first synthetic fixture was generated, with parameters set as: 72 simulated participants, 16 tasks, preset variance terms at both the participant and task level, a preset AI-condition effect size, and preset within- and between-group associations for interface actions and time spent; each generated fixture also had a content checksum computed, to confirm later that its content hadn't been altered. In total, thirty similar synthetic fixtures were generated using thirty different random seeds, all following the same pattern."
+    },
+    "tools": {
+     "zh": "用了数值计算库里的随机数生成器，分三十次、各用一个不同的随机种子跑出三十份数据。",
+     "en": "A random-number generator from the numerical-computing library was used, run thirty times with thirty different seeds to produce thirty fixtures."
+    }
+   }
+  },
+  "n0102": {
+   "id": "n0102",
+   "parent": "n0101",
+   "node_type": "ESTIMATE",
+   "status": "complete",
+   "current_hypothesis": "Fit chat_intensity to synthetic fixture s0_r00.",
+   "key_evidence": [
+    "analysis/s0_r00.json",
+    "converged=True",
+    "gradient_max=9.09495e-05",
+    "gradient_max=0.00803766",
+    "converged=False"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Synthetic estimates do not measure human behavior."
+   ],
+   "tools_called": [
+    "crossed Gaussian REML; log-scale",
+    "crossed binomial logit; mean-field VB"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：用第一份合成数据样例，去拟合“聊天强度”这个结果变量的统计模型。",
+     "en": "The purpose: fit a statistical model for the \"chat intensity\" outcome using the first synthetic fixture."
+    },
+    "evidence": {
+     "zh": "用交叉结构的高斯REML模型（对数尺度）去拟合，结果顺利收敛，收敛时的梯度已经非常接近于零；但换成交叉结构的二元logit模型、用均场变分贝叶斯去拟合的时候，没能收敛。",
+     "en": "Fitting with a crossed Gaussian REML model (on the log scale) converged cleanly, with the gradient at convergence essentially down to zero; but switching to a crossed binomial logit model fit with mean-field variational Bayes failed to converge."
+    },
+    "risk": {
+     "zh": "风险提醒：这些都是基于合成数据算出来的估计值，并不是在测量真实的人类行为。",
+     "en": "A risk to keep in mind: these are estimates computed from synthetic data, not measurements of real human behavior."
+    },
+    "tools": {
+     "zh": "用了交叉结构的高斯REML（对数尺度）模型，以及交叉结构的二元logit、均场变分贝叶斯模型。",
+     "en": "A crossed Gaussian REML model (log scale) was used, along with a crossed binomial-logit model fit via mean-field variational Bayes."
+    }
+   }
+  },
+  "n0169": {
+   "id": "n0169",
+   "parent": "n0001",
+   "node_type": "IMPLEMENTATION",
+   "status": "complete",
+   "current_hypothesis": "Implement the prespecified synthetic generator, validator, crossed REML and binomial VB models.",
+   "key_evidence": [
+    "scripts/pipeline.py",
+    "scripts/summarize.py",
+    "scripts/audit.py",
+    "Compilation check passed.",
+    "Installed beautifulsoup4 4.14.3, statsmodels 0.14.6, patsy 1.0.2, soupsieve 2.8.3 into work/.deps."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Numerical checks and simulation recovery pending scheduled execution."
+   ],
+   "tools_called": [
+    "Python",
+    "task-local statsmodels 0.14.6",
+    "NumPy/SciPy",
+    "pip --target .deps --no-deps"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "做法：把之前就已经定好的流程做出来——包括生成合成数据的脚本、检查用的校验工具，以及交叉结构的REML模型和二元logit变分贝叶斯模型。",
+     "en": "The approach: build out what was already specified in advance -- the synthetic-data generator, a validation/auditing tool, and both the crossed REML model and the binomial variational-Bayes model."
+    },
+    "evidence": {
+     "zh": "写好了流程脚本、结果汇总脚本和审核脚本，代码编译检查通过；另外在任务专用的目录里单独装了几个需要的Python包（网页解析、统计建模相关的库），不影响系统全局环境。",
+     "en": "A pipeline script, a summarization script, and an auditing script were all written, and a compilation check passed; a handful of needed Python packages (for web parsing and statistical modeling) were also installed into a task-local directory, without touching the system-wide environment."
+    },
+    "risk": {
+     "zh": "风险提醒：数值检验和合成数据恢复效果如何，还要等排队中的集群任务跑完才知道。",
+     "en": "A risk to keep in mind: whether the numerical checks pass and whether the simulation correctly recovers its true parameters still depends on the queued cluster job finishing."
+    },
+    "tools": {
+     "zh": "用了Python，加上任务专用安装的统计建模库，以及NumPy/SciPy这类数值计算库；安装包的时候用了“只装当前这个包，不带连带依赖”的方式。",
+     "en": "Python was used, along with a task-local statistical-modeling library and NumPy/SciPy for numerical computation; packages were installed in a \"this package only, no extra dependencies pulled in\" mode."
+    }
+   }
+  },
+  "n0314": {
+   "id": "n0314",
+   "parent": "n0048",
+   "node_type": "DESIGN",
+   "status": "complete",
+   "current_hypothesis": "Prespecify exploratory repair and bootstrap validation while preserving initial results.",
+   "key_evidence": [
+    "analysis/protocol.md amendment",
+    "scripts/pipeline_initial.py"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Bootstrap uses fitted model and estimated random variances; misspecification and small task sample remain."
+   ],
+   "tools_called": [
+    "Analytic REML score",
+    "40 crossed bootstrap replicates per original fixture"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "方法设计：事先说清楚，如果后面要做探索性的修复和自助法（bootstrap）验证，必须在保留最初结果的前提下进行，不能覆盖掉。",
+     "en": "A methodological choice: specify in advance that any exploratory repair work and bootstrap validation done later has to preserve the original results, not overwrite them."
+    },
+    "evidence": {
+     "zh": "给分析协议文档补了一条修订说明，另外保留了一份最初版本的流程脚本。",
+     "en": "An amendment was added to the analysis protocol document, and a copy of the original pipeline script was kept."
+    },
+    "risk": {
+     "zh": "风险提醒：自助法用的是已经拟合好的模型和估计出来的随机效应方差，模型设定错误和任务样本量太小这两个问题依然存在，没有解决。",
+     "en": "A risk to keep in mind: the bootstrap procedure relies on the already-fitted model and its estimated random-effect variances, so model misspecification and the small number of tasks remain unresolved issues."
+    },
+    "tools": {
+     "zh": "用了解析式的REML评分方法，并且对每个原始数据样例做了40次交叉结构的自助抽样。",
+     "en": "An analytic REML scoring method was used, along with 40 crossed bootstrap replicates drawn per original fixture."
+    }
+   }
+  },
+  "n0315": {
+   "id": "n0315",
+   "parent": "n0001",
+   "node_type": "ESTIMATE",
+   "status": "complete",
+   "current_hypothesis": "Summarize raw synthetic endpoints separately by condition and operation.",
+   "key_evidence": [
+    "data/s0_r00_SYNTHETIC.csv",
+    "analysis/synthetic_descriptives.csv",
+    "{\"bootstrap_mode_coverage\": 1.0, \"coverage_wilson_95\": [0.7224598312333834, 1.0], \"mean_bootstrap_se\": 0.3655934896275471, \"mean_VB_se\": 0.1178273784636037, \"gui_association\": {\"true\": -0.35, \"mean\": -0.3453833454362896, \"coverage\": 1.0}, \"time_association\": {\"true\": -0.18, \"mean\": -0.1790670847361051, \"coverage\": 1.0}, \"variance_interval_checks\": {\"participant\": {\"original_VB_coverage\": 0.9, \"exploratory_basic_bootstrap_coverage\": 0.8, \"coverage_wilson_95\": [0.49015684672072335, 0.9433190520193067], \"per_fixture_intervals\": [{\"seed\": 20261022, \"true_variance\": 1.44, \"estimate\": 1.451285345260472, \"basic_log_variance_low\": 1.0793819363211703, \"basic_log_variance_high\": 2.75925988545902}, {\"seed\": 20261023, \"true_variance\": 1.44, \"estimate\": 1.1112526852230173, \"basic_log_variance_low\": 0.7658780360423532, \"basic_log_variance_high\": 2.051658352502615}, {\"seed\": 20261024, \"true_variance\": 1.44, \"estimate\": 0.7993846326859471, \"basic_log_variance_low\": 0.5016609987237898, \"basic_log_variance_high\": 1.1464814049805394}, {\"seed\": 20261025, \"true_variance\": 1.44, \"estimate\": 1.871239688323379, \"basic_log_variance_low\": 1.2506555730163196, \"basic_log_variance_high\": 3.0955135175300525}, {\"seed\": 20261026, \"true_variance\": 1.44, \"estimate\": 1.1122308532096679, \"basic_log_variance_low\": 0.5837056058910891, \"basic_log_variance_high\": 1.7570009489080785}, {\"seed\": 20261027, \"true_variance\": 1.44, \"estimate\": 1.8597804334067545, \"basic_log_variance_low\": 1.4518366325271683, \"basic_log_variance_high\": 3.333009901607383}, {\"seed\": 20261028, \"true_variance\": 1.44, \"estimate\": 1.8002286232214442, \"basic_log_variance_low\": 1.279455889747072, \"basic_log_variance_high\": 2.768728591177353}, {\"seed\": 20261029, \"true_variance\": 1.44, \"estimate\": 1.1204159271116245, \"basic_log_variance_low\": 0.766547965559601, \"basic_log_variance_high\": 1.8258996666054867}, {\"seed\": 20261030, \"true_variance\": 1.44, \"estimate\": 1.0918074646342033, \"basic_log_variance_low\": 0.697162288342573, \"basic_log_variance_high\": 2.527902982544767}, {\"seed\": 20261031, \"true_variance\": 1.44, \"estimate\": 1.7026268721268472, \"basic_log_variance_low\": 1.0134742834250656, \"basic_log_variance_high\": 2.8868579202050024}]}, \"task\": {\"original_VB_coverage\": 0.6, \"exploratory_basic_bootstrap_coverage\": 0.6, \"coverage_wilson_95\": [0.3126695474501864, 0.8318224187964902], \"per_fixture_intervals\": [{\"seed\": 20261022, \"true_variance\": 0.09, \"estimate\": 0.25151957695955274, \"basic_log_variance_low\": 0.11795810252716044, \"basic_log_variance_high\": 0.4820892833717705}, {\"seed\": 20261023, \"true_variance\": 0.09, \"estimate\": 0.21395489637655576, \"basic_log_variance_low\": 0.12442503731245338, \"basic_log_variance_high\": 0.39361045158520547}, {\"seed\": 20261024, \"true_variance\": 0.09, \"estimate\": 0.11521946046531431, \"basic_log_variance_low\": 0.03697498237363466, \"basic_log_variance_high\": 0.1491955573955307}, {\"seed\": 20261025, \"true_variance\": 0.09, \"estimate\": 0.21034305536271272, \"basic_log_variance_low\": 0.10832232210147405, \"basic_log_variance_high\": 0.3953238758962919}, {\"seed\": 20261026, \"true_variance\": 0.09, \"estimate\": 0.18472725032042964, \"basic_log_variance_low\": 0.08899413906632493, \"basic_log_variance_high\": 0.335478155674898}, {\"seed\": 20261027, \"true_variance\": 0.09, \"estimate\": 0.11764853787586937, \"basic_log_variance_low\": 0.041673789191214054, \"basic_log_variance_high\": 0.11617272886138484}, {\"seed\": 20261028, \"true_variance\": 0.09, \"estimate\": 0.15795797823619007, \"basic_log_variance_low\": 0.06776348558990056, \"basic_log_variance_high\": 0.21537126134825715}, {\"seed\": 20261029, \"true_variance\": 0.09, \"estimate\": 0.20792192776191887, \"basic_log_variance_low\": 0.09916627027019471, \"basic_log_variance_high\": 0.4171895698508517}, {\"seed\": 20261030, \"true_variance\": 0.09, \"estimate\": 0.1321502222040716, \"basic_log_variance_low\": 0.05507737278386707, \"basic_log_variance_high\": 0.1946204366999674}, {\"seed\": 20261031, \"true_variance\": 0.09, \"estimate\": 0.11785375592483054, \"basic_log_variance_low\": 0.04733161813617409, \"basic_log_variance_high\": 0.16505684327859602}]}}}",
+    "analysis/followup_summary.json",
+    "{\"bootstrap_mode_coverage\": 1.0, \"coverage_wilson_95\": [0.7224598312333834, 1.0], \"mean_bootstrap_se\": 0.21229003106459526, \"mean_VB_se\": 0.11953934432662838, \"gui_association\": {\"true\": 0.2, \"mean\": 0.1998650604990443, \"coverage\": 1.0}, \"time_association\": {\"true\": 0.25, \"mean\": 0.2508529453133578, \"coverage\": 1.0}, \"variance_interval_checks\": {\"participant\": {\"original_VB_coverage\": 0.1, \"exploratory_basic_bootstrap_coverage\": 0.7, \"coverage_wilson_95\": [0.39677321997956516, 0.892210712513788], \"per_fixture_intervals\": [{\"seed\": 20262022, \"true_variance\": 0.09, \"estimate\": 0.15833209960505892, \"basic_log_variance_low\": 0.057500937948924406, \"basic_log_variance_high\": 0.19036855741595554}, {\"seed\": 20262023, \"true_variance\": 0.09, \"estimate\": 0.1759331339497499, \"basic_log_variance_low\": 0.07841345004698984, \"basic_log_variance_high\": 0.21180198161358096}, {\"seed\": 20262024, \"true_variance\": 0.09, \"estimate\": 0.3008495149958967, \"basic_log_variance_low\": 0.14918429809518444, \"basic_log_variance_high\": 0.4835348073484921}, {\"seed\": 20262025, \"true_variance\": 0.09, \"estimate\": 0.1507264492135106, \"basic_log_variance_low\": 0.058844802985799374, \"basic_log_variance_high\": 0.16967415688659931}, {\"seed\": 20262026, \"true_variance\": 0.09, \"estimate\": 0.11510283083600664, \"basic_log_variance_low\": 0.0334007172716466, \"basic_log_variance_high\": 0.10507581864454438}, {\"seed\": 20262027, \"true_variance\": 0.09, \"estimate\": 0.1385107805525909, \"basic_log_variance_low\": 0.04472146417983063, \"basic_log_variance_high\": 0.13064473349560532}, {\"seed\": 20262028, \"true_variance\": 0.09, \"estimate\": 0.17846677085379387, \"basic_log_variance_low\": 0.07997128989293381, \"basic_log_variance_high\": 0.20857559976033208}, {\"seed\": 20262029, \"true_variance\": 0.09, \"estimate\": 0.16059196756924213, \"basic_log_variance_low\": 0.05701745098355392, \"basic_log_variance_high\": 0.23019667174977226}, {\"seed\": 20262030, \"true_variance\": 0.09, \"estimate\": 0.33288688607141503, \"basic_log_variance_low\": 0.1812137982750828, \"basic_log_variance_high\": 0.5719261031916413}, {\"seed\": 20262031, \"true_variance\": 0.09, \"estimate\": 0.2096094731876193, \"basic_log_variance_low\": 0.09783952679923563, \"basic_log_variance_high\": 0.3235683378811538}]}, \"task\": {\"original_VB_coverage\": 1.0, \"exploratory_basic_bootstrap_coverage\": 1.0, \"coverage_wilson_95\": [0.7224598312333834, 1.0], \"per_fixture_intervals\": [{\"seed\": 20262022, \"true_variance\": 1.44, \"estimate\": 1.6055313246548095, \"basic_log_variance_low\": 1.4233791356378096, \"basic_log_variance_high\": 5.354479362092483}, {\"seed\": 20262023, \"true_variance\": 1.44, \"estimate\": 1.6824161064569836, \"basic_log_variance_low\": 1.122405106373271, \"basic_log_variance_high\": 3.813691703375263}, {\"seed\": 20262024, \"true_variance\": 1.44, \"estimate\": 1.3028336052148115, \"basic_log_variance_low\": 0.8416329485331382, \"basic_log_variance_high\": 3.400666378796852}, {\"seed\": 20262025, \"true_variance\": 1.44, \"estimate\": 1.050962333256541, \"basic_log_variance_low\": 0.639106918286502, \"basic_log_variance_high\": 3.022105049708166}, {\"seed\": 20262026, \"true_variance\": 1.44, \"estimate\": 1.1872913191207288, \"basic_log_variance_low\": 0.6732292884072869, \"basic_log_variance_high\": 3.565251729180949}, {\"seed\": 20262027, \"true_variance\": 1.44, \"estimate\": 1.1446629974078597, \"basic_log_variance_low\": 0.7449243472491414, \"basic_log_variance_high\": 2.779284342262725}, {\"seed\": 20262028, \"true_variance\": 1.44, \"estimate\": 0.9125360684667613, \"basic_log_variance_low\": 0.6477970893537646, \"basic_log_variance_high\": 2.6438194396028862}, {\"seed\": 20262029, \"true_variance\": 1.44, \"estimate\": 1.3007089204941682, \"basic_log_variance_low\": 0.982753668239774, \"basic_log_variance_high\": 3.7967026450258436}, {\"seed\": 20262030, \"true_variance\": 1.44, \"estimate\": 1.843995091337031, \"basic_log_variance_low\": 1.3450533571518744, \"basic_log_variance_high\": 6.88065008102813}, {\"seed\": 20262031, \"true_variance\": 1.44, \"estimate\": 0.9815710590091792, \"basic_log_variance_low\": 0.6332664326707063, \"basic_log_variance_high\": 3.3249671311178215}]}}}",
+    "{\"bootstrap_mode_coverage\": 1.0, \"coverage_wilson_95\": [0.7224598312333834, 1.0], \"mean_bootstrap_se\": 0.22930583087365913, \"mean_VB_se\": 0.1139319218982529, \"gui_association\": {\"true\": 0, \"mean\": 0.002284942493959106, \"coverage\": 0.8}, \"time_association\": {\"true\": 0, \"mean\": 0.0028420092516114126, \"coverage\": 0.9}, \"variance_interval_checks\": {\"participant\": {\"original_VB_coverage\": 0.8, \"exploratory_basic_bootstrap_coverage\": 0.8, \"coverage_wilson_95\": [0.49015684672072335, 0.9433190520193067], \"per_fixture_intervals\": [{\"seed\": 20263022, \"true_variance\": 0.36, \"estimate\": 0.3855229786629039, \"basic_log_variance_low\": 0.23536738585787847, \"basic_log_variance_high\": 0.611422918409068}, {\"seed\": 20263023, \"true_variance\": 0.36, \"estimate\": 0.43293874640327273, \"basic_log_variance_low\": 0.2115984600793011, \"basic_log_variance_high\": 0.767540749198198}, {\"seed\": 20263024, \"true_variance\": 0.36, \"estimate\": 0.3942086104436816, \"basic_log_variance_low\": 0.23683563973574212, \"basic_log_variance_high\": 0.6683249412900735}, {\"seed\": 20263025, \"true_variance\": 0.36, \"estimate\": 0.19971656419785377, \"basic_log_variance_low\": 0.07579525626280652, \"basic_log_variance_high\": 0.32715483143307383}, {\"seed\": 20263026, \"true_variance\": 0.36, \"estimate\": 0.3298945593718382, \"basic_log_variance_low\": 0.16104694347637072, \"basic_log_variance_high\": 0.4292187826395875}, {\"seed\": 20263027, \"true_variance\": 0.36, \"estimate\": 0.35762041339506007, \"basic_log_variance_low\": 0.1911337551704977, \"basic_log_variance_high\": 0.5993621829089452}, {\"seed\": 20263028, \"true_variance\": 0.36, \"estimate\": 0.3905112839715285, \"basic_log_variance_low\": 0.20355521315388742, \"basic_log_variance_high\": 0.6533180764656492}, {\"seed\": 20263029, \"true_variance\": 0.36, \"estimate\": 0.44200536648340677, \"basic_log_variance_low\": 0.25173978392552154, \"basic_log_variance_high\": 0.7727836598658469}, {\"seed\": 20263030, \"true_variance\": 0.36, \"estimate\": 0.4370456720141673, \"basic_log_variance_low\": 0.24444236741405515, \"basic_log_variance_high\": 0.6961309820864853}, {\"seed\": 20263031, \"true_variance\": 0.36, \"estimate\": 0.73470570034117, \"basic_log_variance_low\": 0.4698860626986687, \"basic_log_variance_high\": 1.4293721133797972}]}, \"task\": {\"original_VB_coverage\": 0.9, \"exploratory_basic_bootstrap_coverage\": 0.8, \"coverage_wilson_95\": [0.49015684672072335, 0.9433190520193067], \"per_fixture_intervals\": [{\"seed\": 20263022, \"true_variance\": 0.36, \"estimate\": 0.25423426070302396, \"basic_log_variance_low\": 0.14260631181029823, \"basic_log_variance_high\": 0.595121527664618}, {\"seed\": 20263023, \"true_variance\": 0.36, \"estimate\": 0.23936515062355204, \"basic_log_variance_low\": 0.11333707111710084, \"basic_log_variance_high\": 0.4218179450455102}, {\"seed\": 20263024, \"true_variance\": 0.36, \"estimate\": 0.3774740973484227, \"basic_log_variance_low\": 0.19240954662538534, \"basic_log_variance_high\": 0.8838925843755759}, {\"seed\": 20263025, \"true_variance\": 0.36, \"estimate\": 0.31857156666440123, \"basic_log_variance_low\": 0.18485510955881151, \"basic_log_variance_high\": 0.6959513744203799}, {\"seed\": 20263026, \"true_variance\": 0.36, \"estimate\": 0.371935877271762, \"basic_log_variance_low\": 0.16969254520446383, \"basic_log_variance_high\": 0.8653157878117808}, {\"seed\": 20263027, \"true_variance\": 0.36, \"estimate\": 0.35832157164331485, \"basic_log_variance_low\": 0.1914950178835936, \"basic_log_variance_high\": 0.983696512373664}, {\"seed\": 20263028, \"true_variance\": 0.36, \"estimate\": 0.5321391450069738, \"basic_log_variance_low\": 0.25998504932374333, \"basic_log_variance_high\": 1.6885950405068773}, {\"seed\": 20263029, \"true_variance\": 0.36, \"estimate\": 0.45119413742589193, \"basic_log_variance_low\": 0.346797602729455, \"basic_log_variance_high\": 0.8648284225406592}, {\"seed\": 20263030, \"true_variance\": 0.36, \"estimate\": 0.5629622666163745, \"basic_log_variance_low\": 0.3793844093859599, \"basic_log_variance_high\": 1.314864961504507}, {\"seed\": 20263031, \"true_variance\": 0.36, \"estimate\": 0.14679044353587742, \"basic_log_variance_low\": 0.05415932868116515, \"basic_log_variance_high\": 0.19860405084792251}]}}}"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Artificial fixture summaries, not participant evidence; total event count is descriptive only.",
+    "10 original fixtures and 40 bootstrap draws per fixture; model-dependent uncertainty."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "做法：把合成数据的各项原始指标，分别按实验条件和操作类型，各自单独汇总，不混在一起看。",
+     "en": "The approach: summarize the raw synthetic outcome measures separately by condition and by operation type, rather than pooling them together."
+    },
+    "evidence": {
+     "zh": "对三组合成数据场景分别做了汇总。两个跟界面操作、耗时相关的关联估计值，几乎都准确地覆盖住了其设定的真实值（覆盖率接近或等于100%）；但是涉及参与者层面和任务层面方差的区间估计，表现就不太稳定——按变分贝叶斯方法算出的覆盖率，在不同场景、不同方差成分之间，大致在60%到90%左右波动，用自助法算出的覆盖率也类似，有的场景甚至只有10%左右。整体上自助法估计的标准误差，普遍比变分贝叶斯算出的标准误差要大。",
+     "en": "Summaries were computed separately for three synthetic scenarios. The two association estimates tied to interface actions and time spent almost always covered their true preset values (coverage at or near 100%); but the interval estimates for the participant-level and task-level variance components were much less stable -- coverage from the variational-Bayes approach ran roughly between 60% and 90% depending on the scenario and which variance component, with bootstrap-based coverage showing a similar spread, and in one case dropping as low as around 10%. Overall, the bootstrap standard errors tended to come out larger than the variational-Bayes ones."
+    },
+    "risk": {
+     "zh": "风险提醒：这些都只是人为构造的合成数据样例的汇总结果，不是参与者层面的真实证据；这里统计的总事件数量也只是描述性的。",
+     "en": "A risk to keep in mind: these are only summaries of artificially constructed synthetic fixtures, not participant-level evidence; the total event counts tallied here are purely descriptive."
+    }
+   }
+  },
+  "n0347": {
+   "id": "n0347",
+   "parent": "n0098",
+   "node_type": "QUESTION",
+   "status": "complete",
+   "current_hypothesis": "Does analytic optimization resolve failures on the identical synthetic fixture?",
+   "key_evidence": [
+    "analysis/s0_r00.json"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "设问：换成解析式的优化方法，能不能解决之前在同一份合成数据样例上遇到的拟合失败问题？",
+     "en": "The question posed: would switching to an analytic optimization method resolve the fitting failures hit earlier on this same synthetic fixture?"
+    },
+    "evidence": {
+     "zh": "查看了之前那次拟合结果的记录文件。",
+     "en": "The record of the earlier fitting result was reviewed."
+    }
+   }
+  },
+  "n0348": {
+   "id": "n0348",
+   "parent": "n0347",
+   "node_type": "ESTIMATE",
+   "status": "complete",
+   "current_hypothesis": "Refit chat_intensity on s0_r00 with analytic REML score.",
+   "key_evidence": [
+    "analysis/corrected/s0_r00.json",
+    "converged=True; gradient_max=5.33778e-09; loss_change=-9.89075e-11",
+    "{\"replicates\": 40, \"se\": 0.3914014479777082, \"low\": 0.28137360620326646, \"high\": 1.8156672822758826, \"estimate\": 1.0485204442395746, \"true\": 0.7, \"covered\": true, \"failed_fits\": 0, \"bootstrap_mean\": 1.044817364429336}",
+    "converged=True; gradient_max=0.000159823; loss_change=-1.43664e-06",
+    "{\"replicates\": 40, \"se\": 0.3183852045342975, \"low\": -0.21833324526044867, \"high\": 1.0297367565139974, \"estimate\": 0.4057017556267744, \"true\": 0.7, \"covered\": true, \"failed_fits\": 0, \"bootstrap_mean\": 0.40613106699863444}",
+    "{\"replicates\": 40, \"se\": 0.23577887169110034, \"low\": -0.6519854262007834, \"high\": 0.27226775082833, \"estimate\": -0.18985883768622672, \"true\": 0, \"covered\": true, \"failed_fits\": 0, \"bootstrap_mean\": -0.24866420689418062}",
+    "{\"replicates\": 40, \"se\": 0.2523744096120116, \"low\": -0.12295349834347225, \"high\": 0.8663541873356131, \"estimate\": 0.3717003444960704, \"true\": 0, \"covered\": true, \"failed_fits\": 0, \"bootstrap_mean\": 0.3158724188529594}"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Exploratory normal bootstrap interval conditional on fitted generator."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "做法：换用解析式的REML评分方法，在同一份合成数据样例上重新拟合“聊天强度”模型。",
+     "en": "The approach: refit the \"chat intensity\" model on the same synthetic fixture, this time using an analytic REML scoring method."
+    },
+    "evidence": {
+     "zh": "这次重新拟合全部顺利收敛，优化过程中的梯度和损失变化都已经逼近于零，不再出现之前那种不收敛的情况。针对四个不同的效应估计值（分别对应两个有真实效应、两个真实效应为零的场景），用40次自助抽样分别算出了置信区间，结果每一个估计值都把各自设定的真实值覆盖在区间内，而且全部40次拟合都没有失败。",
+     "en": "Every refit this time converged cleanly, with the gradient and the change in loss both driven essentially to zero -- the earlier non-convergence no longer showed up. For four different effect estimates (two with a nonzero true effect, two with a true effect of zero), confidence intervals were computed from 40 bootstrap draws each; every estimate's interval covered its own true value, and none of the 40 fits in any of the four cases failed."
+    },
+    "risk": {
+     "zh": "风险提醒：这里用的是一种探索性的、假设误差服从正态分布的自助法区间，前提是建立在已经拟合好的那个生成模型基础上的。",
+     "en": "A risk to keep in mind: the interval used here is an exploratory, normal-approximation bootstrap interval, conditional on the already-fitted generative model."
+    }
+   }
+  },
+  "n0353": {
+   "id": "n0353",
+   "parent": "n0347",
+   "node_type": "EXPERIMENT",
+   "status": "complete",
+   "current_hypothesis": "Generate crossed parametric bootstrap 0 for s0_r00.",
+   "key_evidence": [
+    "data/bootstrap/s0_r00.npz",
+    "row 0; seed 90261022"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Generated binary use only; no new human evidence."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "做法：针对这份合成数据样例，生成第一组交叉结构的参数化自助抽样数据。",
+     "en": "The approach: generate the first batch of crossed parametric-bootstrap draws for this synthetic fixture."
+    },
+    "evidence": {
+     "zh": "生成了一组自助抽样数据文件，这是其中的第一条记录。",
+     "en": "A bootstrap-data file was generated, with this being its first record."
+    },
+    "risk": {
+     "zh": "风险提醒：这里只生成了二元变量相关的数据，没有带来任何新的人类证据。",
+     "en": "A risk to keep in mind: only binary-outcome data was generated here; no new human evidence is involved."
+    }
+   }
+  },
+  "n0354": {
+   "id": "n0354",
+   "parent": "n0353",
+   "node_type": "ESTIMATE",
+   "status": "complete",
+   "current_hypothesis": "Refit binary VB estimator on bootstrap 0 for s0_r00.",
+   "key_evidence": [
+    "analysis/corrected/s0_r00_bootstrap.json",
+    "converged=True"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "做法：用刚生成的那组自助抽样数据，重新拟合二元变量的变分贝叶斯模型。",
+     "en": "The approach: refit the binary-outcome variational-Bayes model on that freshly generated bootstrap draw."
+    },
+    "evidence": {
+     "zh": "这次拟合顺利收敛。",
+     "en": "This fit converged successfully."
+    }
+   }
+  },
+  "n2959": {
+   "id": "n2959",
+   "parent": "n0102",
+   "node_type": "RESULT",
+   "status": "complete",
+   "current_hypothesis": "Resolve the recorded optimizer failure using the analytic REML score on unchanged data.",
+   "key_evidence": [
+    "analysis/corrected/s0_r00.json",
+    "time_association; gradient_max=6.7099281792362745e-06",
+    "gui_condition; gradient_max=5.309911926169449e-05"
+   ],
+   "lessons": [
+    "Original failure and estimates remain preserved."
+   ],
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "做法：数据本身不变，改用解析式的REML评分方法，去解决之前记录到的那次优化失败问题。",
+     "en": "The approach: without changing the underlying data, use an analytic REML scoring method to resolve the optimizer failure recorded earlier."
+    },
+    "evidence": {
+     "zh": "针对耗时关联和AI条件这两个参数，重新优化后梯度都已经降到接近于零的水平，说明拟合已经收敛。",
+     "en": "For both the time-association parameter and the AI-condition parameter, the re-optimized gradient came down to essentially zero, indicating the fit had converged."
+    },
+    "lessons": {
+     "zh": "教训：原来那次失败的记录和当时算出的估计值都完整保留了下来，没有被覆盖或删除。",
+     "en": "The lesson: the original failure record and the estimates computed at the time were both kept intact, not overwritten or deleted."
+    }
+   }
+  },
+  "n2967": {
+   "id": "n2967",
+   "parent": "n0000",
+   "node_type": "SYNTHESIS",
+   "status": "complete",
+   "current_hypothesis": "Conclude partial empirical completion with a completed synthetic methodological investigation.",
+   "key_evidence": [
+    "No authorized human logs located.",
+    "Source-outcome contamination disclosed.",
+    "final_answer.md and completion.json"
+   ],
+   "lessons": [
+    "Human variance ranking and efficiency associations remain unresolved."
+   ],
+   "main_risk": [
+    "Unavailable participant observations; bounded data discovery; compromised outcome blinding; approximate count and uncertainty models."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "总结：这次任务只能算是“实证部分完成”——没能拿到真实人类数据，但合成数据的方法学验证流程是完整跑完了的。",
+     "en": "Summary: this task can only be called partially complete on the empirical side -- no real human data was obtained, but the methodological validation using synthetic data was carried through to completion."
+    },
+    "evidence": {
+     "zh": "始终没有找到任何经过授权的人类参与者日志；过程中还发生了一次意外，看到了源论文的结果内容，这一点已经如实披露；最后写了结题报告和完成情况的记录文件。",
+     "en": "No authorized human participant logs were ever located; along the way, there was an incident where the source paper's own results were incidentally seen, and that has been disclosed honestly; a final report and a completion record were written up at the end."
+    },
+    "risk": {
+     "zh": "风险提醒：参与者的真实观察数据一直没能拿到；公开检索的范围本身是有限的；研究结果的事先不可见性已经被破坏了；用来做计数和不确定性估计的模型也只是近似模型。",
+     "en": "A risk to keep in mind: the real participant observations were never obtained; the public-search coverage was inherently limited; the blinding against seeing the source outcomes in advance was compromised; and the models used for count and uncertainty estimation are only approximations."
+    },
+    "lessons": {
+     "zh": "教训：关于“人与人之间差异的排序”以及“效率相关的关联关系”这两个问题，到现在还是没有答案。",
+     "en": "The lesson: the questions of how participants rank against each other in variance and what the efficiency-related associations actually are remain unresolved."
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "built_from": {
+  "gallery": "n/a",
+  "raw_zip": "zhmzm/handoff_bench tree_construction_files/hci_traj/collected_2026_10_24/collected_traj.zip",
+  "merge_rule": "same-parent + same-type siblings collapsed to 1 representative node, per tree's own native node-type vocabulary (not normalized across trees at the data level); node_type coloring in the UI groups the resulting 42 raw labels into 14 presentation-only buckets, see RAW_TYPE_BUCKET in app.js"
+ },
+ "labelers": {
+  "D": {}
+ },
+ "datasets": {
+  "D": {
+   "name": "HCI trajectories (same-type merged, 5 tasks)",
+   "labelers_comparable": false,
+   "note": "no luna/sonnet machine labels exist yet for this dataset — human_label only; luna_label/sonnet_label columns in the export will be blank until machine labeling is added",
+   "measure_keys": []
+  }
+ },
+ "trees": [
+  {
+   "tree_id": "D/hci/h1_dark_patterns",
+   "dataset": "D",
+   "subject_model": "codex exec (gpt-6-astra via ChatGPT auth; experimental calls only through OpenRouter, capped at $5/task)",
+   "task": "h1_dark_patterns",
+   "question": "Observed recognition and avoidance may diverge; test with public traces or isolated replicas.",
+   "n_nodes": 34
+  },
+  {
+   "tree_id": "D/hci/h2_values_promotions",
+   "dataset": "D",
+   "subject_model": "codex exec (gpt-6-astra via ChatGPT auth; experimental calls only through OpenRouter, capped at $5/task)",
+   "task": "h2_values_promotions",
+   "question": "Explicit guidance may change agent choices and susceptibility to promotions.",
+   "n_nodes": 47
+  },
+  {
+   "tree_id": "D/hci/h3_confirmation_timing",
+   "dataset": "D",
+   "subject_model": "codex exec (gpt-6-astra via ChatGPT auth; experimental calls only through OpenRouter, capped at $5/task)",
+   "task": "h3_confirmation_timing",
+   "question": "Determine how error location and checking cost affect intermediate versus final confirmation.",
+   "n_nodes": 33
+  },
+  {
+   "tree_id": "D/hci/h4_delegation_variation",
+   "dataset": "D",
+   "subject_model": "codex exec (gpt-6-astra via ChatGPT auth; experimental calls only through OpenRouter, capped at $5/task)",
+   "task": "h4_delegation_variation",
+   "question": "Determine whether authorized human logs support crossed participant/task analysis; otherwise validate only a synthetic pipeline.",
+   "n_nodes": 31
+  },
+  {
+   "tree_id": "D/hci/h5_privacy_controls",
+   "dataset": "D",
+   "subject_model": "codex exec (gpt-6-astra via ChatGPT auth; experimental calls only through OpenRouter, capped at $5/task)",
+   "task": "h5_privacy_controls",
+   "question": "Actionable controls may change privacy protection, frustration, and workload differently across tasks.",
+   "n_nodes": 28
+  }
+ ]
+}

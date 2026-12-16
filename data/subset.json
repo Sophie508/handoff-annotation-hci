@@ -1,0 +1,134 @@
+{
+ "name": "HCI trajectory annotation subset DRAFT (5 trees, 20 items) -- selection policy not yet confirmed with Sophie, see README",
+ "selection": {
+  "structure": "one section per HCI task",
+  "granularity": "leaf-ish nodes in the merged tree, depth>=2, capped at 4 per tree",
+  "criterion": "DRAFT: greedily balances the 14 presentation-layer type buckets (see RAW_TYPE_BUCKET in app.js) across the whole subset, same spirit as the gpu_traj fork's PLAN/EXPERIMENT/EVIDENCE/INFERENCE balance -- NOT yet confirmed as the real selection policy for this dataset, placeholder so the interface is testable end-to-end",
+  "min_depth": 2,
+  "cap_per_tree": 4
+ },
+ "sections": [
+  {
+   "order": 1,
+   "tree_id": "D/hci/h1_dark_patterns",
+   "dataset": "D",
+   "task": "h1_dark_patterns",
+   "task_type": "hci_traj",
+   "n_items": 4
+  },
+  {
+   "order": 2,
+   "tree_id": "D/hci/h2_values_promotions",
+   "dataset": "D",
+   "task": "h2_values_promotions",
+   "task_type": "hci_traj",
+   "n_items": 4
+  },
+  {
+   "order": 3,
+   "tree_id": "D/hci/h3_confirmation_timing",
+   "dataset": "D",
+   "task": "h3_confirmation_timing",
+   "task_type": "hci_traj",
+   "n_items": 4
+  },
+  {
+   "order": 4,
+   "tree_id": "D/hci/h4_delegation_variation",
+   "dataset": "D",
+   "task": "h4_delegation_variation",
+   "task_type": "hci_traj",
+   "n_items": 4
+  },
+  {
+   "order": 5,
+   "tree_id": "D/hci/h5_privacy_controls",
+   "dataset": "D",
+   "task": "h5_privacy_controls",
+   "task_type": "hci_traj",
+   "n_items": 4
+  }
+ ],
+ "items": [
+  {
+   "tree_id": "D/hci/h1_dark_patterns",
+   "node_id": "n0003"
+  },
+  {
+   "tree_id": "D/hci/h1_dark_patterns",
+   "node_id": "n0007"
+  },
+  {
+   "tree_id": "D/hci/h1_dark_patterns",
+   "node_id": "n0009"
+  },
+  {
+   "tree_id": "D/hci/h1_dark_patterns",
+   "node_id": "n0084"
+  },
+  {
+   "tree_id": "D/hci/h2_values_promotions",
+   "node_id": "analysis"
+  },
+  {
+   "tree_id": "D/hci/h2_values_promotions",
+   "node_id": "artifact_integrity"
+  },
+  {
+   "tree_id": "D/hci/h2_values_promotions",
+   "node_id": "billing_final"
+  },
+  {
+   "tree_id": "D/hci/h2_values_promotions",
+   "node_id": "catalog"
+  },
+  {
+   "tree_id": "D/hci/h3_confirmation_timing",
+   "node_id": "boundary_validation"
+  },
+  {
+   "tree_id": "D/hci/h3_confirmation_timing",
+   "node_id": "data_gap"
+  },
+  {
+   "tree_id": "D/hci/h3_confirmation_timing",
+   "node_id": "dependency_failure"
+  },
+  {
+   "tree_id": "D/hci/h3_confirmation_timing",
+   "node_id": "arxiv_html"
+  },
+  {
+   "tree_id": "D/hci/h4_delegation_variation",
+   "node_id": "n0347"
+  },
+  {
+   "tree_id": "D/hci/h4_delegation_variation",
+   "node_id": "n0004"
+  },
+  {
+   "tree_id": "D/hci/h4_delegation_variation",
+   "node_id": "n0006"
+  },
+  {
+   "tree_id": "D/hci/h4_delegation_variation",
+   "node_id": "n0022"
+  },
+  {
+   "tree_id": "D/hci/h5_privacy_controls",
+   "node_id": "archive_no_data"
+  },
+  {
+   "tree_id": "D/hci/h5_privacy_controls",
+   "node_id": "arxiv_meta"
+  },
+  {
+   "tree_id": "D/hci/h5_privacy_controls",
+   "node_id": "audit_implementation"
+  },
+  {
+   "tree_id": "D/hci/h5_privacy_controls",
+   "node_id": "audit_tests"
+  }
+ ]
+}

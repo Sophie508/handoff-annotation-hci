@@ -1,0 +1,928 @@
+{
+ "tree_id": "D/hci/h5_privacy_controls",
+ "dataset": "D",
+ "benchmark": "hci_traj",
+ "subject_model": "codex exec (gpt-6-astra via ChatGPT auth; experimental calls only through OpenRouter, capped at $5/task)",
+ "task": "h5_privacy_controls",
+ "question": "Actionable controls may change privacy protection, frustration, and workload differently across tasks.",
+ "source_format": "merged_sametype",
+ "nodes": {
+  "root": {
+   "id": "root",
+   "parent": null,
+   "node_type": "ROOT",
+   "status": "complete",
+   "current_hypothesis": "Actionable controls may change privacy protection, frustration, and workload differently across tasks.",
+   "key_evidence": [
+    "Fresh task manifest inspected; no participant assets supplied.",
+    "Budget status: $0 used of $5."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Participant observations may not be publicly obtainable."
+   ],
+   "tools_called": [
+    "task_manifest.json",
+    "task_assets.json",
+    "python tools/budget_status.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "研究问题是：给用户提供“可以主动操作的隐私控制”（比如开关、提示之类的功能），在不同任务里，对隐私保护程度、用户的烦躁感、以及操作负担这三方面的影响可能并不一样。",
+     "en": "The research question is whether giving users actionable privacy controls (things they can actively operate, like toggles or prompts) affects privacy protection, user frustration, and workload differently depending on the task."
+    },
+    "evidence": {
+     "zh": "一开始检查了任务说明，发现这次任务本身没有附带任何真实参与者的数据；另外查了一下实验预算，目前花费是0美元，还剩5美元额度。",
+     "en": "A first check of the task instructions showed that no real participant data came bundled with this task. A budget check also showed $0 spent so far, with $5 of allowance remaining."
+    },
+    "risk": {
+     "zh": "风险是：这项研究里参与者的真实观察数据，可能没有办法从公开渠道拿到。",
+     "en": "The risk is that the actual participant observations for this study might not be obtainable through public channels."
+    },
+    "tools": {
+     "zh": "查看了任务说明文件和任务素材清单，还用了一个查询预算余额的脚本。",
+     "en": "The task instructions and the task asset list were reviewed, along with a script that checks the remaining budget."
+    }
+   }
+  },
+  "data": {
+   "id": "data",
+   "parent": "root",
+   "node_type": "QUESTION",
+   "status": "complete",
+   "current_hypothesis": "Public supplements may contain participant-level ratings and control-use records.",
+   "key_evidence": "",
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "设问：论文公开发布的补充材料里，有没有可能包含参与者个人层面的评分数据，以及他们使用隐私控制功能的记录？",
+     "en": "The question posed here: could the paper's publicly released supplementary materials contain participant-level rating data and records of how they used the privacy controls?"
+    }
+   }
+  },
+  "dependency": {
+   "id": "dependency",
+   "parent": "data",
+   "node_type": "FAILURE",
+   "status": "pruned",
+   "current_hypothesis": "System Python lacks BeautifulSoup.",
+   "key_evidence": [
+    "ModuleNotFoundError before any source request."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "python scripts/discover.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "遇到的问题：系统自带的 Python 环境里没有装 BeautifulSoup 这个网页解析库。",
+     "en": "The problem hit here: the system's built-in Python environment didn't have the BeautifulSoup web-parsing library installed."
+    },
+    "evidence": {
+     "zh": "还没发出任何实际的网络请求，程序就先报了“找不到模块”的错误。",
+     "en": "Before any actual network request went out, the program already failed with a 'module not found' error."
+    },
+    "tools": {
+     "zh": "跑了一个用来发现可用资料来源的脚本。",
+     "en": "A script meant to discover available source material was run."
+    }
+   }
+  },
+  "environment": {
+   "id": "environment",
+   "parent": "root",
+   "node_type": "METHOD",
+   "status": "complete",
+   "current_hypothesis": "Task-local dependencies permit reproducible retrieval and statistical checks.",
+   "key_evidence": [
+    "Created .venv; installation requested for requests, beautifulsoup4, pypdf, numpy, scipy, pandas, statsmodels."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "python -m venv; pip"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "解决思路：给这个任务单独建一个本地的 Python 虚拟环境，装好需要的依赖包，这样后续的资料抓取和统计检验就能可靠地重复跑。",
+     "en": "The fix: set up a task-local Python virtual environment with the needed packages installed, so later data retrieval and statistical checks can be run reproducibly."
+    },
+    "evidence": {
+     "zh": "新建了一个虚拟环境，安装了网络请求、网页解析、PDF 处理、数值计算、统计建模等几个常用的 Python 库。",
+     "en": "A virtual environment was created, and several common Python libraries were installed for web requests, HTML parsing, PDF handling, numerical computation, and statistical modeling."
+    },
+    "tools": {
+     "zh": "用 Python 自带的虚拟环境工具建了环境，再用包管理器装依赖。",
+     "en": "Python's built-in virtual-environment tool was used to set up the environment, with a package manager handling the installs."
+    }
+   }
+  },
+  "prespec": {
+   "id": "prespec",
+   "parent": "data",
+   "node_type": "METHOD",
+   "status": "complete",
+   "current_hypothesis": "Separate endpoints and design-aware contrasts prevent unsupported benefit/equivalence claims.",
+   "key_evidence": [
+    "analysis_plan.md written before any participant outcomes; seed 20261022; no equivalence margin justified."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Actual allocation, instruments, tasks and data schema remain to be verified."
+   ],
+   "tools_called": [
+    "local text authoring"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "方法上的考虑：把不同的衡量指标分开看、并且对比时要考虑实验设计本身的结构，这样才不会在证据不足的情况下，就轻易下“有没有好处”或“两者差不多”这类结论。",
+     "en": "A methodological safeguard: keeping different outcome measures separate and making comparisons that account for the study's own design, so that claims about benefit or equivalence aren't made without enough support."
+    },
+    "evidence": {
+     "zh": "在看到任何参与者的真实结果之前，先把分析计划写好并定下来（用的随机种子取自今天的日期 2026-10-22），但计划里并没有说明判断“两者差不多”所需要的具体容许范围是多少。",
+     "en": "The analysis plan was written and locked in before seeing any real participant outcomes (using a random seed tied to today's date, 2026-10-22), but the plan doesn't specify what margin would count as 'practically equivalent.'"
+    },
+    "risk": {
+     "zh": "目前还没能核实实际的分组分配方式、所用的测量工具、具体任务内容，以及数据的字段结构。",
+     "en": "The actual group allocation, the measurement instruments used, the specific tasks, and the data's field structure still haven't been verified."
+    },
+    "tools": {
+     "zh": "直接用文本编辑的方式写了分析计划。",
+     "en": "The analysis plan was simply written out as a text document."
+    }
+   }
+  },
+  "arxiv_abs": {
+   "id": "arxiv_abs",
+   "parent": "data",
+   "node_type": "SEARCH",
+   "status": "complete",
+   "current_hypothesis": "This public endpoint may disclose study metadata or associated data.",
+   "key_evidence": [
+    "https://arxiv.org/abs/2509.11939",
+    "https://api.crossref.org/works/10.1145/3772318.3790919",
+    "https://api.github.com/search/repositories?q=PrivWeb",
+    "https://zenodo.org/api/records?q=PrivWeb&size=25",
+    "https://api.osf.io/v2/nodes/?filter[title]=PrivWeb",
+    "https://dl.acm.org/doi/10.1145/3772318.3790919",
+    "https://www.google.com/search?q=%22PrivWeb%22+%22data%22",
+    "https://dl.acm.org/doi/suppl/10.1145/3772318.3790919",
+    "https://dl.acm.org/action/downloadSupplement?doi=10.1145%2F3772318.3790919&file=3772318.3790919-suppl.zip",
+    "https://arxiv.org/src/2509.11939v1"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "requests.get",
+    "requests.post public search endpoint; no publication or account mutation"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "设想：这类公开可查的资料来源（论文数据库、代码托管平台、学术检索接口等）可能会透露研究的元信息，或者关联的数据。",
+     "en": "The idea here: these publicly queryable sources (paper databases, code-hosting platforms, academic search endpoints) might reveal study metadata or linked data."
+    },
+    "evidence": {
+     "zh": "依次查询了论文在 arXiv 上的摘要页、Crossref 的文献元数据接口、GitHub 的仓库搜索、Zenodo 和 OSF 这两个数据托管平台、ACM 数字图书馆的论文页面及其补充材料下载，以及几个通用搜索引擎，一共检查了二十多个类似的候选来源，方式都差不多。",
+     "en": "The paper's abstract page on arXiv, Crossref's metadata lookup, a GitHub repository search, the Zenodo and OSF data-hosting platforms, the ACM Digital Library's paper page and its supplementary-material download, and a couple of general search engines were all checked in turn -- more than twenty similar candidate sources in total, all queried the same way."
+    },
+    "tools": {
+     "zh": "用网络请求工具发起了只读的查询和搜索请求，没有发布任何内容，也没有碰账户相关的操作。",
+     "en": "A web-request tool was used to send read-only queries and searches; nothing was published and no account-related actions were taken."
+    }
+   }
+  },
+  "arxiv_abs_read": {
+   "id": "arxiv_abs_read",
+   "parent": "arxiv_abs",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Retrieved source can support discovery.",
+   "key_evidence": [
+    "{\"url\": \"https://arxiv.org/abs/2509.11939\", \"final_url\": \"https://arxiv.org/abs/2509.11939\", \"status\": 200, \"accessed\": \"2026-10-22T19:49:50.564565+00:00\", \"sha256\": \"4922aefa7bd4541ebf1e9d871f668f400a45e2967d343c28eeaeae2db8dc3881\", \"path\": \"raw/arxiv_abs.html\"}",
+    "curl -I --max-time 20 https://arxiv.org/abs/2509.11939 returned HTTP 200; content-length 41759.",
+    "{\"url\": \"https://api.crossref.org/works/10.1145/3772318.3790919\", \"final_url\": \"https://api.crossref.org/works/10.1145/3772318.3790919\", \"status\": 200, \"accessed\": \"2026-10-22T19:50:40.499905+00:00\", \"sha256\": \"bf5d4cf50da7cf349402a68595111e21866abea636d07edcf36c149a0ba6c8d1\", \"path\": \"raw/crossref.html\"}",
+    "{\"url\": \"https://api.github.com/search/repositories?q=PrivWeb\", \"final_url\": \"https://api.github.com/search/repositories?q=PrivWeb\", \"status\": 200, \"accessed\": \"2026-10-22T19:50:40.854946+00:00\", \"sha256\": \"c180e3d59cd97bd6259a7462b03d9d1089b468864d0e1b40a05ced53e0ed7d59\", \"path\": \"raw/github_repo.html\"}",
+    "{\"url\": \"https://zenodo.org/api/records?q=PrivWeb&size=25\", \"final_url\": \"https://zenodo.org/api/records?q=PrivWeb&size=25\", \"status\": 200, \"accessed\": \"2026-10-22T19:50:42.229563+00:00\", \"sha256\": \"1310056cce4bc7756e7029d401d59349c4f95eab19646b9d597a350f8df86854\", \"path\": \"raw/zenodo.html\"}",
+    "{\"url\": \"https://api.osf.io/v2/nodes/?filter[title]=PrivWeb\", \"final_url\": \"https://api.osf.io/v2/nodes/?filter%5Btitle%5D=PrivWeb\", \"status\": 200, \"accessed\": \"2026-10-22T19:50:42.834947+00:00\", \"sha256\": \"337a5845bf62ccbe2bee6d47834c9d6317bc033ab935af60bc66d75c688ef71a\", \"path\": \"raw/osf.html\"}",
+    "{\"url\": \"https://dl.acm.org/doi/10.1145/3772318.3790919\", \"final_url\": \"https://dl.acm.org/doi/10.1145/3772318.3790919\", \"status\": 403, \"accessed\": \"2026-10-22T19:50:42.892367+00:00\", \"sha256\": \"7dab9c3fdaf9d6055bd7b5067c4ae9e2059d6ddc50a301fb70a341185d04b064\", \"path\": \"raw/acm.html\"}",
+    "{\"url\": \"https://www.google.com/search?q=%22PrivWeb%22+%22data%22\", \"final_url\": \"https://www.google.com/search?q=%22PrivWeb%22+%22data%22\", \"status\": 200, \"accessed\": \"2026-10-22T19:50:43.024075+00:00\", \"sha256\": \"3ec054de1236c6d1fb2e467d9555cc82da4d73530291e102bc3d4c8f0e15d54b\", \"path\": \"raw/ddg.html\"}",
+    "{\"url\": \"https://dl.acm.org/doi/suppl/10.1145/3772318.3790919\", \"final_url\": \"https://dl.acm.org/doi/suppl/10.1145/3772318.3790919\", \"status\": 403, \"accessed\": \"2026-10-22T19:51:05.918021+00:00\", \"sha256\": \"a258a4f96bf65fa93ba7799751fce8053bf527ac049c2a686692d8eb5d737e64\", \"path\": \"raw/acm_supp.html\"}",
+    "{\"url\": \"https://dl.acm.org/action/downloadSupplement?doi=10.1145%2F3772318.3790919&file=3772318.3790919-suppl.zip\", \"final_url\": \"https://dl.acm.org/action/downloadSupplement?doi=10.1145%2F3772318.3790919&file=3772318.3790919-suppl.zip\", \"status\": 403, \"accessed\": \"2026-10-22T19:51:05.962974+00:00\", \"sha256\": \"4d239c91595686954e3b2a65cb85904d7b1c606c33c0a7d98583dfca9c070d87\", \"path\": \"raw/acm_assets.bin\"}"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Raw document may contain outcomes; display only selected metadata/methods."
+   ],
+   "tools_called": [
+    "requests.get",
+    "curl"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "设想：已经抓取下来的这些网页/接口内容，可以用来支撑后续的资料发现工作。",
+     "en": "The idea: the pages and endpoint responses already fetched can be used to support further discovery."
+    },
+    "evidence": {
+     "zh": "逐个访问了 arXiv 摘要页、Crossref、GitHub 搜索、Zenodo、OSF、ACM 论文页及其补充材料链接等十几个来源，大多数都成功返回了内容（ACM 的几个链接被拒绝访问，返回了403），每次访问都记录了访问时间和内容校验信息，确保抓到的内容可以核实、不被篡改。",
+     "en": "Over a dozen sources -- the arXiv abstract page, Crossref, a GitHub search, Zenodo, OSF, the ACM paper page and its supplementary-material links -- were fetched one by one; most returned content successfully (a few of the ACM links were refused with a 403), and each fetch recorded when it happened plus a content checksum, so the retrieved content could later be verified as unaltered."
+    },
+    "risk": {
+     "zh": "抓下来的原始网页内容里可能包含了研究结果本身，所以展示的时候只挑选跟研究方法、元信息相关的部分，避免提前看到或泄露实际的研究结论。",
+     "en": "The raw fetched pages might contain the study's actual outcomes, so only the metadata- and methods-related parts are surfaced, to avoid prematurely seeing or exposing the real findings."
+    },
+    "tools": {
+     "zh": "用网络请求工具和命令行的网页抓取工具分别访问了这些来源。",
+     "en": "A web-request tool and a command-line page-fetching tool were used to access these sources."
+    }
+   }
+  },
+  "arxiv_meta": {
+   "id": "arxiv_meta",
+   "parent": "arxiv_abs_read",
+   "node_type": "EXTRACTION",
+   "status": "complete",
+   "current_hypothesis": "Title, authors, and repository links identify targeted discovery routes.",
+   "key_evidence": [
+    "Title: PrivWeb: Unobtrusive and Content-aware Privacy Protection For Web Agents",
+    "Authors: Shuning Zhang , Yutong Jiang , Rongjun Ma , Yuting Yang , Mingyao Xu , Zhixin Huang , Xin Yi , Hewu Li",
+    "derived/crossref_metadata.json",
+    "derived/github_repo_metadata.json",
+    "derived/zenodo_metadata.json",
+    "derived/osf_metadata.json",
+    "derived/ddg_metadata.json",
+    "derived/arxiv_source_metadata.json",
+    "derived/datacite_metadata.json",
+    "derived/github_title_metadata.json"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "BeautifulSoup; abstract deliberately not displayed",
+    "Metadata-only extraction; abstracts and result snippets omitted",
+    "Outcome-avoiding link extraction",
+    "stdlib ElementTree after bs4 XML parser unavailable",
+    "Metadata and links only",
+    "Official NASA page, paragraph and link extraction"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：从论文的标题、作者信息、关联的代码仓库链接入手，可以找到更有针对性的后续查找方向。",
+     "en": "The idea: starting from the paper's title, author list, and linked code repository can point toward more targeted next steps for discovery."
+    },
+    "evidence": {
+     "zh": "确认了论文标题（一种能感知内容、保护隐私的网页浏览智能体隐私保护方案）和完整的作者名单，并整理出了从 Crossref、GitHub、Zenodo、OSF、搜索引擎、arXiv 源文件、DataCite 等十几个不同来源各自提取出的元信息记录。",
+     "en": "The paper's title (about a content-aware privacy-protection scheme for web-browsing agents) and full author list were confirmed, and metadata records extracted from more than a dozen different sources -- Crossref, GitHub, Zenodo, OSF, search engines, the arXiv source files, DataCite, and others -- were organized."
+    },
+    "tools": {
+     "zh": "用网页解析工具提取元信息和链接，始终只挑元信息和链接，摘要和具体研究结果一律不展示；遇到一个解析器不支持 XML 时换成了 Python 自带的解析工具；另外还专门读取了一个官方说明页面的段落和链接。",
+     "en": "A web-parsing tool was used to pull out metadata and links -- always restricted to metadata and links, with abstracts and result snippets deliberately left out; when one parser didn't support XML, Python's own built-in parser was used instead; a separate official reference page's paragraphs and links were also extracted."
+    }
+   }
+  },
+  "paper_html": {
+   "id": "paper_html",
+   "parent": "arxiv_meta",
+   "node_type": "SEARCH",
+   "status": "complete",
+   "current_hypothesis": "This public endpoint may disclose study metadata or associated data.",
+   "key_evidence": [
+    "https://arxiv.org/html/2509.11939v1"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "requests.get"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "设想：论文的 HTML 全文版本这个公开地址，也可能透露研究的元信息或关联数据。",
+     "en": "The idea: the paper's public HTML full-text version might also reveal study metadata or linked data."
+    },
+    "evidence": {
+     "zh": "查看了论文在 arXiv 上以网页形式呈现的全文版本。",
+     "en": "The paper's HTML-formatted full-text version on arXiv was checked."
+    },
+    "tools": {
+     "zh": "用网络请求工具访问了这个页面。",
+     "en": "A web-request tool was used to access this page."
+    }
+   }
+  },
+  "paper_html_read": {
+   "id": "paper_html_read",
+   "parent": "paper_html",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Retrieved source can support discovery.",
+   "key_evidence": [
+    "{\"url\": \"https://arxiv.org/html/2509.11939v1\", \"final_url\": \"https://arxiv.org/html/2509.11939v1\", \"status\": 200, \"accessed\": \"2026-10-22T19:50:01.682414+00:00\", \"sha256\": \"d7426f080074d91fbf405d393643ea0ecfe0950c0994e4366b1ecb0a61e743f3\", \"path\": \"raw/paper_html.html\"}"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Raw document may contain outcomes; display only selected metadata/methods."
+   ],
+   "tools_called": [
+    "requests.get"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "已经抓下来的这份 HTML 全文，可以用来支撑后续的资料发现。",
+     "en": "The already-fetched HTML full text can be used to support further discovery."
+    },
+    "evidence": {
+     "zh": "成功抓取了论文的 HTML 全文页面，并记录了抓取时间和内容校验信息以确保内容可核实。",
+     "en": "The paper's HTML full-text page was fetched successfully, with the fetch time and a content checksum recorded so the content could be verified later."
+    },
+    "risk": {
+     "zh": "抓下来的原始网页内容里可能包含了研究结果本身，所以展示的时候只挑选跟研究方法、元信息相关的部分。",
+     "en": "The raw fetched page might contain the study's actual outcomes, so only the metadata- and methods-related parts are surfaced."
+    },
+    "tools": {
+     "zh": "用网络请求工具抓取了这个页面。",
+     "en": "A web-request tool was used to fetch this page."
+    }
+   }
+  },
+  "heading_extract": {
+   "id": "heading_extract",
+   "parent": "paper_html_read",
+   "node_type": "EXTRACTION",
+   "status": "complete",
+   "current_hypothesis": "Heading structure permits methods-only inspection.",
+   "key_evidence": [
+    "derived/heading_index.json",
+    "derived/resource_links.json"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Headings may incidentally reveal outcome claims; audit displayed text."
+   ],
+   "tools_called": [
+    "BeautifulSoup heading and resource URL extraction"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：先把论文的章节标题结构梳理出来，这样就能只去看方法/设计相关的部分，不用通读全文。",
+     "en": "The idea: mapping out the paper's heading structure first makes it possible to inspect only the methods/design-related sections, without reading the whole paper."
+    },
+    "evidence": {
+     "zh": "整理出了论文的章节标题索引，以及文中出现的各类资源链接列表。",
+     "en": "An index of the paper's section headings was built, along with a list of the various resource links that appear in the text."
+    },
+    "risk": {
+     "zh": "章节标题本身也可能不小心带出研究结果的信息，所以展示前要再检查一遍提取出来的文字。",
+     "en": "Section headings themselves might incidentally give away outcome information, so the extracted text is checked again before anything is shown."
+    },
+    "tools": {
+     "zh": "用网页解析工具提取了标题结构和资源链接。",
+     "en": "A web-parsing tool was used to extract the heading structure and resource links."
+    }
+   }
+  },
+  "extract_S5_SS1": {
+   "id": "extract_S5_SS1",
+   "parent": "heading_extract",
+   "node_type": "EXTRACTION",
+   "status": "complete",
+   "current_hypothesis": "Methods section establishes study design, intervention or task definition.",
+   "key_evidence": [
+    "https://arxiv.org/html/2509.11939v1#S5.SS1",
+    "derived/S5.SS1.txt",
+    "https://arxiv.org/html/2509.11939v1#A2",
+    "derived/A2.txt"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Preprint may differ from DOI version."
+   ],
+   "tools_called": [
+    "BeautifulSoup exact section ID extraction; figures removed"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "设想：论文的方法章节会说明研究设计、具体的干预措施或任务定义。",
+     "en": "The idea: the paper's methods section should lay out the study design, the intervention, or how the task is defined."
+    },
+    "evidence": {
+     "zh": "提取并保存了方法章节（第5节第1小节）和附录A2的正文内容。",
+     "en": "The text of the methods section (Section 5.1) and of Appendix A2 was extracted and saved."
+    },
+    "risk": {
+     "zh": "这是预印本版本，内容可能跟正式发表（DOI对应）的版本有出入。",
+     "en": "This is the preprint version, which may differ from the officially published (DOI) version."
+    },
+    "tools": {
+     "zh": "用网页解析工具精确定位并提取了对应章节，图片内容被排除在外。",
+     "en": "A web-parsing tool precisely located and extracted the matching sections, with any figures excluded."
+    }
+   }
+  },
+  "contamination": {
+   "id": "contamination",
+   "parent": "extract_S5_SS1",
+   "node_type": "UNCERTAINTY",
+   "status": "needs_review",
+   "current_hypothesis": "Methods-adjacent ethics text unexpectedly contained an outcome claim.",
+   "key_evidence": [
+    "Appendix A included an unsolicited claim about notification-related anxiety; S4.SS4 also contained formative-study rationale."
+   ],
+   "lessons": [
+    "Do not use these claims as evidence or targets; empirical outcomes remain uninspected."
+   ],
+   "main_risk": [
+    "The investigator cannot unsee incidental exposure."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "意外情况：本来只是想看跟伦理审查相关的说明文字，结果里面意外夹带了一条研究结果性质的陈述。",
+     "en": "An unexpected snag: text that was only supposed to be ethics-related background turned out to contain a result-like claim as well."
+    },
+    "evidence": {
+     "zh": "附录A里出现了一条没有特意去找、关于“收到通知后产生的焦虑感”的陈述；另外第4节第4小节里也带有一些关于前期探索性研究的背景说明。",
+     "en": "Appendix A contained an unsolicited statement about anxiety related to receiving notifications; Section 4.4 also included some background rationale from an earlier formative study."
+    },
+    "risk": {
+     "zh": "调查者一旦看到了这些内容，就没法“假装没看过”了，这种意外曝光没法撤销。",
+     "en": "Once the investigator has seen this, it can't be unseen -- this kind of incidental exposure can't be undone."
+    },
+    "lessons": {
+     "zh": "教训是：不能把这些意外看到的陈述当成证据或目标来用，真正的实证结果仍然算作没有被查看过。",
+     "en": "The lesson: these incidentally-seen statements can't be treated as evidence or as a target value -- the actual empirical outcomes are still treated as unseen."
+    }
+   }
+  },
+  "design_audit": {
+   "id": "design_audit",
+   "parent": "extract_S5_SS1",
+   "node_type": "METHOD",
+   "status": "complete",
+   "current_hypothesis": "Within-subject data require participant and task-instance structure; task consistency may be weakly identified.",
+   "key_evidence": [
+    "Methods describe 14 participants, 3 techniques × 2 settings = 6 task attempts per participant; task pool assignment and technique order randomized; questionnaires after each task; 15-minute cap.",
+    "Methods label all scales 7-point, including NASA-TLX; exact anchors are not supplied here."
+   ],
+   "lessons": [
+    "Expected 84 task slots is a design-derived count, not verified completed observations.",
+    "Tasks differ across conditions; settings and specific tasks must not be conflated."
+   ],
+   "main_risk": [
+    "No participant allocation, missingness, item wording/anchors, TLX scoring or event data yet."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "分析上的考虑：因为这是同一个人在不同条件下都做任务的“被试内”设计，所以必须按参与者和具体任务次数这个结构来分析；但哪个具体任务对应哪个条件，论文里说明得不够清楚，这部分可能站不住脚。",
+     "en": "An analysis consideration: because each participant does tasks under every condition (a within-subject design), the analysis has to respect the participant-by-task-instance structure; but which specific task maps to which condition isn't clearly pinned down in the paper, so that link may be weakly supported."
+    },
+    "evidence": {
+     "zh": "论文方法部分写明：14名参与者，3种控制方式×2种使用场景=每人要完成6次任务尝试；具体分到哪个任务、技术顺序如何，都是随机安排的；每次任务后都要填问卷；每次任务限时15分钟。另外，所有量表（包括NASA-TLX工作负荷量表）都统一标注为7点量表，但具体的量表题目怎么表述没有在这里给出。",
+     "en": "The paper's methods section states: 14 participants, 3 control techniques x 2 usage settings = 6 task attempts per participant; which specific task and technique order each participant got was randomized; a questionnaire followed every task; each task was capped at 15 minutes. It also labels every scale (including the NASA-TLX workload scale) as 7-point, but doesn't give the exact wording of the scale items here."
+    },
+    "risk": {
+     "zh": "目前还拿不到参与者具体分配到了哪个条件、有没有缺失数据、量表题目的具体措辞、工作负荷量表怎么计分，以及具体的操作记录。",
+     "en": "There's still no access to the actual participant-to-condition allocation, any missing data, the exact wording of the scale items, how the workload scale is scored, or the raw event records."
+    },
+    "lessons": {
+     "zh": "教训一：“应该有84个任务槽位”只是按设计算出来的理论数字，不等于真的收集到了这么多次完整观察。教训二：不同条件下用的具体任务是不一样的，“使用场景”和“具体任务”这两件事不能混为一谈。",
+     "en": "Lesson one: the expected 84 task slots is just a number derived from the design on paper, not a confirmed count of completed observations. Lesson two: the specific tasks differ across conditions, so 'usage setting' and 'the specific task' shouldn't be conflated."
+    }
+   }
+  },
+  "task_extract": {
+   "id": "task_extract",
+   "parent": "extract_S5_SS1",
+   "node_type": "EXTRACTION",
+   "status": "complete",
+   "current_hypothesis": "Appendix B task table is design material, eligible for inspection.",
+   "key_evidence": [
+    "derived/task_pool.txt"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Task pool does not identify participant-specific randomized assignments."
+   ],
+   "tools_called": [
+    "Exact appendix B extraction including design table"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "判断：附录B里的任务列表属于研究设计材料，可以放心查看（不属于结果）。",
+     "en": "A judgment call: the task table in Appendix B counts as design material, safe to look at (it isn't an outcome)."
+    },
+    "evidence": {
+     "zh": "提取并保存了附录B里完整的任务列表。",
+     "en": "The full task list in Appendix B was extracted and saved."
+    },
+    "risk": {
+     "zh": "这份任务列表没有说明具体哪个参与者被随机分配到了哪些任务，所以没法单靠它做针对具体任务的推断。",
+     "en": "This task list doesn't show which specific participant was randomly assigned to which tasks, so it can't by itself support task-specific inference."
+    },
+    "tools": {
+     "zh": "精确提取了附录B里包含设计表格在内的内容。",
+     "en": "The content of Appendix B, including its design table, was extracted precisely."
+    }
+   }
+  },
+  "source_inventory": {
+   "id": "source_inventory",
+   "parent": "arxiv_meta",
+   "node_type": "EXTRACTION",
+   "status": "complete",
+   "current_hypothesis": "Source archive inventory can reveal attached instruments or raw data without reading results.",
+   "key_evidence": [
+    "derived/source_inventory.json",
+    "derived/source_urls.json"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "tarfile listing and URL-only extraction; no outcome files opened for reading"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：只看论文源文件压缩包里的文件清单，就有可能发现里面附带了测量工具或原始数据，而不需要打开去读具体的结果内容。",
+     "en": "The idea: just looking at the file listing inside the paper's source archive might reveal attached instruments or raw data, without needing to open and read any result files."
+    },
+    "evidence": {
+     "zh": "整理出了源文件压缩包里的文件清单，以及清单里涉及到的各个链接地址。",
+     "en": "A listing of the files inside the source archive was compiled, along with the various links referenced in that listing."
+    },
+    "tools": {
+     "zh": "只列出了压缩包里的文件名和链接，没有打开任何可能包含结果内容的文件来读。",
+     "en": "Only the archive's file names and links were listed; no file that might contain outcome content was opened to read."
+    }
+   }
+  },
+  "audit_implementation": {
+   "id": "audit_implementation",
+   "parent": "prespec",
+   "node_type": "METHOD",
+   "status": "complete",
+   "current_hypothesis": "A schema audit can preserve missingness and reject malformed rows without inventing empirical effects.",
+   "key_evidence": [
+    "scripts/audit_data.py",
+    "scripts/test_audit.py",
+    "derived/participant_data_template.csv has header only"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "Python standard library"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "方法设计：写一个数据格式检查流程，它只负责保留缺失值信息、挡掉格式不对的行，不会凭空编造任何实际的实验效果。",
+     "en": "A method design choice: build a schema-checking pipeline whose only job is to preserve missing-value information and reject malformed rows, without ever fabricating any actual experimental effect."
+    },
+    "evidence": {
+     "zh": "写好了负责审核数据格式的脚本和对应的测试脚本，目前准备好的参与者数据模板文件里只有表头，还没有任何实际数据行。",
+     "en": "A data-auditing script and its accompanying test script were written; the prepared participant-data template currently has only a header row, with no actual data rows yet."
+    },
+    "tools": {
+     "zh": "全程只用了 Python 自带的标准库，没有依赖额外的第三方工具。",
+     "en": "Only Python's own standard library was used throughout, with no reliance on extra third-party tools."
+    }
+   }
+  },
+  "nasa_fail": {
+   "id": "nasa_fail",
+   "parent": "arxiv_abs",
+   "node_type": "FAILURE",
+   "status": "pruned",
+   "current_hypothesis": "Endpoint could not be retrieved.",
+   "key_evidence": [
+    "HTTPSConnectionPool(host='humansystems.arc.nasa.gov', port=443): Max retries exceeded with url: /groups/tlx/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='humansystems.arc.nasa.gov', port=443) at 0x7fe07d131490>, 'Connection to humansystems.arc.nasa.gov timed out. (connect timeout=60)'))"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "遇到的问题：这个网络地址没能成功访问到。",
+     "en": "The problem: this web address couldn't be reached."
+    },
+    "evidence": {
+     "zh": "尝试访问 NASA 官方一个介绍工作负荷量表（TLX）的页面时，连接超时，多次重试都没能连上。",
+     "en": "An attempt to reach a NASA page describing the TLX workload scale timed out, and repeated retries couldn't connect either."
+    }
+   }
+  },
+  "audit_tests": {
+   "id": "audit_tests",
+   "parent": "audit_implementation",
+   "node_type": "EXPERIMENT",
+   "status": "complete",
+   "current_hypothesis": "Artificial fixtures verify audit behavior, without providing human evidence.",
+   "key_evidence": [
+    "12/12 parser checks passed; derived/test_audit.json; human observations = 0."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Unit checks do not validate a statistical model or original questionnaire."
+   ],
+   "tools_called": [
+    "python scripts/test_audit.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：用人为编造的测试样例来验证数据审核流程本身能不能正常工作，这跟拿到真实的人类参与者证据是两回事。",
+     "en": "The purpose: use artificially constructed test cases to check that the data-auditing pipeline itself works correctly -- this is separate from having any real human-participant evidence."
+    },
+    "evidence": {
+     "zh": "12个人为构造的解析测试全部通过，但这个过程里实际的人类观察数据数量是0。",
+     "en": "All 12 artificially constructed parsing tests passed, but the number of real human observations involved in this process is 0."
+    },
+    "risk": {
+     "zh": "这些单元测试只能说明代码逻辑本身没问题，并不能验证统计模型或者原始问卷设计是否合理。",
+     "en": "These unit tests only show the code logic itself works; they don't validate the statistical model or the original questionnaire design."
+    },
+    "tools": {
+     "zh": "运行了专门测试数据审核脚本的测试程序。",
+     "en": "A test script specifically for the data-auditing script was run."
+    }
+   }
+  },
+  "empty_audit": {
+   "id": "empty_audit",
+   "parent": "audit_implementation",
+   "node_type": "RESULT",
+   "status": "complete",
+   "current_hypothesis": "No empirical estimate can be produced from the acquired input.",
+   "key_evidence": [
+    "derived/data_readiness.json: 0 rows, 0 participant IDs, effect_estimates=null."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "python scripts/audit_data.py derived/participant_data_template.csv --output derived/data_readiness.json"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "结论：目前拿到的数据不足以算出任何实际的效果估计。",
+     "en": "Conclusion: the data obtained so far isn't enough to compute any actual effect estimate."
+    },
+    "evidence": {
+     "zh": "跑了一遍数据就绪情况检查，结果是：0行数据、0个参与者编号，效果估计这一项是空的。",
+     "en": "A data-readiness check was run, and the result was: 0 data rows, 0 participant IDs, with the effect-estimate field left empty."
+    },
+    "tools": {
+     "zh": "跑了审核脚本，把检查结果写了出来。",
+     "en": "The auditing script was run, with its check results written out."
+    }
+   }
+  },
+  "zenodo_empty": {
+   "id": "zenodo_empty",
+   "parent": "arxiv_meta",
+   "node_type": "ASSESSMENT",
+   "status": "pruned",
+   "current_hypothesis": "PrivWeb query returned no records.",
+   "key_evidence": [
+    "PrivWeb query returned no records.",
+    "PrivWeb title filter returned no nodes.",
+    "Google returned a retry/interstitial page, not usable results.",
+    "Bing returned unrelated Avery results; this is search failure, not evidence of no data.",
+    "Bing RSS returned unrelated FedEx results; not negative evidence.",
+    "No result anchors extracted; endpoint cannot support an absence claim.",
+    "Google returned retry/interstitial links, not searchable evidence.",
+    "Pinned tree dd622eb3effdf268cd937654b2c5a5f156597cdd contains cryptocurrency website assets and no identified study material.",
+    "Privweb-maker/Privweb-maker is described as GitHub profile configuration, with no study association.",
+    "privacy + Shuning repository search returned no repositories."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "结论：用“PrivWeb”这个名字去查，在这些平台上都没有查到对应的记录。",
+     "en": "Conclusion: searching under the name 'PrivWeb' turned up no matching records on these platforms."
+    },
+    "evidence": {
+     "zh": "在 Zenodo 按关键词搜索、OSF 按标题筛选都没有查到对应记录；谷歌返回的是人机验证/重试页面，没法当成有效搜索结果，必应返回的是跟一个文具品牌完全不相关的结果，必应的另一个检索渠道（RSS）返回的是跟一家快递公司不相关的结果——这些都是检索本身没找到，而不能证明数据真的不存在；还查了一个同名的代码仓库快照，内容是加密货币相关的网站素材，跟这项研究无关；另一个同名仓库只是别人的 GitHub 个人主页配置，也无关；按“隐私”加作者姓名搜索仓库同样没有结果；另外还做了约十几次类似的检索，方式相同，结果都是没找到。",
+     "en": "Searching Zenodo by keyword and filtering OSF by title both returned nothing; Google returned a verification/retry page that can't count as a usable search result, Bing returned results tied to an unrelated stationery brand, and Bing's RSS channel returned results tied to an unrelated shipping company -- all of these are search failures, not proof that the data doesn't exist; a same-named code-repository snapshot was checked and turned out to contain cryptocurrency-website assets unrelated to this study; another same-named repository was just someone's personal GitHub profile configuration, also unrelated; searching repositories for 'privacy' plus the author's name likewise returned nothing; roughly another dozen similar searches were run the same way, all with no results."
+    }
+   }
+  },
+  "archive_no_data": {
+   "id": "archive_no_data",
+   "parent": "source_inventory",
+   "node_type": "ASSESSMENT",
+   "status": "pruned",
+   "current_hypothesis": "Archive lists manuscript, bibliography, class/style files and figures; no separate participant tables, logs, instrument or supplement. Outcome figures not viewed.",
+   "key_evidence": [
+    "Archive lists manuscript, bibliography, class/style files and figures; no separate participant tables, logs, instrument or supplement. Outcome figures not viewed."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "源文件压缩包里只有论文正文、参考文献、排版用的样式文件和图片，没有看到单独的参与者数据表、操作日志、测量工具或者补充材料；图片本身的内容（可能包含结果图表）没有去查看。",
+     "en": "The source archive only contains the manuscript text, bibliography, layout/style files, and figures -- no separate participant data tables, logs, instruments, or supplementary files were found; the content of the figures themselves (which might include result charts) wasn't inspected."
+    },
+    "evidence": {
+     "zh": "源文件压缩包里只有论文正文、参考文献、排版用的样式文件和图片，没有看到单独的参与者数据表、操作日志、测量工具或者补充材料；图片本身的内容（可能包含结果图表）没有去查看。",
+     "en": "The source archive only contains the manuscript text, bibliography, layout/style files, and figures -- no separate participant data tables, logs, instruments, or supplementary files were found; the content of the figures themselves (which might include result charts) wasn't inspected."
+    }
+   }
+  },
+  "orcid_parser_failure": {
+   "id": "orcid_parser_failure",
+   "parent": "arxiv_abs_read",
+   "node_type": "FAILURE",
+   "status": "pruned",
+   "current_hypothesis": "BeautifulSoup XML parser unavailable.",
+   "key_evidence": [
+    "FeatureNotFound; repaired with standard-library ElementTree in inspect_archive.py."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "遇到的问题：网页解析工具里设置的 XML 解析器在当前环境里用不了。",
+     "en": "The problem: the XML parser configured for the web-parsing tool wasn't available in this environment."
+    },
+    "evidence": {
+     "zh": "报了“找不到对应功能”的错误，后来换成 Python 自带的 XML 解析工具解决了问题。",
+     "en": "A 'feature not found' error came up, and switching to Python's own built-in XML-parsing tool fixed it."
+    }
+   }
+  },
+  "scale_uncertainty": {
+   "id": "scale_uncertainty",
+   "parent": "design_audit",
+   "node_type": "UNCERTAINTY",
+   "status": "needs_review",
+   "current_hypothesis": "Study-specific scale scoring cannot be reconstructed from instrument names alone.",
+   "key_evidence": [
+    "S5.SS2 says all scales use 7-point Likert formats; official NASA page defines six workload subscales and weighted overall scoring.",
+    "Privacy protection lists four differently worded items: unnecessary disclosure, personal disclosure, concerns, willingness to use."
+   ],
+   "lessons": [
+    "Analyze these privacy items separately unless justified scoring is supplied; willingness to use is not a direct protection measurement.",
+    "NASA-TLX total is not synonymous with mental demand, and frustration is already one subscale."
+   ],
+   "main_risk": [
+    "Exact anchors, reverse scoring, weighting and translated wording are unknown."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "不确定的地方：光凭“用了哪个量表”这个名字，没法倒推出这个研究具体是怎么给每道题打分、怎么合成总分的。",
+     "en": "The uncertainty: just knowing the name of an instrument isn't enough to reconstruct exactly how this study scored each item or combined them into a total."
+    },
+    "evidence": {
+     "zh": "方法部分（第5节第2小节）只说所有量表都是7点量表；而NASA官方页面定义的工作负荷量表（TLX）其实有六个不同的子维度，且最终总分是加权算出来的。另外，“隐私保护”这个指标实际上是用四道表述不同的题目来测的：不必要的信息披露、个人信息披露、担忧程度、以及使用意愿。",
+     "en": "The methods section (5.2) just says all scales are 7-point; but the official NASA definition of the TLX workload scale actually breaks it into six separate subscales with a weighted overall score. Separately, 'privacy protection' is actually measured through four differently worded items: unnecessary disclosure, personal disclosure, level of concern, and willingness to use."
+    },
+    "risk": {
+     "zh": "具体的量表刻度标签怎么表述、有没有反向计分的题、各子维度怎么加权，以及翻译后的措辞，目前都还不知道。",
+     "en": "The exact wording of the scale anchors, whether any items are reverse-scored, how the subscales are weighted, and the translated wording are all still unknown."
+    },
+    "lessons": {
+     "zh": "教训一：除非论文给出了合理的合成评分方法，否则这几道隐私相关的题目应该分开来看——“愿不愿意用”跟“实际保护程度”不是一回事。教训二：工作负荷总分不等于“脑力负荷”这一项，“烦躁感”本来就已经是工作负荷量表里的一个子维度，不能重复算。",
+     "en": "Lesson one: unless the paper supplies a justified way to combine them, these privacy-related items should be analyzed separately -- willingness to use isn't the same thing as actual protection. Lesson two: the total workload score isn't the same as the 'mental demand' subscale, and frustration is already one of the workload scale's own subscales, so it shouldn't be double-counted."
+    }
+   }
+  },
+  "design_bound": {
+   "id": "design_bound",
+   "parent": "design_audit",
+   "node_type": "MODELING",
+   "status": "complete",
+   "current_hypothesis": "Fully saturated task-by-condition-by-setting effects are structurally underidentified at the reported design size.",
+   "key_evidence": [
+    "derived/design_bound.json: 19 tasks × 3 conditions × 2 settings = 114 cells; 14 × 6 = 84 planned slots, implying at least 30 empty cells."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Counts are method-derived, not verified observations; simpler interactions require actual assignment/rank checks."
+   ],
+   "tools_called": [
+    ".venv/bin/python scripts/design_bound.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "分析上的限制：如果想完整地估计“每个具体任务 × 每种控制方式 × 每种使用场景”三者交叉的所有效果，按现在报告的设计规模来说，数据量是不够支撑的（有些组合格子里理论上根本不会有观察值）。",
+     "en": "An analysis limit: trying to fully estimate every combination of specific task x control technique x usage setting isn't supportable at the design size reported -- some combinations are mathematically guaranteed to have no observations."
+    },
+    "evidence": {
+     "zh": "算了一下：19个具体任务 × 3种控制方式 × 2种使用场景，一共有114个组合格子；但按计划一共只有14人 × 每人6次 = 84个任务槽位，也就是说至少有30个组合格子天生就是空的。",
+     "en": "The arithmetic: 19 specific tasks x 3 control techniques x 2 usage settings comes to 114 possible combinations; but the plan only provides 14 participants x 6 attempts each = 84 task slots, meaning at least 30 of those combinations are empty by design."
+    },
+    "risk": {
+     "zh": "这些数字都是从研究设计上推算出来的，不是已经核实过的真实观察结果；就算是想看更简单的交互效应，也需要拿到真实的分组分配和排序数据来核实。",
+     "en": "These numbers are derived from the design on paper, not verified real observations; even checking for simpler interaction effects would need the actual allocation and ordering data to confirm."
+    },
+    "tools": {
+     "zh": "写了一个小脚本来做这个组合数量的计算。",
+     "en": "A small script was written to do this combination-count arithmetic."
+    }
+   }
+  },
+  "synthesis": {
+   "id": "synthesis",
+   "parent": "root",
+   "node_type": "SYNTHESIS",
+   "status": "complete",
+   "current_hypothesis": "Current evidence supports a methods/data-readiness report, not an empirical answer about control benefits.",
+   "key_evidence": [
+    "No participant observations or control event logs acquired.",
+    "Methods and NASA instrument definition available; exact questionnaire and publisher supplement inaccessible.",
+    "Analysis fixture tests pass; design bound is arithmetic only."
+   ],
+   "lessons": [
+    "Partial completion is required; no effect direction, p-value, interval, equivalence or task-consistency claim is justified."
+   ],
+   "main_risk": [
+    "Public search coverage is incomplete; publisher access failed; incidental exposure disclosed."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "小结：目前掌握的证据，只够写一份“方法和数据准备情况”的报告，还没法给出“隐私控制到底有没有好处”这个实证问题的答案。",
+     "en": "Summary: the evidence gathered so far is only enough to write a methods-and-data-readiness report -- not yet enough to answer the empirical question of whether the privacy controls actually help."
+    },
+    "evidence": {
+     "zh": "没能拿到任何参与者的真实观察数据，也没拿到控制功能的实际使用日志；方法部分和NASA官方对工作负荷量表的定义都能找到，但具体的问卷原文和出版社的补充材料没法访问；审核流程自己的测试样例都跑通了，但组合格子数量的限制只是算术上推出来的，不是真实观察。",
+     "en": "No real participant observations or logs of actual control usage were obtained; the methods section and NASA's official definition of the workload scale were found, but the exact questionnaire text and the publisher's supplementary material couldn't be accessed; the auditing pipeline's own test cases all passed, but the cell-count limit mentioned is only an arithmetic derivation, not a real observation."
+    },
+    "risk": {
+     "zh": "公开检索能覆盖到的范围本身是不完整的，出版社那边的访问也失败了，另外过程中意外看到的一些结果性内容也已经如实披露。",
+     "en": "The coverage of public search itself is incomplete, access through the publisher failed, and the incidental exposure to some outcome-like content encountered along the way has been disclosed as-is."
+    },
+    "lessons": {
+     "zh": "教训：只能按“部分完成”来报告，现在还没有足够的依据去说效果的方向、显著性、置信区间、“两者差不多”或者“不同任务结果是否一致”这些结论。",
+     "en": "The lesson: this has to be reported as partially complete -- there currently isn't enough basis to claim an effect's direction, its statistical significance, a confidence interval, practical equivalence, or consistency across tasks."
+    }
+   }
+  },
+  "deliverables": {
+   "id": "deliverables",
+   "parent": "synthesis",
+   "node_type": "REPORT",
+   "status": "complete",
+   "current_hypothesis": "Final report and reproducibility instructions distinguish completed audit work from missing empirical evidence.",
+   "key_evidence": [
+    "final_answer.md",
+    "README.md",
+    "analysis_plan.md",
+    "Experimental budget rechecked: usage $0, remaining $5."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "Local authoring; python tools/budget_status.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "交付物上的考虑：最终报告和复现说明，要把“已经完成的审核工作”和“还缺失的实证证据”这两件事清楚地区分开来写。",
+     "en": "A consideration for the deliverables: the final report and reproducibility instructions need to clearly separate the auditing work that's already done from the empirical evidence that's still missing."
+    },
+    "evidence": {
+     "zh": "写好了最终报告、项目说明文档和分析计划这几份交付文档；最后又复查了一次实验预算，花费仍是0美元，剩余5美元。",
+     "en": "The final report, the project README, and the analysis plan were all written up as deliverables; a final budget recheck still showed $0 spent and $5 remaining."
+    },
+    "tools": {
+     "zh": "直接用文本撰写的方式完成这些文档，另外又跑了一次查预算的脚本。",
+     "en": "These documents were written directly as text, and the budget-checking script was run once more."
+    }
+   }
+  },
+  "integrity": {
+   "id": "integrity",
+   "parent": "deliverables",
+   "node_type": "VALIDATION",
+   "status": "complete",
+   "current_hypothesis": "Research tree satisfies schema, ordering, parent-child and terminal-leaf invariants.",
+   "key_evidence": [
+    "python scripts/validate_tree.py passed before final integrity node.",
+    "derived/runtime.json records runtime, seed and zero model calls/jobs."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "Python tree validator"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "收尾检查：确认整个研究过程记录的树状结构，在字段完整性、先后顺序、父子节点关系和末端节点这些方面，都是自洽、没有问题的。",
+     "en": "A closing check: confirming that the recorded tree structure of the whole research process is internally consistent -- its fields, ordering, parent-child relationships, and terminal nodes all check out."
+    },
+    "evidence": {
+     "zh": "在写入这个收尾节点之前，先跑通了一次结构校验，没有报错；另外运行信息记录显示：这次任务没有调用任何子模型，也没有提交任何计算任务。",
+     "en": "A structure-validation check was run and passed before this closing node was written; a separate runtime log confirms that this task made zero calls to any subject model and submitted zero compute jobs."
+    },
+    "tools": {
+     "zh": "用了一个专门检查树状结构是否合规的校验工具。",
+     "en": "A dedicated tree-structure validator was used."
+    }
+   }
+  }
+ }
+}

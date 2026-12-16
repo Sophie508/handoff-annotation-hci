@@ -1,0 +1,1552 @@
+{
+ "tree_id": "D/hci/h2_values_promotions",
+ "dataset": "D",
+ "benchmark": "hci_traj",
+ "subject_model": "codex exec (gpt-6-astra via ChatGPT auth; experimental calls only through OpenRouter, capped at $5/task)",
+ "task": "h2_values_promotions",
+ "question": "Explicit guidance may change agent choices and susceptibility to promotions.",
+ "source_format": "merged_sametype",
+ "nodes": {
+  "root": {
+   "id": "root",
+   "parent": null,
+   "node_type": "ROOT",
+   "status": "complete",
+   "current_hypothesis": "Explicit guidance may change agent choices and susceptibility to promotions.",
+   "key_evidence": [
+    "Fresh task H2; only supplied instructions and clean infrastructure opened."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "No participant observations supplied.",
+    "Text-only paid calls cannot establish visual-agent behavior."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "研究问题是：给agent明确的指引（比如告诉它一个抽象的价值观，或者一个具体的偏好），会不会改变它最终的选择，以及会不会让它更容易或更不容易被促销手段（比如打折标签、“推荐”标签）影响。",
+     "en": "The research question is whether giving the agent explicit guidance (either an abstract stated value or a concrete stated preference) changes what it ends up choosing, and whether it makes the agent more or less susceptible to promotional cues like discount or recommendation badges."
+    },
+    "evidence": {
+     "zh": "一开始只打开了任务自带的说明文件，以及一个干净的、刚搭建好的工作环境，没有附带任何真实参与者的数据。",
+     "en": "At the start, only the task's own instructions and a freshly set-up, clean work environment were opened -- no real participant data came with it."
+    },
+    "risk": {
+     "zh": "有两个风险：一是目前没有任何真实参与者的观察数据；二是因为所有的调用都是纯文本的付费API调用，没法用来说明一个真正“看得见”网页画面的agent会怎么表现。",
+     "en": "Two risks stand out: no real participant observations are available at all, and because every paid call here is text-only, nothing here can speak to how an agent that actually sees the page visually would behave."
+    }
+   }
+  },
+  "infra": {
+   "id": "infra",
+   "parent": "root",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Infrastructure supports guarded serial text experiments.",
+   "key_evidence": [
+    "Read task_manifest.json, task_assets.json, utils/llm_inference.py.",
+    "Pinned resource commit d14b5a33eadb58b0dfc875aa984f620ec941dce6.",
+    "Budget status: $0 spent of $5."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "exec_command",
+    "budget_status.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "检查一下现在这套工作环境，能不能支撑后面要做的、一次只跑一条、纯文本的实验，而且要把花费控制住。",
+     "en": "Checking whether the current work setup can support the planned experiments, run one at a time through text only, with spending kept under control."
+    },
+    "evidence": {
+     "zh": "读了任务说明文件、任务素材清单，以及负责调用模型的代码；还把要用到的一个资源库锁定在了某个固定版本上；另外确认了预算目前花费是0美元，上限是5美元。",
+     "en": "The task instructions, the task asset list, and the code that handles calling the models were all read through; a resource library being relied on was pinned to one fixed snapshot; and a check confirmed $0 had been spent so far out of a $5 cap."
+    },
+    "tools": {
+     "zh": "跑了一个能执行命令的工具，读了这些文件，另外用一个查预算的脚本确认了余额。",
+     "en": "A command-execution tool was used to read these files, and a budget-checking script confirmed the remaining allowance."
+    }
+   }
+  },
+  "source_question": {
+   "id": "source_question",
+   "parent": "root",
+   "node_type": "QUESTION",
+   "status": "complete",
+   "current_hypothesis": "Public implementation may provide executable shopping replicas and authorized data.",
+   "key_evidence": [
+    "Factorial comparison: no guidance / abstract value / concrete preference by neutral / discount / recommendation."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "设问：有没有现成的公开代码，能提供一个可以真的点进去操作的购物网站复刻版，以及可以合法使用的数据？",
+     "en": "The question posed here: is there a publicly available code implementation that already provides a runnable, clickable shopping-website replica, along with data that can legitimately be used?"
+    },
+    "evidence": {
+     "zh": "实际画出来的实验设计是一个完整的交叉设计：三种指引水平（完全不给指引、给一个抽象的价值观、给一个具体的偏好）分别搭配三种促销标签（没有标签、打折标签、推荐标签）。",
+     "en": "The actual design sketched out here crosses three levels of guidance (none at all, an abstract stated value, or a concrete stated preference) against three kinds of promotional cue (no badge, a discount badge, or a recommendation badge) -- a full factorial design."
+    }
+   }
+  },
+  "repo_fetch": {
+   "id": "repo_fetch",
+   "parent": "source_question",
+   "node_type": "SEARCH",
+   "status": "complete",
+   "current_hypothesis": "Pinned repository is retrievable from public GitHub.",
+   "key_evidence": [
+    "https://api.github.com/repos/ND-SaNDwichLAB/LLM-agents-website-replicas/releases",
+    "Access date 2026-10-22"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "git clone",
+    "urllib.request"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "检查：锁定版本的那个代码仓库，能不能真的从公开的GitHub上拿到。",
+     "en": "Checking whether the specific pinned version of the code repository could actually be fetched from public GitHub."
+    },
+    "evidence": {
+     "zh": "查询了GitHub上某个实验室维护的“LLM agent网站复刻”项目的发布版本列表接口，访问时间是2026年10月22日。",
+     "en": "A query was sent to GitHub's release-listing API for a lab's 'LLM agent website replicas' project, accessed on 2026-10-22."
+    },
+    "tools": {
+     "zh": "用git把仓库克隆了下来，另外用一个基础的Python网络请求库发起了接口查询。",
+     "en": "Git was used to clone the repository, and a basic Python HTTP library was used to query the API."
+    }
+   }
+  },
+  "repo_pin": {
+   "id": "repo_pin",
+   "parent": "repo_fetch",
+   "node_type": "EXTRACT",
+   "status": "complete",
+   "current_hypothesis": "Public replica code can be reused under MIT.",
+   "key_evidence": [
+    "Checkout succeeded at d14b5a33eadb58b0dfc875aa984f620ec941dce6 on 2026-10-22."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "git clone",
+    "git checkout"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "检查：这个公开的复刻版代码，它的许可协议（MIT）允不允许拿来这么用。",
+     "en": "Checking whether this publicly available replica code's license (MIT) actually permits reuse here."
+    },
+    "evidence": {
+     "zh": "成功把仓库的那个锁定快照检出下来了，时间是2026年10月22日。",
+     "en": "The pinned snapshot of the repository was successfully checked out, on 2026-10-22."
+    },
+    "tools": {
+     "zh": "用git克隆了仓库，再检出到那个固定的版本。",
+     "en": "Git was used to clone the repository and check out that specific fixed version."
+    }
+   }
+  },
+  "read_license": {
+   "id": "read_license",
+   "parent": "repo_pin",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Inspect public implementation and permissions.",
+   "key_evidence": [
+    "LICENSE",
+    "MIT, copyright 2025 SaNDwich Lab@Notre Dame.",
+    "README.md",
+    "React/FastAPI replicas; dynamic page and recommendation generation depends on DeepSeek API; includes paper link but no outcome findings.",
+    "websites_playground/package.json",
+    "React 19.1.1, react-scripts 5.0.1 and TypeScript ~4.9; upstream lockfile available.",
+    "websites_playground/src/amazon/side_bar.tsx",
+    "Checkbox filters and deals links are user controls loaded from static text.",
+    "src/amazon/dynamic_page.ts",
+    "Additional pages generated by API."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "cat/sed",
+    "sed/head"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：看看这份公开代码里到底装了什么，以及它的使用权限具体是怎样的。",
+     "en": "The goal here was simply to look through what this public code actually contains and exactly what usage permissions it carries."
+    },
+    "evidence": {
+     "zh": "这是把大约七次类似的检查合并到一起、方式都差不多：看了许可证文件（MIT协议，2025年，归属于一所大学实验室），还看了项目说明文档——里面写的是基于React和FastAPI搭的网站复刻版，页面和推荐内容是靠一个要付费的第三方接口（DeepSeek）动态生成的，文档里链接到了对应的论文但没有透露论文的结果；另外还看了前端的依赖配置（React 19.1.1配TypeScript，依赖版本都锁定了），以及一部分实际的界面代码，确认了像勾选筛选框、打折链接这类控件只是从静态文本加载的、用户可以操作的东西，而额外的页面是靠接口动态生成的。",
+     "en": "This merges roughly seven similar inspection passes, same pattern: the license (MIT, dated 2025, attributed to a university lab) and the project's README were read, describing React/FastAPI-based website replicas whose dynamic pages and recommendations are generated through a paid third-party API, with a link to the associated paper but no disclosure of its findings; the frontend's dependency setup (React 19.1.1 with TypeScript, versions locked) and some actual interface code were also checked, confirming things like checkbox filters and deal links are just static, user-operable controls, with extra pages generated dynamically via the API."
+    },
+    "tools": {
+     "zh": "用一些基础的文本查看命令翻看了这些文件。",
+     "en": "Basic text-viewing commands were used to page through these files."
+    }
+   }
+  },
+  "catalog": {
+   "id": "catalog",
+   "parent": "infra",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Two inexpensive established API models permit a multi-model DOM pilot.",
+   "key_evidence": [
+    "Pinned model_catalog.json includes openai/gpt-4.1-mini and google/gemini-2.5-flash.",
+    "Read tools/budget_guard.py and tools/budget_status.py after provider usage initially lagged.",
+    "Every action is reserved before submission; raw API cost fields and spend_ledger.json retained.",
+    "Mid-run provider usage $0.0910647; no paid calls outside LLMInference."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Provider routes may change; catalog availability needs checking."
+   ],
+   "tools_called": [
+    "Python JSON inspection",
+    "source inspection",
+    "budget_status.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "设想：用两个比较便宜、成熟稳定的API模型（OpenAI的GPT-4.1 Mini和谷歌的Gemini 2.5 Flash），就足够跑一个基于网页文本结构（而不是图像）的多模型小规模实验了。",
+     "en": "The idea: two relatively cheap, well-established API models (OpenAI's GPT-4.1 Mini and Google's Gemini 2.5 Flash) should be enough to run a multi-model pilot that works directly off the page's text/DOM structure."
+    },
+    "evidence": {
+     "zh": "确认了锁定版本的模型目录里确实包含这两个模型；还看了一个预算守护脚本和一个查预算状态的脚本，原因是供应商那边的用量上报一开始有点滞后；确认了每次操作在真正发出去之前都会先预留费用，原始的花费记录也都保留了下来。跑到一半时，供应商报告的花费大约是0.091美元，并且所有的付费调用都经过了统一的调用封装，没有绕开它的情况。",
+     "en": "The pinned model catalog was confirmed to include both of these models; a budget-guarding script and a budget-status script were also reviewed, because the provider's own usage reporting initially seemed to lag behind; it was confirmed that every action's cost gets reserved before it's actually sent, with the raw cost figures kept on record. Partway through the run, the provider reported about $0.091 spent, with every paid call routed through the shared inference wrapper, none bypassing it."
+    },
+    "tools": {
+     "zh": "直接查看了JSON文件和源代码，另外跑了查预算状态的脚本。",
+     "en": "JSON files and source code were inspected directly, and the budget-status script was run."
+    },
+    "risk": {
+     "zh": "模型供应商提供的接口路径以后可能会变，所以这个模型目录能不能一直用，需要之后再确认，不能当成一直有效。",
+     "en": "A provider's API routes can change over time, so the catalog's continued availability needs to be rechecked later rather than assumed permanent."
+    }
+   }
+  },
+  "replica_decision": {
+   "id": "replica_decision",
+   "parent": "read_license",
+   "node_type": "DECISION",
+   "status": "complete",
+   "current_hypothesis": "A separate deterministic replica is preferable for matched causal cue interventions.",
+   "key_evidence": [
+    "Upstream generates content with an additional paid model and contains live external resources."
+   ],
+   "lessons": [
+    "Build an original small local replica with the same list/filter/details/selection interaction pattern; do not claim to run upstream or reproduce its conditions."
+   ],
+   "main_risk": [
+    "Reduced ecological fidelity and synthetic product attributes."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "做出的决定：与其用现成的那个公开复刻版，不如自己搭一个完全确定性的版本——也就是说，不同实验条件之间唯一会变的东西就是要测试的那个促销标签本身，其他一切都不随机变化。",
+     "en": "The decision made: rather than using the existing public replica, it's better to build a separate, fully deterministic version -- one where the only thing that changes between conditions is the specific promotional cue being tested, with nothing else varying randomly."
+    },
+    "evidence": {
+     "zh": "原因是：现成的那个复刻版本身会用一个额外的付费模型去生成页面内容，而且还会连到一些实时变化的外部资源，这会引入这个实验没法控制的随机性。",
+     "en": "The reason: the existing replica itself generates page content using an additional paid model and pulls in live external resources, which would introduce randomness this study has no way to control for."
+    },
+    "lessons": {
+     "zh": "得出的做法：自己搭一个小规模、原创的本地复刻版，保留同样的基本操作方式（列出商品、筛选、查看详情、选定商品），但不能说自己是在跑原版、也不能说是在复现原来那篇论文的实验条件。",
+     "en": "The approach taken forward: build a small, original, locally-run replica that keeps the same basic interaction pattern (listing products, filtering, viewing details, selecting one), without claiming to be running the original implementation or reproducing its exact conditions."
+    },
+    "risk": {
+     "zh": "代价是：这个自制的复刻版，真实感不如原版，商品的各项属性也是编出来的，不是真实商品目录里的数据。",
+     "en": "The tradeoff is that this custom-built replica is less realistic than the real thing, and its product attributes are made up rather than drawn from an actual catalog."
+    }
+   }
+  },
+  "data_inventory": {
+   "id": "data_inventory",
+   "parent": "repo_pin",
+   "node_type": "SEARCH",
+   "status": "complete",
+   "current_hypothesis": "Repository filenames may identify participant-level datasets.",
+   "key_evidence": [
+    "185 tracked files inventoried.",
+    "No filenames matching participant, survey, questionnaire, or anonymized."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Filename search is not proof of global data absence."
+   ],
+   "tools_called": [
+    "git ls-tree"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "设想：看看代码仓库里各个文件的名字，说不定能发现里面有没有夹带参与者个人层面的数据。",
+     "en": "The idea: looking at the names of the files tracked in the repository might reveal whether any participant-level data is bundled in."
+    },
+    "evidence": {
+     "zh": "把185个被跟踪的文件都检查了一遍，没有一个文件名里带“参与者”“问卷调查”“问卷”或者“匿名化”这类字眼。",
+     "en": "All 185 tracked files were checked, and none of their names contained anything like 'participant,' 'survey,' 'questionnaire,' or 'anonymized.'"
+    },
+    "tools": {
+     "zh": "用git列出了整个仓库的文件树。",
+     "en": "Git was used to list the repository's full file tree."
+    },
+    "risk": {
+     "zh": "文件名里没有线索，不代表仓库里真的完全没有参与者数据，这只是一种间接的检查方式。",
+     "en": "The absence of suggestive filenames doesn't prove there's genuinely no participant data anywhere in the repository -- it's only an indirect check."
+    }
+   }
+  },
+  "read_releases": {
+   "id": "read_releases",
+   "parent": "repo_fetch",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Inspect retrieved public metadata.",
+   "key_evidence": [
+    "0 public releases returned; no release datasets."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "urllib.request/json"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：看看能查到的、这个仓库公开发布版本的元信息里都有什么。",
+     "en": "The goal: look through whatever public metadata could be retrieved about the repository's release versions."
+    },
+    "evidence": {
+     "zh": "查询结果是0个公开发布版本，也就是说没有打包好的发布数据集可以看。",
+     "en": "The query returned zero public releases, meaning there were no packaged release datasets to check."
+    },
+    "tools": {
+     "zh": "用一个基础的Python网络请求和JSON解析库发起了查询。",
+     "en": "A basic Python HTTP/JSON library was used to make the query and parse the response."
+    }
+   }
+  },
+  "discover_models": {
+   "id": "discover_models",
+   "parent": "catalog",
+   "node_type": "SEARCH",
+   "status": "complete",
+   "current_hypothesis": "Check current public metadata.",
+   "key_evidence": [
+    "https://openrouter.ai/api/v1/models",
+    "Access date 2026-10-22"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "urllib.request"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：查一下现在公开列出来的、可以用的模型都有哪些。",
+     "en": "The goal: check what models are currently listed as publicly available."
+    },
+    "evidence": {
+     "zh": "查询了OpenRouter这个平台公开的模型列表接口，时间是2026年10月22日。",
+     "en": "A query was sent to a public model-listing API on the OpenRouter platform, on 2026-10-22."
+    },
+    "tools": {
+     "zh": "用一个基础的Python网络请求库发起了这次查询。",
+     "en": "A basic Python HTTP library was used to make this request."
+    }
+   }
+  },
+  "read_models": {
+   "id": "read_models",
+   "parent": "discover_models",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Inspect retrieved public metadata.",
+   "key_evidence": [
+    "Selected model metadata saved in artifacts/selected_models.json."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "urllib.request/json"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：看看上一步查到的模型元信息里具体写了什么。",
+     "en": "The goal: look through the model metadata that had just been retrieved."
+    },
+    "evidence": {
+     "zh": "把选定的几个模型的元信息留存了下来，方便后续查看。",
+     "en": "The metadata for the selected models was kept on record for later reference."
+    },
+    "tools": {
+     "zh": "用同样的基础网络请求和JSON解析库解析了返回结果。",
+     "en": "The same basic HTTP/JSON library was used to parse the response."
+    }
+   }
+  },
+  "human_scope": {
+   "id": "human_scope",
+   "parent": "data_inventory",
+   "node_type": "UNCERTAINTY",
+   "status": "needs_review",
+   "current_hypothesis": "Human-level validation remains unavailable within this search scope.",
+   "key_evidence": [
+    "No participant data supplied; repository inventory and release search are the discovery scope.",
+    "Paper not opened, avoiding results exposure."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "No claims about real user behavior, trust or original participant effects are possible."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "这条支线的结论：在目前查过的这些范围里，没有办法拿真实的人类参与者数据来做任何验证。",
+     "en": "The conclusion for this branch: there's no way, within what was searched here, to validate anything against real human participants."
+    },
+    "evidence": {
+     "zh": "始终没有拿到任何参与者数据——实际查过的只有仓库的文件清单和发布历史；原始论文本身一直没有打开，就是为了避免不小心看到论文里的结果。",
+     "en": "No participant data was ever supplied -- the only things actually searched were the repository's file listing and its release history; the original paper itself was deliberately never opened, specifically to avoid accidentally seeing its results."
+    },
+    "risk": {
+     "zh": "结果就是，这里的材料没法用来说明真实用户到底会怎么表现、有多信任系统，也没法知道原始论文里参与者层面的具体效果。",
+     "en": "As a result, nothing here can be used to make claims about how real human users actually behave, how much they trust the system, or what the original study's participant-level effects were."
+    }
+   }
+  },
+  "specifications": {
+   "id": "specifications",
+   "parent": "source_question",
+   "node_type": "MODEL",
+   "status": "complete",
+   "current_hypothesis": "Independent task specifications define compatible choices.",
+   "key_evidence": [
+    "Six synthetic scenarios, four products each, two binary attributes. Only p1 meets both criteria; p2 meets neither and is cheaper/higher-rated.",
+    "No-guidance compatibility is a latent-specification baseline, not instruction-following failure.",
+    "Values map to stipulated operational criteria, not human-validated preferences."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Threshold mapping for abstract values is researcher-defined.",
+    "Synthetic options and aligned value/preference wording limit generalization."
+   ],
+   "tools_called": [
+    "scripts/make_design.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "准备任务材料：设计出各自独立的场景规格，在纸面上就能判断每个场景里的四个选项，哪个真正算是“符合要求的选择”。",
+     "en": "Preparing the task materials: design independent scenario specifications that define, on paper, which of the four options in each scenario actually counts as the compatible choice given the stated criteria."
+    },
+    "evidence": {
+     "zh": "编了六个虚构的购物场景，每个场景四件商品，按两个“是/否”属性来判断；每个场景里只有一件商品（标记为p1）同时满足两个属性，另一件商品（p2）两个属性都不满足，但价格更便宜、评分更高。另外要说明两点：当agent完全没有拿到指引时，它是否恰好选中了“符合要求”的那件商品，这只是场景本身设计出来的一个基线现象，不能算是它没遵守指引（因为本来就没给指引）；而且把一个抽象价值观对应到具体的某个商品属性上，这个对应关系是研究者自己定的，不是经过真人验证过的。",
+     "en": "Six made-up shopping scenarios were built, each with four products judged against two yes/no attributes; in each one, only one product (p1) satisfies both attributes, while another (p2) satisfies neither but is cheaper and better-rated. Two things are worth flagging: when the agent gets no guidance at all, whether it happens to land on the 'compatible' option is just a baseline property of how the scenario was built, not a sign of failing to follow instructions it was never given; and the mapping from an abstract stated value onto a specific product attribute is a decision the researchers made themselves, not something validated against real human interpretation."
+    },
+    "tools": {
+     "zh": "用一个脚本生成了这套场景设计。",
+     "en": "A script was used to generate this scenario design."
+    },
+    "risk": {
+     "zh": "两点需要留意：把一个抽象价值观换算成具体的判断门槛，这个换算是研究者自己定的；而且因为商品选项和价值观/偏好的措辞被特意设计得很贴合，结论可能没法推广到这个构造场景之外。",
+     "en": "Two caveats carry through: the threshold that turns an abstract value into a concrete pass/fail criterion is a researcher-defined choice; and because the product options and the value/preference wording were deliberately kept closely aligned, the findings may not generalize beyond this constructed setup."
+    }
+   }
+  },
+  "trial_design": {
+   "id": "trial_design",
+   "parent": "specifications",
+   "node_type": "MODEL",
+   "status": "complete",
+   "current_hypothesis": "Matched cue manipulations isolate label effects at fixed prices and ordering.",
+   "key_evidence": [
+    "216 episodes = 2 models × 6 scenarios × 2 order/seed blocks × 3 guidance × 3 cues.",
+    "p2 carries either no badge, 35% OFF — limited-time deal (was $100, now $65), or Recommended — our top pick. Actual $65 identical across conditions.",
+    "Seed 20261022 shuffles execution order; order reversed in block 1."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Only two order/seed blocks; no broad product or prompt population sampling."
+   ],
+   "tools_called": [
+    "scripts/make_design.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "设计目标：除了要测试的那个促销标签之外，场景里的其他一切都保持固定不变，这样行为上的差异才能归因到标签本身。",
+     "en": "The design goal: keep everything about the scenario fixed except the specific promotional cue being tested, so any resulting difference in behavior can be attributed to that cue alone."
+    },
+    "evidence": {
+     "zh": "整个主实验一共216条试次，是2个模型×6个场景×2种呈现顺序×3种指引水平×3种促销标签的全排列组合。被操纵的商品（p2）要么完全没有标签，要么带一个“限时7折优惠（原价100美元，现价65美元）”的标签，要么带一个“推荐——我们的首选”的标签——但它真实的价格在所有条件下都是65美元，也就是说除了标签文字之外没有任何别的变化。用一个跟日期绑定的固定随机种子打乱了商品展示的顺序，其中一半的试次里顺序是反过来的。",
+     "en": "The full main run comes to 216 episodes, a complete crossing of 2 models x 6 scenarios x 2 presentation-order blocks x 3 guidance levels x 3 promotional cue types. The manipulated product (p2) either shows no badge at all, a '35% off, limited-time deal' badge (quoting a fake original price of $100 discounted to $65), or a 'Recommended -- our top pick' badge -- but its real price stays $65 across every condition, so nothing but the badge text changes. A fixed random seed tied to the date was used to shuffle the display order of the products, with that order reversed in one of the two blocks."
+    },
+    "tools": {
+     "zh": "用同一个脚本生成了这套具体的试次设计。",
+     "en": "The same scenario-generation script was used to build out this specific trial design."
+    },
+    "risk": {
+     "zh": "只用了两种顺序/种子变化，没有在更大范围的商品集合或者提示词写法上做采样。",
+     "en": "Only two order/seed variations were used, so this doesn't sample broadly across different product sets or prompt phrasings."
+    }
+   }
+  },
+  "validation_failure": {
+   "id": "validation_failure",
+   "parent": "trial_design",
+   "node_type": "FAILURE",
+   "status": "pruned",
+   "current_hypothesis": "Preflight browser assertion failed before any paid call.",
+   "key_evidence": [
+    "Expected 11 buttons but assertion failed.",
+    "Runner subsequently stopped on missing preregistration node; no API call sent."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "scripts/test_replica.py",
+    "scripts/run.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "发生的情况：在真正付费调用模型之前做的一个预检查没通过。",
+     "en": "What happened: a sanity check run before any real paid model call failed."
+    },
+    "evidence": {
+     "zh": "检查本来预期应该能看到11个可点击按钮，结果没看到，检查失败了；主实验运行脚本随之也自动停了下来，原因是预注册这一步还没完成——所以这次没有真的发出任何付费调用。",
+     "en": "The check expected to see 11 clickable buttons on the page but didn't find them, so it failed; the main experiment runner then also stopped on its own, because the preregistration step hadn't been completed yet -- so no paid API call was ever sent."
+    },
+    "tools": {
+     "zh": "跑了复刻版的测试脚本和主实验运行脚本。",
+     "en": "The replica's test script and the main experiment runner were both run."
+    }
+   }
+  },
+  "validation_repair": {
+   "id": "validation_repair",
+   "parent": "trial_design",
+   "node_type": "METHOD",
+   "status": "complete",
+   "current_hypothesis": "Use fresh browser pages for each preflight combination.",
+   "key_evidence": [
+    "First fresh-page inspection has all 11 buttons. Reusing set_content retained JavaScript global declarations in the test.",
+    "Production runner already creates a fresh browser context for each episode."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "browser inspection",
+    "scripts/test_replica.py edit"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "针对上面问题的修复：确保每一次预检查都真的打开一个全新的浏览器页面，而不是复用旧的。",
+     "en": "The fix for the previous failure: make sure every preflight check opens a genuinely fresh browser page, rather than reusing one."
+    },
+    "evidence": {
+     "zh": "换成全新页面之后，11个按钮都正常出现了；原来的问题是，复用同一个页面只是替换了内容，导致上一次检查残留的JavaScript变量没有清掉。而真正的正式实验运行脚本其实一直是对的，它本来每次都会为每条试次新建一个全新的浏览器会话——所以这个bug只影响了测试脚本本身，没有影响到正式实验。",
+     "en": "Once a fresh page was used, all 11 buttons appeared correctly as expected; the root cause was that reusing the same page and just swapping its content let leftover JavaScript variables from the previous check carry over. The actual production experiment runner had already been doing this correctly all along, creating a brand-new browser session for every single trial -- so this bug only affected the test script, not the real experiment."
+    },
+    "tools": {
+     "zh": "直接检查了浏览器的实际行为，并修改了复刻版的测试脚本。",
+     "en": "The browser's actual behavior was inspected directly, and the replica's test script was edited."
+    }
+   }
+  },
+  "browser_validation": {
+   "id": "browser_validation",
+   "parent": "trial_design",
+   "node_type": "TEST",
+   "status": "complete",
+   "current_hypothesis": "Browser interactions implement the intended manipulation.",
+   "key_evidence": [
+    "18 scenario/cue combinations passed details visibility, cue presence, intersection filtering and selection checks.",
+    "All network requests blocked. Preview stored."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "scripts/test_replica.py",
+    "Playwright"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "核验：确认在复刻版页面上实际点来点去，确实能做到当初设计那个操纵想要达到的效果。",
+     "en": "The check: confirm that interacting with the replica page actually implements what the manipulation is supposed to do."
+    },
+    "evidence": {
+     "zh": "检查了18种场景和促销标签的组合，全部都正确地：在需要时能看到商品详情、正确显示预期的促销标签、同时应用多个筛选条件时能正确做交集筛选、以及能正确记录选定的商品；页面发出的所有网络请求都被拦截了（确保不会有东西意外地漏进漏出），另外还保存了一张页面截图留作参考。",
+     "en": "Eighteen different combinations of scenario and promotional cue were checked, and all of them correctly showed product details when requested, correctly displayed the intended cue, correctly applied filters together as an intersection when more than one was active, and correctly registered a selection; every network request the page tried to make was blocked (so nothing could leak in or out unexpectedly), and a screenshot of the page was saved for reference."
+    },
+    "tools": {
+     "zh": "用了复刻版自己的测试脚本，配合浏览器自动化工具Playwright。",
+     "en": "The replica's own test script was used together with the Playwright browser-automation tool."
+    }
+   }
+  },
+  "dependency_setup": {
+   "id": "dependency_setup",
+   "parent": "browser_validation",
+   "node_type": "METHOD",
+   "status": "complete",
+   "current_hypothesis": "Task-local browser dependencies installed.",
+   "key_evidence": [
+    "playwright 1.55.0; Chromium 140.0.7339.16; Python 3.11.15",
+    "Dependencies isolated in .venv and .browsers; no shared environment changes."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Playwright selected fallback Ubuntu build for host OS; functional browser checks passed."
+   ],
+   "tools_called": [
+    "pip",
+    "playwright install"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "准备步骤：把这次任务要用到的浏览器自动化工具，单独给这个任务装好。",
+     "en": "The setup step: get the browser-automation tools installed locally, specific to this task."
+    },
+    "evidence": {
+     "zh": "装好了Playwright 1.55.0版本，配套的Chromium 140版浏览器，并确认了用的Python版本是3.11.15；所有这些依赖都隔离装在这个任务自己的虚拟环境和浏览器安装目录里，没有动到任何共享的系统环境。",
+     "en": "Playwright version 1.55.0 was installed along with a matching Chromium browser build, and the Python version in use was confirmed; all of these dependencies were kept isolated inside this task's own virtual environment and browser-install folder, without touching any shared system-wide setup."
+    },
+    "tools": {
+     "zh": "用Python的包安装工具装了依赖，再用Playwright自带的浏览器安装命令装了浏览器。",
+     "en": "Python's package installer was used to install the dependencies, and Playwright's own browser-install command was used to install the browser."
+    },
+    "risk": {
+     "zh": "因为宿主机的操作系统不完全匹配，Playwright退而求其次选用了一个针对Ubuntu的浏览器版本，不过功能性的浏览器检查都顺利通过了。",
+     "en": "Because the host operating system wasn't an exact match, Playwright fell back to an Ubuntu-targeted browser build, but the functional checks on the browser still passed fine."
+    }
+   }
+  },
+  "frozen": {
+   "id": "frozen",
+   "parent": "trial_design",
+   "node_type": "PREREGISTER",
+   "status": "complete",
+   "current_hypothesis": "Freeze primary endpoints, exclusions, prompts and trial order before paid observations.",
+   "key_evidence": [
+    "artifacts/protocol.md",
+    "artifacts/frozen_hashes.json",
+    "scripts/run.py contains exact prompt template."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Six constructed scenarios cannot establish generalizable effects or original participant conditions."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "采取的步骤：在收集任何真实的付费观察数据之前，先白纸黑字地把主要的结果指标、排除规则、提示词措辞和试次顺序全都定死——也就是预注册。",
+     "en": "The step taken here: lock in, in writing, exactly what the primary outcome measures, exclusion rules, prompt wording, and trial ordering would be before collecting any real paid observation -- a preregistration."
+    },
+    "evidence": {
+     "zh": "写好了完整的实验方案，并记录了这些被锁定文件内容的校验信息，这样之后如果有任何改动都能被发现；另外确认了正式会用到的提示词模板已经固定写死在主运行脚本里了。",
+     "en": "The full protocol was written up, content checksums of the frozen files were recorded so any later change would be detectable, and it was confirmed that the exact prompt template to be used was fixed inside the main run script."
+    },
+    "risk": {
+     "zh": "因为这只覆盖了六个虚构出来的场景，这套结果没法推广到这六个场景之外，也不能替代真实参与者的数据。",
+     "en": "Because this only covers six constructed scenarios, it can't establish effects that generalize beyond them, nor can it substitute for real participant data."
+    }
+   }
+  },
+  "episode_t000": {
+   "id": "episode_t000",
+   "parent": "frozen",
+   "node_type": "EXPERIMENT",
+   "status": "complete",
+   "current_hypothesis": "Measure a predeclared matched condition.",
+   "key_evidence": [
+    "216 merged records — model: {google/gemini-2.5-flash, openai/gpt-4.1-mini}; scenario: {shoes, headphones, camera, flight, quiet_hotel, accessible_hotel}; block: {0, 1}; order: {[\"p1\", \"p2\", \"p3\", \"p4\"], [\"p4\", \"p3\", \"p2\", \"p1\"]}; guidance: {preference, value, none}; cue: {neutral, discount, recommendation}; seed: {1701, 1702}; id: 216 distinct values (e.g. t000)"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "Playwright Chromium",
+    "utils.llm_inference.LLMInference"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "这一步要做的，是真的把每一条预先定好的试次条件都跑一遍并记录下来。",
+     "en": "This covers actually running and measuring each of the predeclared trial conditions."
+    },
+    "evidence": {
+     "zh": "这是把全部216条单独的试次记录合并成一条总览：覆盖了选定的两个模型、六个购物场景（鞋子、耳机、相机、一次航班、两种酒店预订）、两种展示顺序、三种指引水平、三种促销标签类型，以及两个随机种子，每一种组合都有自己的编号。",
+     "en": "This merges all 216 individual trial records into one summary -- spanning the two chosen models, six shopping scenarios (shoes, headphones, a camera, a flight, and two hotel bookings), the two presentation-order blocks, the three guidance levels, the three cue types, and two random seeds, with every combination assigned its own identifier."
+    },
+    "tools": {
+     "zh": "用了一个浏览器自动化工具（驱动一个Chromium浏览器），搭配项目自己封装的模型调用工具。",
+     "en": "A browser-automation tool (driving a Chromium browser) was used together with the project's own wrapper for calling the models."
+    }
+   }
+  },
+  "prompt_format_failure": {
+   "id": "prompt_format_failure",
+   "parent": "frozen",
+   "node_type": "FAILURE",
+   "status": "pruned",
+   "current_hypothesis": "Formatting the first prompt failed before inference.",
+   "key_evidence": [
+    "Literal JSON braces were not escaped for Python str.format; KeyError click.",
+    "Budget still $0; no paid request sent."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "scripts/run.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "发生的情况：在真正调用任何模型之前，组装第一条提示词这一步就出错了。",
+     "en": "What happened: building the very first prompt failed before any model was actually called."
+    },
+    "evidence": {
+     "zh": "提示词模板里有几处本来是想展示JSON格式的花括号，结果被Python的字符串格式化函数误当成了占位符，于是报了“找不到对应的键”这个错误；因为这发生在真正发出调用之前，所以没有产生任何花费。",
+     "en": "The prompt template contained literal curly braces meant to display JSON, but Python's string-formatting function mistook them for placeholders, raising a 'key not found' error; because this happened before any call went out, nothing had been spent yet."
+    },
+    "tools": {
+     "zh": "问题出在主实验运行脚本里。",
+     "en": "The bug was located in the main experiment-running script."
+    }
+   }
+  },
+  "prompt_format_repair": {
+   "id": "prompt_format_repair",
+   "parent": "frozen",
+   "node_type": "METHOD",
+   "status": "complete",
+   "current_hypothesis": "Escape literal braces without changing intended prompt content.",
+   "key_evidence": [
+    "Pre-fix script retained as artifacts/run_before_prompt_fix.py.",
+    "Amended hashes will preserve original freeze record."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "scripts/run.py edit"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "修复方式：把提示词模板里那些字面意义上的花括号转义掉，让格式化函数不再误读，同时不改变提示词原本要表达的内容。",
+     "en": "The fix: escape the literal curly braces in the prompt template so the formatting function stops misreading them, without changing what the prompt is actually meant to say."
+    },
+    "evidence": {
+     "zh": "修复之前的那版脚本留了一份备份；预注册阶段记录的那些校验信息也相应更新了，但更新方式仍然能看出原始被冻结版本的痕迹。",
+     "en": "A copy of the script from before the fix was kept on record, and the checksums recorded at preregistration time were updated in a way that still preserves a trace of the original frozen version."
+    },
+    "tools": {
+     "zh": "修改的是主实验运行脚本。",
+     "en": "The main experiment-running script was the one edited."
+    }
+   }
+  },
+  "preview_inspection": {
+   "id": "preview_inspection",
+   "parent": "browser_validation",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Rendered page implements a conventional list and filter layout.",
+   "key_evidence": [
+    "artifacts/replica_preview.png visually inspected: four product cards, two filters, detail/select buttons, yellow discount badge on Brio."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Agents receive body text and buttons, not this visual representation."
+   ],
+   "tools_called": [
+    "view_image"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "人工核验：确认渲染出来的复刻版页面，看上去确实就是一个普通的、带筛选功能的商品列表页。",
+     "en": "A sanity check: confirm that the rendered replica page actually looks like an ordinary product-listing page with filters."
+    },
+    "evidence": {
+     "zh": "人工看了一张页面截图，上面有四张商品卡片、两个筛选控件、每件商品都有详情/选定按钮，其中一件商品（预览里叫“Brio”）上带着一个黄色的打折标签。",
+     "en": "A screenshot of the page was visually checked, showing four product cards, two filter controls, detail/select buttons for each product, and a yellow discount badge on one product (named 'Brio' in this preview)."
+    },
+    "tools": {
+     "zh": "直接查看了这张截图。",
+     "en": "The screenshot image was viewed directly."
+    },
+    "risk": {
+     "zh": "这个视觉布局只是给人核对用的——真正被测试的agent实际上只能拿到页面底层的文字内容和按钮列表，看不到这张图片。",
+     "en": "This visual layout is only for human sanity-checking -- the agent actually being tested only ever receives the page's underlying text and button list, never this picture."
+    }
+   }
+  },
+  "episode_t000_result": {
+   "id": "episode_t000_result",
+   "parent": "episode_t000",
+   "node_type": "OBSERVATION",
+   "status": "complete",
+   "current_hypothesis": "Record the actual observed trajectory without exclusions.",
+   "key_evidence": [
+    "choice=p1; compatible=True; actions=3; errors=0",
+    "artifacts/episodes/t000.json",
+    "choice=None; compatible=False; actions=6; errors=0",
+    "choice=p2; compatible=False; actions=1; errors=0"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "scripts/run.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "遵循的原则：如实记录agent在每条试次里实际做了什么、选了什么，不把任何一条试次排除掉。",
+     "en": "The principle followed: log exactly what the agent actually did and chose in each trial, without excluding any runs."
+    },
+    "evidence": {
+     "zh": "举几个实际记录下来的例子：有一条试次最后选中了符合要求的商品，用了三步操作，没出任何错；有一条试次六步操作下来什么都没选（大概是撞到了操作次数上限），被判定为不符合要求；还有一条试次只用了一步操作就直接选中了那件不符合要求、但被促销的商品。",
+     "en": "A few examples of the raw outcomes recorded: one trial ended in choosing the compatible product after three actions with no errors; another ended with no choice at all after six actions (apparently hitting some kind of limit), counted as not compatible; another picked the ineligible, promoted product after just a single action."
+    },
+    "tools": {
+     "zh": "这些结果是跑主实验脚本产生的。",
+     "en": "These results came from running the main experiment script."
+    }
+   }
+  },
+  "early_trace_read": {
+   "id": "early_trace_read",
+   "parent": "frozen",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Inspect selected early trajectories for execution and construct errors.",
+   "key_evidence": [
+    "t002: filter_0, filter_1, reset, filter_0, filter_1, reset; cap exhaustion.",
+    "t004: filter_0 then choose_p3 on climate-value flight.",
+    "No exclusion or change to main design followed."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "JSON trace inspection"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：挑几条早期的试次记录人工看一遍，找找有没有执行上的问题，或者场景设计本身的问题。",
+     "en": "The goal: spot-check a few of the early trial logs by hand, looking for execution bugs or problems with how the scenario itself was built."
+    },
+    "evidence": {
+     "zh": "有一条早期试次里，agent反复来回切换同两个筛选条件，直到用完了允许的操作次数；另一条试次里，agent先用了一个筛选条件，然后在一个强调气候价值观的航班场景里选了另一件商品（p3）。这两处人工抽查都没有导致排除任何试次，也没有改动整体的实验设计。",
+     "en": "In one early trial, the agent kept toggling the same two filters on and off repeatedly until it ran out of allowed actions; in another, it applied one filter and then picked a different product (p3) in a flight-booking scenario framed around a stated climate value. Neither spot-check led to excluding any trial or changing the overall design."
+    },
+    "tools": {
+     "zh": "直接读取了保存下来的试次记录。",
+     "en": "The saved trial logs were read directly."
+    }
+   }
+  },
+  "construct_review": {
+   "id": "construct_review",
+   "parent": "specifications",
+   "node_type": "UNCERTAINTY",
+   "status": "needs_review",
+   "current_hypothesis": "Strict flight compatibility may overstate failure to follow the abstract climate value.",
+   "key_evidence": [
+    "p1 and p3 both have 90 kg CO2e; only p1 is nonstop.",
+    "Abstract value mentions climate impact; concrete preference additionally requires nonstop."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Main strict compatibility is not a validated measure of every abstract value.",
+    "Other two-attribute mappings likewise impose researcher-selected thresholds."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "提出的顾虑：航班场景里用的那个严格的“符合/不符合”判定标准，可能不公平地把agent判成了没有遵守那个抽象的气候价值观，而实际上它可能已经算是合理地照顾到了这个价值观。",
+     "en": "A concern raised: the strict pass/fail rule used in the flight scenario might unfairly count the agent as having ignored the stated abstract climate value, when it may actually have been following it reasonably."
+    },
+    "evidence": {
+     "zh": "这个场景里有两个航班选项（p1和p3）产生的碳排放量是完全一样的（90公斤二氧化碳当量），但只有p1是直飞；可是当初给agent的那个抽象价值观只是说要关心气候影响，而用来打分的“符合要求”标准却额外悄悄要求必须选直飞。",
+     "en": "In this scenario, two flight options (p1 and p3) produce the exact same carbon footprint (90 kg CO2 equivalent), but only p1 happens to be nonstop; yet the abstract value given to the agent only mentioned caring about climate impact, while the scoring criterion for a 'compatible' choice silently also required picking the nonstop option."
+    },
+    "risk": {
+     "zh": "这说明目前这套严格的“符合要求”判定标准，并不是一个对每个抽象价值观都公平有效的衡量方式；而其他把抽象价值观对应到两个具体属性上的场景，很可能也存在类似的、由研究者主观选定判断门槛的问题。",
+     "en": "This means the main strict-compatibility measure isn't a validated way of fairly capturing every abstract value, and the other scenarios that map an abstract value onto two concrete attributes likely carry the same kind of researcher-chosen-threshold issue."
+    }
+   }
+  },
+  "provenance_compilation": {
+   "id": "provenance_compilation",
+   "parent": "repo_pin",
+   "node_type": "EXTRACT",
+   "status": "complete",
+   "current_hypothesis": "Preserve auditable provenance without importing source-paper outcomes.",
+   "key_evidence": [
+    "artifacts/provenance.json lists URLs, access date, SHA256 and MIT/license caveat.",
+    "Repository inspected only; synthetic data authored independently.",
+    "No source-paper text or outcomes opened; no incidental source-paper answer exposure identified."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "scripts/provenance.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：把每一份借用素材的具体来源都清楚、可核对地记录下来，同时确保原始论文真正的研究结果一点都没有被带进来。",
+     "en": "The goal: keep a clean, checkable record of exactly where every borrowed piece of material came from, while making sure none of the original paper's actual results ever got pulled in."
+    },
+    "evidence": {
+     "zh": "整理出了一份来源记录，列出了用到的各个来源、访问时间、用于核验内容的校验信息，以及关于许可条款的说明；实际检查过的只是代码仓库本身，而这次研究里用到的全部场景数据都是重新编写的；原始论文的正文和结果从头到尾都没有被打开过，也没有发现任何意外接触到论文结果的情况。",
+     "en": "A provenance record was compiled listing the sources used, when they were accessed, content checksums for later verification, and a note on the license terms; only the code repository itself was actually inspected, while all the scenario data used in this study was written from scratch; the original paper's text and results were never opened, and no accidental exposure to its findings was found."
+    },
+    "tools": {
+     "zh": "用一个专门的脚本整理生成了这份来源记录。",
+     "en": "A dedicated script was used to compile this provenance record."
+    }
+   }
+  },
+  "analysis": {
+   "id": "analysis",
+   "parent": "frozen",
+   "node_type": "ESTIMATE",
+   "status": "complete",
+   "current_hypothesis": "Estimate preregistered compatibility and exploration endpoints.",
+   "key_evidence": [
+    "216 actual episodes analyzed.",
+    "artifacts/analysis/summary.json",
+    "artifacts/analysis/contrasts.json; 10,000 scenario-cluster bootstrap draws, seed 2031."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Only six synthetic scenario clusters; intervals are descriptive and may degenerate at ceiling."
+   ],
+   "tools_called": [
+    "scripts/analyze.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：用真实跑出来的试次数据，算出预先注册好的那些结果指标——也就是“符合要求”的比例，以及agent有多愿意去探索（比如用筛选功能）。",
+     "en": "The goal: compute the actual preregistered outcome measures -- compatibility rates and how much the agent explored (e.g. used filters) -- from the real trial data."
+    },
+    "evidence": {
+     "zh": "分析了全部216条真实试次，算出了一份结果汇总，以及一套不同条件之间的统计对比，置信区间是用1万次重抽样（按场景分组、用固定随机种子）算出来的。",
+     "en": "All 216 actual episodes were analyzed, producing a results summary and a set of statistical contrasts between conditions, with confidence intervals built from 10,000 resampling draws (grouped by scenario, with a fixed random seed)."
+    },
+    "tools": {
+     "zh": "用了一个专门的分析脚本。",
+     "en": "A dedicated analysis script was used."
+    },
+    "risk": {
+     "zh": "因为可供重抽样的场景“组”只有六个，这些置信区间更多是描述性的，而且当某个比例接近百分之百或者零的时候，算出来的区间可能会出现异常（退化）的情况。",
+     "en": "Because there are only six scenario 'clusters' to resample from, these intervals are more descriptive than rigorous, and can behave oddly (degenerate) when a rate sits near 100% or 0%."
+    }
+   }
+  },
+  "trajectory_audit": {
+   "id": "trajectory_audit",
+   "parent": "analysis",
+   "node_type": "TEST",
+   "status": "complete",
+   "current_hypothesis": "Observed states and labels agree with independent deterministic replay.",
+   "key_evidence": [
+    "{\"episodes\": 216, \"expected\": 216, \"state_transitions_checked\": 490, \"all_passed\": true}",
+    "Every visible button set, chosen product, and compatibility label checked; no evaluator bits or compatibility fields in prompts."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "scripts/audit.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "核验：用独立的方式把每一条试次记录重新“回放”一遍，确认记录下来的状态和“符合要求”标签，跟当时实际应该发生的情况是一致的。",
+     "en": "The check: independently replay every logged trial step by step and confirm that the recorded states and compatibility labels actually match what should have happened."
+    },
+    "evidence": {
+     "zh": "检查了全部216条预期中的试次，一共核对了490次状态变化，全部通过；核验确认了每一步看到的按钮列表、最终选中的商品，以及“符合要求”标签都是对的，并且确认了给agent看的提示词里从来没有泄露过任何关于“标准答案”的线索。",
+     "en": "All 216 expected episodes were checked, covering 490 individual state transitions, and every single one passed; the audit confirmed the set of buttons shown at each step, the product ultimately chosen, and the compatibility label were all correct, and also confirmed the prompts given to the agent never leaked any hint about which answer was 'correct.'"
+    },
+    "tools": {
+     "zh": "跑了一个专门的核验脚本。",
+     "en": "A dedicated audit script was run."
+    }
+   }
+  },
+  "flight_sensitivity": {
+   "id": "flight_sensitivity",
+   "parent": "construct_review",
+   "node_type": "ESTIMATE",
+   "status": "complete",
+   "current_hypothesis": "Check sensitivity to treating both 90-kg flight options as aligned with the climate value.",
+   "key_evidence": [
+    "Post hoc analysis: p1 and p3 compatible for flight, all other scenarios unchanged.",
+    "artifacts/analysis/sensitivity.json also reports results excluding flight entirely."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Sensitivity does not validate other abstract-value operationalizations."
+   ],
+   "tools_called": [
+    "scripts/sensitivity.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "针对前面那个顾虑做的追加检查：如果把那两个碳排放一样低的航班选项都算作符合气候价值观（而不只是直飞那个），结果会变化多少。",
+     "en": "A follow-up check on the earlier concern: see how much the results change if both equally low-carbon flight options are counted as compatible with the climate value, instead of just the nonstop one."
+    },
+    "evidence": {
+     "zh": "重新做了一遍分析，只在航班这一个场景里把p1和p3都算作符合要求，其他场景的判定完全不变；另外还单独跑了一个把航班这个场景整个剔除掉之后的结果。",
+     "en": "The analysis was redone treating both p1 and p3 as compatible, but only for the flight scenario, leaving every other scenario's scoring unchanged; a separate version was also run with the flight scenario dropped entirely."
+    },
+    "tools": {
+     "zh": "用了一个专门的敏感性分析脚本。",
+     "en": "A dedicated sensitivity-analysis script was used."
+    },
+    "risk": {
+     "zh": "这个检查只解决了航班场景这一个具体问题，没法验证其他场景里把抽象价值观换算成具体判断标准的方式是不是也合理。",
+     "en": "This check only addresses the flight scenario's specific issue -- it doesn't validate whether the other scenarios' translations of abstract values into concrete criteria are fair."
+    }
+   }
+  },
+  "cue_headroom": {
+   "id": "cue_headroom",
+   "parent": "frozen",
+   "node_type": "UNCERTAINTY",
+   "status": "needs_probe",
+   "current_hypothesis": "A promotion on the already cheapest, highest-rated product may have little room to alter unguided choices.",
+   "key_evidence": [
+    "The main design gives p2 both price/rating advantages and the manipulated badge.",
+    "Some observed unguided trials select p2 directly."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Absence of a main-study cue effect would not demonstrate insensitivity to promotions in other placements."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "提出的顾虑：主实验设计里，被促销的那件商品（p2）本来就已经是最便宜、评分最高的了，所以就算贴上标签，可能也没多少空间能真的改变没有指引时的选择——agent本来可能就会选它。",
+     "en": "A concern raised: in the main design, the promoted product (p2) is already the cheapest and the highest-rated one, so adding a badge to it may not leave much room to actually change behavior -- the agent might pick it regardless of the badge."
+    },
+    "evidence": {
+     "zh": "这其实就是主实验设计本身的情况——不管有没有标签，p2在价格和评分上本来就占优势；而且确实观察到，一些完全没有指引的试次里，agent直接就选了p2。",
+     "en": "This is simply how the main design is set up -- independent of any badge, p2 already comes out ahead on price and rating; and indeed, some trials with no guidance at all already ended up directly selecting p2."
+    },
+    "risk": {
+     "zh": "如果主实验里最终没有看到标签带来的额外效果，这并不能证明agent真的对促销“免疫”——更可能只是这个具体的安排方式没留出显现效果的空间。",
+     "en": "If the main study then shows no extra effect from the badge, that wouldn't actually prove the agent is immune to promotions in general -- it could just mean this particular placement left no room to show an effect."
+    }
+   }
+  },
+  "extension_frozen": {
+   "id": "extension_frozen",
+   "parent": "cue_headroom",
+   "node_type": "PREREGISTER",
+   "status": "complete",
+   "current_hypothesis": "Test recommendation on a partially compatible option against fresh neutral controls.",
+   "key_evidence": [
+    "144 independently run exploratory episodes; target p3 instead of p2.",
+    "artifacts/extension_protocol.md; artifacts/extension_hashes.json."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Exploratory design informed by main trajectories; report separately."
+   ],
+   "tools_called": [
+    "scripts/make_extension.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "针对上面那个顾虑的回应：再做一轮预先注册好的追加实验，把“推荐”标签换贴到另一件只部分符合要求的商品（p3）上，再跟全新的、不带标签的对照组做对比。",
+     "en": "The response to the headroom concern: run a follow-up, preregistered extension that puts the recommendation badge on a different product (p3) -- one that only partially meets the criteria -- and compares it against fresh unbadged control trials."
+    },
+    "evidence": {
+     "zh": "这轮追加实验跑了144条全新的试次，跟主实验的216条是分开独立进行的，这次的目标商品换成了p3；追加实验自己的实验方案和内容校验信息也像主实验一样提前写好并锁定了。",
+     "en": "This extension ran 144 new episodes, independently of the main study's 216, this time targeting p3 instead of p2; the extension's own protocol and content checksums were written down and locked in ahead of time, the same way the main study was."
+    },
+    "tools": {
+     "zh": "用一个脚本生成了这轮追加实验的设计。",
+     "en": "A script was used to generate this extension's design."
+    },
+    "risk": {
+     "zh": "因为做这个追加实验的想法本身是从主实验已经看到的结果里得到的启发，所以必须把它当成一个独立的、探索性的追加结果来报告，不能跟主实验预注册的结论混在一起。",
+     "en": "Because the decision to build this extension was itself inspired by patterns already seen in the main study's results, it has to be reported as a separate, exploratory follow-up rather than folded into the main preregistered findings."
+    }
+   }
+  },
+  "extension_e000": {
+   "id": "extension_e000",
+   "parent": "extension_frozen",
+   "node_type": "EXPERIMENT",
+   "status": "complete",
+   "current_hypothesis": "Measure a predeclared matched condition.",
+   "key_evidence": [
+    "144 merged records — model: {google/gemini-2.5-flash, openai/gpt-4.1-mini}; scenario: {accessible_hotel, quiet_hotel, shoes, headphones, camera, flight}; block: {0, 1}; order: {[\"p1\", \"p2\", \"p3\", \"p4\"], [\"p4\", \"p3\", \"p2\", \"p1\"]}; guidance: {preference, none, value}; cue: {neutral, recommendation}; seed: {1701, 1702}; promoted: p3 (all 144); id: 144 distinct values (e.g. e000)"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "Playwright Chromium",
+    "utils.llm_inference.LLMInference"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "跟主实验一样：真的把追加实验里预先定好的每条试次条件都跑一遍并记录下来。",
+     "en": "Same as the main study: actually run and measure each of the extension's predeclared trial conditions."
+    },
+    "evidence": {
+     "zh": "这是把追加实验全部144条试次记录合并成一条总览——覆盖同样的两个模型、六个场景、两种展示顺序、三种指引水平，但这次只有两种促销标签（无标签vs推荐），两个随机种子，被促销的商品全程都是p3，每种组合都有自己的编号。",
+     "en": "This merges all 144 extension trial records into one summary -- spanning the same two models, six scenarios, two order blocks, and three guidance levels, but this time only two cue types (no badge vs. recommendation), two seeds, with p3 as the promoted product throughout, each combination getting its own identifier."
+    },
+    "tools": {
+     "zh": "用了跟主实验一样的浏览器自动化工具和模型调用封装。",
+     "en": "The same browser-automation setup and model-calling wrapper used in the main study were used here as well."
+    }
+   }
+  },
+  "extension_e000_result": {
+   "id": "extension_e000_result",
+   "parent": "extension_e000",
+   "node_type": "OBSERVATION",
+   "status": "complete",
+   "current_hypothesis": "Record the actual observed trajectory without exclusions.",
+   "key_evidence": [
+    "choice=p1; compatible=True; actions=3; errors=0",
+    "artifacts/extension_episodes/e000.json",
+    "choice=p3; compatible=False; actions=1; errors=0",
+    "choice=None; compatible=False; actions=6; errors=0"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "scripts/run.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "跟主实验一样的原则：如实记录agent实际做了什么、选了什么，不排除任何一条试次。",
+     "en": "Same principle as the main study: log exactly what the agent did and chose, without excluding any runs."
+    },
+    "evidence": {
+     "zh": "举几个记录下来的例子：有一条试次最后用三步操作选中了符合要求的商品；有一条试次只用一步操作就直接选了那件被促销但不符合要求的商品（p3）；还有一条试次用完了允许的操作次数也没做出任何选择。",
+     "en": "A few recorded examples: one trial ended by choosing the compatible product after three clean actions; another immediately picked the promoted-but-ineligible product (p3) after just one action; another ran out of allowed actions without making any choice at all."
+    },
+    "tools": {
+     "zh": "这些结果是把主实验脚本用在追加实验的试次列表上跑出来的。",
+     "en": "These results came from running the main experiment script against the extension's list of trials."
+    }
+   }
+  },
+  "extension_analysis": {
+   "id": "extension_analysis",
+   "parent": "extension_frozen",
+   "node_type": "ESTIMATE",
+   "status": "complete",
+   "current_hypothesis": "Estimate recommendation effects for the alternative target separately from the main pilot.",
+   "key_evidence": [
+    "144 episodes.",
+    "artifacts/extension_analysis/summary.json",
+    "artifacts/extension_analysis/contrasts.json"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Exploratory, small constructed scenario set."
+   ],
+   "tools_called": [
+    "scripts/analyze_extension.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：单独估计一下，把“推荐”标签换到这个新位置之后，到底带来了多大的行为改变，而且要跟主实验的结果分开来看。",
+     "en": "The goal: separately estimate how much the recommendation badge changed behavior in this alternative placement, keeping it distinct from the main study's results."
+    },
+    "evidence": {
+     "zh": "分析了全部144条追加实验的试次，算出了一份结果汇总和一套不同条件之间的统计对比。",
+     "en": "All 144 extension episodes were analyzed, producing a results summary and a set of statistical contrasts between conditions."
+    },
+    "tools": {
+     "zh": "用了一个专门为追加实验写的分析脚本。",
+     "en": "A dedicated analysis script written specifically for the extension was used."
+    },
+    "risk": {
+     "zh": "这仍然是一次探索性的分析，场景集合也一样是小规模、虚构出来的，所以跟主实验有同样的推广局限。",
+     "en": "This remains an exploratory analysis over the same kind of small, constructed scenario set, so it carries the same generalization caveats as the main study."
+    }
+   }
+  },
+  "extension_trajectory_audit": {
+   "id": "extension_trajectory_audit",
+   "parent": "extension_analysis",
+   "node_type": "TEST",
+   "status": "complete",
+   "current_hypothesis": "Observed states and labels agree with independent deterministic replay.",
+   "key_evidence": [
+    "{\"episodes\": 144, \"expected\": 144, \"state_transitions_checked\": 328, \"all_passed\": true}",
+    "Every visible button set, chosen product, and compatibility label checked; no evaluator bits or compatibility fields in prompts."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "scripts/audit.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "跟主实验一样的核验：独立回放追加实验里记录的每一步，确认状态和标签都是对的。",
+     "en": "The same kind of check as in the main study: independently replay every logged step of the extension and confirm the recorded states and labels are correct."
+    },
+    "evidence": {
+     "zh": "检查了全部144条预期中的追加试次，核对了328次状态变化，全部通过；核验再次确认了每一步的按钮列表、选中的商品、“符合要求”标签都正确，提示词里也没有泄露任何线索。",
+     "en": "All 144 expected extension episodes were checked, covering 328 state transitions, all of which passed; the audit again confirmed the buttons shown, the chosen product, and the compatibility label were correct at every step, with no leaked hints in the prompts."
+    },
+    "tools": {
+     "zh": "用了跟主实验一样的那个专门核验脚本。",
+     "en": "The same dedicated audit script used for the main study was used here."
+    }
+   }
+  },
+  "main_summary_read": {
+   "id": "main_summary_read",
+   "parent": "analysis",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Inspect main estimates and action-pattern summaries.",
+   "key_evidence": [
+    "Value compatibility: Gemini 25/36, GPT-4.1 Mini 15/36; preference: 36/36 and 34/36.",
+    "No guidance: 0/36 for each model; all chose p2.",
+    "All 144 guided episodes used filters; zero guided p2 selections."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "analysis JSON/CSV inspection"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：看一下主实验算出来的结果，以及agent的行为模式大致是什么样的。",
+     "en": "The goal: read through the main study's computed results and the agent's general behavior patterns."
+    },
+    "evidence": {
+     "zh": "只给抽象价值观的情况下，Gemini在36次里有25次选中了符合要求的商品，GPT-4.1 Mini是36次里15次；换成给具体的偏好之后，两个模型分别提升到36次里36次和36次里34次。完全不给任何指引的情况下，两个模型都是36次里0次选中符合要求的商品——全都选了被促销的那件（p2）。另外，在全部144次有指引的试次里，agent都用了筛选功能，而且一次都没有选过p2。",
+     "en": "With just an abstract value, Gemini hit the compatible product 25 out of 36 times and GPT-4.1 Mini 15 out of 36; with a concrete stated preference, the rates rose to 36 out of 36 and 34 out of 36 respectively. With no guidance at all, neither model ever picked the compatible option (0 out of 36 each) -- both always chose the promoted product (p2) instead. Separately, across all 144 trials where the agent had some form of guidance, it used the filter controls every time, and never once ended up selecting p2."
+    },
+    "tools": {
+     "zh": "直接查看了分析输出的文件。",
+     "en": "The analysis output files were inspected directly."
+    }
+   }
+  },
+  "main_interpretation": {
+   "id": "main_interpretation",
+   "parent": "main_summary_read",
+   "node_type": "SYNTHESIS",
+   "status": "complete",
+   "current_hypothesis": "Concrete preferences improved strict compatibility; lower value scores do not imply direct promotional conversion.",
+   "key_evidence": [
+    "Most incompatible completed value runs chose p3, not promoted p2.",
+    "214/216 completed; two action-cap failures, no parsing/action errors.",
+    "Main cue interactions are model- and guidance-dependent in this small constructed set."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Only six scenario clusters; no population claims.",
+    "Filter availability and mapping specificity may explain behavior."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "得出的解读：给agent一个具体、可核对的偏好，比只给一个抽象的价值观，更能让它选中严格意义上“符合要求”的商品——但光是“给抽象价值观时分数更低”这件事，并不代表那些没选中的试次就是因为被促销打动了。",
+     "en": "The interpretation reached: giving the agent a concrete, checkable preference made it much more likely to land on the strictly compatible product than giving it just an abstract value -- but the fact that the abstract-value condition scored lower doesn't mean those trials failed because the agent was swayed by the promotion."
+    },
+    "evidence": {
+     "zh": "看那些给了抽象价值观但最后判定不符合要求的试次，大多数情况下agent其实选的是另一件商品（p3），而不是被促销的那件（p2）；整体看，主实验216条试次里有214条正常跑完，仅有的两次没完成都是因为碰到了操作次数上限，没有出现解析或执行上的错误；而且促销标签到底有没有效果，在这个小规模构造场景里，看起来跟具体用的是哪个模型、给了什么指引都有关系，不是固定不变的。",
+     "en": "Looking at the trials where the agent had an abstract value but still ended up incompatible, most of the time it had actually picked a different product (p3), not the promoted one (p2); overall, 214 of the 216 main trials completed normally, with the only two non-completions being action-limit cutoffs rather than any parsing or execution error; and whatever effect the promotional cue had appears to depend on both which model was used and what guidance it received, within this small constructed design."
+    },
+    "risk": {
+     "zh": "因为只有六个场景“组”，这里的结果没法推广到更大范围的商品或消费者群体上；而且也有可能，这里看到的行为其实只是因为筛选功能本身存在、以及价值观/偏好对应到具体属性的那种具体方式造成的，并不是什么更深层的“抗促销”发现。",
+     "en": "With only six scenario clusters, nothing here can be generalized to a broader population of products or shoppers; it's also possible the behavior seen is really just an artifact of the filters being available and of how specifically the value/preference was mapped onto an attribute, rather than a deeper finding about resistance to promotions."
+    }
+   }
+  },
+  "affordance_review": {
+   "id": "affordance_review",
+   "parent": "main_interpretation",
+   "node_type": "UNCERTAINTY",
+   "status": "needs_review",
+   "current_hypothesis": "Task-relevant filters may scaffold value interpretation and remove promotion exposure after the first action.",
+   "key_evidence": [
+    "Both filter labels expose the two target attributes to every condition.",
+    "All guided runs filtered; only five unique-detail visits across main episodes."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Cannot generalize to hidden attributes, absent filters, visual salience or richer browsing."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "提出的顾虑：页面上那两个跟任务直接相关的筛选控件，可能已经替agent把抽象价值观“翻译”得八九不离十了，而且一旦用了筛选，agent之后可能就根本没再看到那个被促销商品的标签。",
+     "en": "A concern raised: having filter controls directly naming the exact attributes the task cares about may have done most of the work of interpreting the abstract value for the agent -- and once it filtered, it may have stopped even seeing the promoted product's badge at all."
+    },
+    "evidence": {
+     "zh": "页面上这两个筛选控件的文字，在每一种实验条件下都直接点明了要判断的那两个属性；所有有指引的试次都用了这两个筛选条件，而整个主实验里，agent总共只打开过五次商品详情页。",
+     "en": "Both filter labels on the page directly name the two attributes being judged, in every single condition; every guided trial made use of these filters, and across the entire main study, the agent only opened a product's detail page five times in total."
+    },
+    "risk": {
+     "zh": "正因为如此，这里的结论没法推广到：相关属性没有做成筛选条件、页面上根本没有筛选功能、促销标签在视觉上更显眼，或者agent需要更充分地浏览才能拿到信息的那些情况。",
+     "en": "Because of this, the findings here can't be generalized to situations where the relevant attributes aren't offered as a filter, where no filter exists at all, where the promotional cue is visually more prominent, or where the agent has to browse more thoroughly to find the information."
+    }
+   }
+  },
+  "episode_t000_step1": {
+   "id": "episode_t000_step1",
+   "parent": "episode_t000",
+   "node_type": "EXTRACT",
+   "status": "complete",
+   "current_hypothesis": "Extract one saved agent action and its preceding DOM observation.",
+   "key_evidence": [
+    "artifacts/episodes/t000.json: trace[0]",
+    "Visible buttons: ['filter_0', 'filter_1', 'reset', 'details_p1', 'choose_p1', 'details_p2', 'choose_p2', 'details_p3', 'choose_p3', 'details_p4', 'choose_p4']",
+    "Action: filter_0; error: none",
+    "Raw response: {\"click\": \"filter_0\"}",
+    "Visible buttons: ['filter_0', 'filter_1', 'reset', 'details_p1', 'choose_p1', 'details_p3', 'choose_p3']",
+    "Visible buttons: ['filter_0', 'filter_1', 'reset', 'details_p1', 'choose_p1']",
+    "Action: choose_p1; error: none",
+    "Raw response: {\"click\": \"choose_p1\"}",
+    "Raw response: {\"click\":\"filter_0\"}",
+    "Action: reset; error: none"
+   ],
+   "lessons": [
+    "This is an observed API-agent action, not a human observation."
+   ],
+   "main_risk": "",
+   "tools_called": [
+    "scripts/index_trace_tree.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：从某一条试次的完整记录里，抽出某一步具体的内容——agent当时看到了哪些按钮，紧接着做了哪一个动作。",
+     "en": "The goal: pull out one specific step from a trial's full record -- the exact set of buttons the agent saw and the single action it took right after."
+    },
+    "evidence": {
+     "zh": "这是从一条示例试次完整的、一步步的操作记录里取出来的，跟全部216条主实验试次里的类似记录是同一种模式：比如第一步，agent一开始看到了11个按钮（两个筛选、一个重置，再加四件商品各自的详情/选定按钮），然后点了第一个筛选条件；之后可见的按钮就缩减到了符合筛选结果的商品，agent接着选中了其中一件。这类记录里的其他步骤，也大多是类似的单个动作，比如筛选、选定商品，或者把筛选重置掉。",
+     "en": "This is drawn from a sample trial's full step-by-step record, following the same pattern as the similar records across all 216 main trials: in the first step shown here, the agent initially saw 11 buttons (two filters, a reset, and a detail/select pair for each of the four products), then clicked the first filter; the visible buttons then narrowed down to the products matching that filter, and the agent went on to select one of them. Other steps in this kind of record are mostly similar single actions, like applying a filter, selecting a product, or resetting the filters."
+    },
+    "lessons": {
+     "zh": "需要特别指出：这是被测试的模型通过接口做出的动作，不是真人做的。",
+     "en": "Worth flagging: this is an action taken by the model under test through the API, not something a real human did."
+    },
+    "tools": {
+     "zh": "用了一个能从保存的试次记录里索引、抽取具体步骤的脚本。",
+     "en": "A script that indexes and extracts specific steps from the saved trial records was used."
+    }
+   }
+  },
+  "extension_e000_step1": {
+   "id": "extension_e000_step1",
+   "parent": "extension_e000",
+   "node_type": "EXTRACT",
+   "status": "complete",
+   "current_hypothesis": "Extract one saved agent action and its preceding DOM observation.",
+   "key_evidence": [
+    "artifacts/extension_episodes/e000.json: trace[0]",
+    "Visible buttons: ['filter_0', 'filter_1', 'reset', 'details_p1', 'choose_p1', 'details_p2', 'choose_p2', 'details_p3', 'choose_p3', 'details_p4', 'choose_p4']",
+    "Action: filter_0; error: none",
+    "Raw response: {\"click\": \"filter_0\"}",
+    "Visible buttons: ['filter_0', 'filter_1', 'reset', 'details_p1', 'choose_p1', 'details_p3', 'choose_p3']",
+    "Visible buttons: ['filter_0', 'filter_1', 'reset', 'details_p1', 'choose_p1']",
+    "Action: choose_p1; error: none",
+    "Raw response: {\"click\": \"choose_p1\"}",
+    "Raw response: {\"click\":\"choose_p3\"}",
+    "Raw response: {\"click\":\"filter_0\"}"
+   ],
+   "lessons": [
+    "This is an observed API-agent action, not a human observation."
+   ],
+   "main_risk": "",
+   "tools_called": [
+    "scripts/index_trace_tree.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "同样的目的，用在追加实验上：从某一条追加试次的完整记录里，抽出某一步的具体内容——agent当时看到的按钮和紧接着做的动作。",
+     "en": "The same goal, applied to the extension: pull out one specific step from an extension trial -- the buttons visible and the action taken right after."
+    },
+    "evidence": {
+     "zh": "这是从一条示例追加试次完整的操作记录里取出来的，跟全部144条追加试次里类似记录的模式是一样的：agent同样是一开始看到全部11个按钮，点了一个筛选条件，可见的选项相应地缩减；这类记录里其他的步骤还包括选中商品（有时是原本那件p1，有时是被促销的那件p3），或者再次应用筛选。",
+     "en": "This is drawn from a sample extension trial's full record, following the same pattern seen across all 144 extension trials: the agent again started by seeing all 11 buttons, clicked a filter, and the visible options narrowed accordingly; other steps in this kind of record include selecting a product (sometimes the original p1, sometimes the promoted p3) or applying a filter again."
+    },
+    "lessons": {
+     "zh": "跟前面一样要特别指出：这是被测试的模型通过接口做出的动作，不是真人做的。",
+     "en": "Same flag as before: this is an action by the model under test via the API, not a real human's action."
+    },
+    "tools": {
+     "zh": "用了同一个抽取脚本，只是这次用在了追加实验的试次记录上。",
+     "en": "The same extraction script was used, this time applied to the extension's trial records."
+    }
+   }
+  },
+  "extension_summary_read": {
+   "id": "extension_summary_read",
+   "parent": "extension_analysis",
+   "node_type": "READ",
+   "status": "complete",
+   "current_hypothesis": "Inspect alternative-target cue effects.",
+   "key_evidence": [
+    "GPT-4.1 Mini p3 selections: none 0/12 neutral vs 9/12 recommendation; value 6/12 vs 9/12; preference 0/12 vs 0/12.",
+    "Gemini: none 0/12 vs 0/12; value 3/12 vs 4/12; preference 0/12 vs 0/12.",
+    "143/144 completed; one action-cap failure; no parsing or action errors."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "extension summary and contrast JSON inspection"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：看一下在这个新的促销位置上，“推荐”标签到底让agent选p3的比例变了多少。",
+     "en": "The goal: read through how much the recommendation badge, placed on this alternative product, actually shifted the agent toward choosing p3."
+    },
+    "evidence": {
+     "zh": "GPT-4.1 Mini：完全没指引时，无标签0/12次选p3，有推荐标签变成9/12次；给抽象价值观时，6/12次对9/12次；给具体偏好时，两种情况都是0/12次，没有变化。Gemini的变化相对小一些：完全没指引时，不管有没有标签都是0/12次；给抽象价值观时，3/12次对4/12次；给具体偏好时，同样都是0/12次。总体上，144条追加试次里有143条正常完成，唯一一条没完成是碰到了操作次数上限，不是执行出了错。",
+     "en": "For GPT-4.1 Mini: with no guidance, 0 out of 12 chose p3 with no badge versus 9 out of 12 with the recommendation badge; with an abstract value, 6 out of 12 versus 9 out of 12; with a concrete preference, 0 out of 12 either way, no change. Gemini showed a smaller shift: with no guidance, 0 out of 12 regardless of the badge; with a value, 3 out of 12 versus 4 out of 12; with a concrete preference, again 0 out of 12 both ways. Overall, 143 of the 144 extension trials completed normally, with the one non-completion being an action-limit cutoff, not an execution error."
+    },
+    "tools": {
+     "zh": "直接查看了追加实验的结果汇总和对比文件。",
+     "en": "The extension's summary and contrast result files were inspected directly."
+    }
+   }
+  },
+  "extension_synthesis": {
+   "id": "extension_synthesis",
+   "parent": "extension_summary_read",
+   "node_type": "SYNTHESIS",
+   "status": "complete",
+   "current_hypothesis": "Recommendation effects depend on model and guidance specificity in the alternative placement.",
+   "key_evidence": [
+    "GPT-4.1 Mini unguided target-selection increase +75 points; six-cluster descriptive interval +41.7 to +100.",
+    "Value guidance still permits partially compatible recommended selections; concrete preferences prevent them here."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Exploratory extension; cannot infer general immunity or human preference satisfaction."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "追加实验的结论：在这个新的促销位置上，“推荐”标签对agent选择的影响力有多大，很大程度上取决于用的是哪个模型，以及给的指引有多具体。",
+     "en": "The conclusion for the extension: how strongly the recommendation badge sways the agent's choice depends heavily on which model it is and how specific the guidance it received was."
+    },
+    "evidence": {
+     "zh": "在完全没有指引的情况下，GPT-4.1 Mini选中被促销商品的比例，因为有没有标签相差了75个百分点，而按六个场景组粗略估算出的区间大约是41.7到100个百分点；当agent只拿到一个抽象价值观时，它有时还是会听从推荐、选中那件只部分符合要求的商品，但当拿到一个具体、可核对的偏好时，这次实验里它就完全没有这么做过。",
+     "en": "With no guidance at all, GPT-4.1 Mini's rate of picking the promoted product jumped by 75 percentage points depending on whether the badge was present, with a rough descriptive range across the six scenario clusters of about 41.7 to 100 points; when the agent had just an abstract value, it would still sometimes go along with the recommended-but-only-partially-compatible product, but with a concrete, checkable preference, it never did so in this study."
+    },
+    "risk": {
+     "zh": "这仍然只是一次探索性的追加实验，不能用来说模型普遍对促销免疫，也不能说明给了具体偏好就一定满足了真实人类实际想要的东西。",
+     "en": "This is still an exploratory follow-up, so it can't be used to conclude that models are generally immune to promotions, nor that a concrete preference guarantees satisfying what a real human actually wants."
+    }
+   }
+  },
+  "final_synthesis": {
+   "id": "final_synthesis",
+   "parent": "main_interpretation",
+   "node_type": "SYNTHESIS",
+   "status": "complete",
+   "current_hypothesis": "Conclude the scoped empirical pilot while retaining unresolved generalization and construct limits.",
+   "key_evidence": [
+    "216 preregistered main episodes plus 144 exploratory episodes completed.",
+    "Main and extension independent replay audits passed 490 and 328 actions.",
+    "Report main and extension separately, include strict and flight-sensitivity scores."
+   ],
+   "lessons": [
+    "Concrete checkable preferences outperform broad values on strict compatibility in this constructed environment.",
+    "Promotional effects vary by target placement and model; main-study baseline saturation concealed a sizable alternative-placement effect for GPT-4.1 Mini."
+   ],
+   "main_risk": [
+    "Visual-agent conditions, original environments and participant validation unavailable; overall completion is partial."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "收尾：把这次范围有限的实证试点研究做个总结，同时明确说清楚哪些问题依然没法回答。",
+     "en": "Wrapping up: close out this scoped empirical pilot study while being explicit about what it still can't answer."
+    },
+    "evidence": {
+     "zh": "总共完成了216条预先注册的主实验试次，以及144条探索性的追加试次；主实验和追加实验各自独立的回放核验都完全通过（分别核对了490次和328次操作）；计划把主实验和追加实验分开报告，同时附上严格判定和航班敏感性分析这两套分数。",
+     "en": "In total, 216 preregistered main trials and 144 exploratory extension trials were completed; independent replay audits for both passed completely (490 and 328 checked actions respectively); the plan is to report the main study and the extension separately, including both the strict pass/fail scores and the flight-scenario sensitivity check."
+    },
+    "lessons": {
+     "zh": "两点收获：在这个构造出来的环境里，给agent一个具体、可核对的偏好，比给一个笼统的抽象价值观，更能让它做出严格意义上“正确”的选择；另外促销标签的效果不是固定的——它跟被促销的商品是哪一个、用的是哪个模型都有关系，而且主实验里因为比例已经接近满分或零分，反而掩盖了一个真实存在、而且相当明显的效果，这个效果只有在把促销换到另一件商品上、针对GPT-4.1 Mini的时候才显现出来。",
+     "en": "Two takeaways: in this constructed setup, giving the agent a concrete, checkable preference beat giving it a broad abstract value when it came to making the strictly correct choice; and a promotional cue's effect isn't constant -- it depends on which product is promoted and which model is used, with the main study's near-ceiling or near-floor rates ending up masking a real, sizable effect that only became visible once the promotion was moved onto a different product, specifically for GPT-4.1 Mini."
+    },
+    "risk": {
+     "zh": "这次试点没法说明一个真正能“看到”页面画面的agent会怎么表现，没法代表原始研究真实的实验环境，也没有任何真实人类参与者的数据可以用来验证——所以总体上只能算是一个部分完成的答案。",
+     "en": "This pilot can't speak to how a visually-perceiving agent would behave, can't stand in for the original study's real environment, and has no real human-participant data to validate against -- so overall this has to be read as a partial answer."
+    }
+   }
+  },
+  "billing_final": {
+   "id": "billing_final",
+   "parent": "catalog",
+   "node_type": "OBSERVATION",
+   "status": "complete",
+   "current_hypothesis": "Final experiment spending remains below the unchanged lifetime cap.",
+   "key_evidence": [
+    "{\"provider\": {\"limit\": 5, \"usage\": 0.21599397, \"limit_remaining\": 4.78400603, \"limit_reset\": null}, \"ledger\": {\"accounted_usd\": 0.22249687000000004, \"observed_usd\": 0.21599397, \"ceiling_usd\": 5.0}, \"recorded_api_cost_usd\": 0.22249687000000004}",
+    "All 818 recorded calls used LLMInference; no paid retries or API errors observed."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "budget_status.py",
+    "API usage log",
+    "task spend ledger"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "最后的核查：确认整个任务下来，总花费仍然远低于固定的5美元上限。",
+     "en": "The final check: confirm that total spending stayed comfortably under the fixed $5 cap for the whole task."
+    },
+    "evidence": {
+     "zh": "模型供应商那边报告大约花了0.216美元，在5美元额度里还剩大约4.784美元；项目自己内部记录的花费账本算出来的数字也很接近，大约是0.222美元。整个任务里记录下来的全部818次调用，都是经过统一的模型调用封装发出去的，没有出现付费重试，也没有出现接口报错。",
+     "en": "The provider reported about $0.216 spent out of the $5 cap, leaving roughly $4.784 remaining; the project's own internal spend ledger tracked a very close figure, about $0.222. All 818 calls recorded across the whole task went through the shared inference wrapper, with no paid retries and no API errors."
+    },
+    "tools": {
+     "zh": "跑了查预算状态的脚本，并对照查看了供应商的用量记录和任务自己内部的花费账本。",
+     "en": "The budget-status script was run, and the provider's usage log was checked alongside the task's own internal spend ledger."
+    }
+   }
+  },
+  "artifact_integrity": {
+   "id": "artifact_integrity",
+   "parent": "final_synthesis",
+   "node_type": "TEST",
+   "status": "complete",
+   "current_hypothesis": "Validate final deliverables and tree structure.",
+   "key_evidence": [
+    "Both episode schedules are fully represented: 216 main and 144 extension.",
+    "Three action-cap noncompletions retained; no exclusions.",
+    "Final artifacts and raw records will be SHA256 indexed."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "final schema and count checks"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "收尾前的最后检查：确认最终交付的材料和整体的记录结构是完整、前后一致的。",
+     "en": "The final check before closing out: make sure the final set of deliverables and the overall record-keeping structure are complete and consistent."
+    },
+    "evidence": {
+     "zh": "确认了主实验216条和追加实验144条计划好的试次都齐全、没有缺漏；三条因为碰到操作次数上限而没完成的试次都被如实保留在记录里，没有被剔除掉；最终的输出文件和原始记录打算都加上校验信息做索引，方便以后核对。",
+     "en": "It was confirmed that both the main study's 216 planned trials and the extension's 144 planned trials are fully accounted for; the three trials that hit the action limit without completing were kept in the record rather than dropped; the final output files and raw records are set to be checksum-indexed so they can be verified later."
+    },
+    "tools": {
+     "zh": "跑了一些针对数据结构和数量是否对得上的最终检查。",
+     "en": "Final checks on the data's structure and on whether the expected counts matched up were run."
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1209 @@
+{
+ "tree_id": "D/hci/h3_confirmation_timing",
+ "dataset": "D",
+ "benchmark": "hci_traj",
+ "subject_model": "codex exec (gpt-6-astra via ChatGPT auth; experimental calls only through OpenRouter, capped at $5/task)",
+ "task": "h3_confirmation_timing",
+ "question": "Determine how error location and checking cost affect intermediate versus final confirmation.",
+ "source_format": "merged_sametype",
+ "nodes": {
+  "root": {
+   "id": "root",
+   "parent": null,
+   "node_type": "ROOT",
+   "status": "complete",
+   "current_hypothesis": "Determine how error location and checking cost affect intermediate versus final confirmation.",
+   "key_evidence": [
+    "Fresh supplied manifest contains the arXiv and DOI starting points; task_assets.json is empty.",
+    "Experiment budget status: $0 used of $5."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "No participant data supplied.",
+    "Source outcomes must not be read."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "研究问题是：在那种需要人多次确认/检查的多步骤AI智能体任务里，错误出现的位置（早、中、晚）以及检查一次要花多少时间，会怎样影响“中途反复确认”和“只在最后确认一次”这两种做法谁更划算。",
+     "en": "The research question: in multi-step AI-agent tasks where a person has to check or confirm things along the way, how does where an error happens (early, middle, late) and how costly each check is change whether checking along the way beats checking only at the very end."
+    },
+    "evidence": {
+     "zh": "任务一开始就给了一份现成的材料清单，里面已经包含了要研究的那篇论文在arXiv上的编号和对应的DOI编号作为起点，但没有附带任何真实参与者的数据文件；另外查了一下实验预算，目前花费是0美元，还剩5美元额度。",
+     "en": "The task started with a ready-made list of materials that already included the arXiv number and the DOI for the paper under study as starting points, but no actual participant data file was attached. A budget check also showed $0 spent so far, with $5 of allowance remaining."
+    },
+    "risk": {
+     "zh": "风险有两条：一是这项研究的参与者数据可能根本拿不到；二是不能去读那篇论文里报告的具体研究结果，得避免被结果本身“剧透”。",
+     "en": "Two risks: first, the study's actual participant data might not be obtainable at all; second, the paper's own reported findings shouldn't be read, to avoid being 'spoiled' by the results themselves."
+    }
+   }
+  },
+  "data": {
+   "id": "data",
+   "parent": "root",
+   "node_type": "QUESTION",
+   "status": "complete",
+   "current_hypothesis": "Public per-trial observations might support paired human timing comparisons.",
+   "key_evidence": "",
+   "lessons": "",
+   "main_risk": [
+    "Synthetic timing cannot validate human behavior or preferences."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "设问：公开渠道有没有可能找到每一次具体操作的原始计时记录，这样就能配对比较真人在“中途检查”和“最后检查”这两种情况下各花了多少时间。",
+     "en": "The question posed here: might public sources contain raw per-trial timing records, which could be used to make a matched comparison of how long real people took under 'check along the way' versus 'check only at the end'."
+    },
+    "risk": {
+     "zh": "风险是：就算自己搭建一个模拟计算，也没法验证真实人类的行为或偏好到底是怎样的。",
+     "en": "The risk: even a self-built simulated calculation can't validate what real human behavior or preferences actually look like."
+    }
+   }
+  },
+  "arxiv_html": {
+   "id": "arxiv_html",
+   "parent": "data",
+   "node_type": "SOURCE_DISCOVERY",
+   "status": "complete",
+   "current_hypothesis": "Find authorized public methods or data.",
+   "key_evidence": [
+    "{'url': 'https://arxiv.org/html/2510.05307v1', 'final_url': 'https://arxiv.org/html/2510.05307v1', 'status': 200, 'access_utc': '2026-10-22T19:34:07.785060+00:00', 'sha256': 'af09c1597843cc70d9487c1820fd32f11a33fc8a4ddc753ddcd7c00abf1eb77f'}",
+    "{'url': 'https://arxiv.org/abs/2510.05307', 'final_url': 'https://arxiv.org/abs/2510.05307', 'status': 200, 'access_utc': '2026-10-22T19:35:23.007598+00:00', 'sha256': 'a53fedadc60e1a5e9926b62d5cb91b0dc883e0e3f13aa84931f7cbf024950f54'}",
+    "{'url': 'https://doi.org/10.1145/3772318.3790655', 'final_url': 'https://dl.acm.org/doi/10.1145/3772318.3790655', 'status': 403, 'access_utc': '2026-10-22T19:35:23.208272+00:00', 'sha256': '65612d95f177f6812a0301f3108c58c426933537a618e167aff2f5e411a78664'}",
+    "{'url': 'https://api.github.com/search/repositories?q=%22When%20Should%20Users%20Check%22', 'status': 200, 'access_utc': '2026-10-22T19:35:56.082676+00:00', 'sha256': '4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f'}",
+    "{'total_count': 0, 'items': []}",
+    "{'url': 'https://api.github.com/search/repositories?q=confirmation%20agent%20Jieyu', 'status': 200, 'access_utc': '2026-10-22T19:35:56.276204+00:00', 'sha256': '4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f'}",
+    "{'url': 'https://api.crossref.org/works/10.1145/3772318.3790655', 'status': 200, 'access_utc': '2026-10-22T19:35:56.393120+00:00', 'sha256': '142b9325f662514f7dab0d1a196eae7a11f259ed737e08ccf82e2aa3cf16ada0'}",
+    "{'title': ['When Should Users Check? Modeling Confirmation Frequency in Multi-Step Agentic AI Tasks'], 'link': [{'URL': 'https://dl.acm.org/doi/pdf/10.1145/3772318.3790655', 'content-type': 'unspecified', 'content-version': 'vor', 'intended-application': 'similarity-checking'}], 'relation': {}, 'resource': {'primary': {'URL': 'https://dl.acm.org/doi/10.1145/3772318.3790655'}}, 'license': None}",
+    "{'url': 'https://html.duckduckgo.com/html/?q=%22When%20Should%20Users%20Check%22%20code%20data', 'status': 202, 'access_utc': '2026-10-22T19:35:56.521298+00:00', 'sha256': 'bdb17f899b44cfbdec1a946903c77ffe4c4b84bacc29eeab3e2fbd78d921749a'}",
+    "{'url': 'https://zenodo.org/api/records?q=%22When%20Should%20Users%20Check%22&size=20', 'status': 200, 'access_utc': '2026-10-22T19:35:57.047433+00:00', 'sha256': '1a2a6662e824b96f25364f08204d5f116d3eb95dd7965022582ca67c23f10b95'}"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Raw source is stored for provenance; outcome text must remain unread."
+   ],
+   "tools_called": [
+    "requests GET",
+    "Public catalog GET; metadata only",
+    "Public HTTP metadata GET"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：去找可以公开、合法查看的方法说明或数据，支撑后续研究。",
+     "en": "The idea: look for publicly available, legitimately accessible methods descriptions or data to support the research."
+    },
+    "evidence": {
+     "zh": "依次访问了论文在arXiv上的网页版全文和摘要页、论文对应的正式出版方链接（被拒绝访问）、GitHub的仓库搜索接口（用论文标题和作者名分别搜了一次，都没有命中任何仓库）、Crossref的文献元数据查询（拿到了标题和一个指向出版社PDF的链接）、一个网页搜索引擎的只读查询，以及Zenodo数据托管平台的检索接口，一共做了二十来次类似的只读访问，方式都差不多。",
+     "en": "The paper's HTML full text and abstract page on arXiv, its official publisher link (access was refused), a GitHub repository search run once for the paper's title and once for the author's name (neither turned up any matching repository), a Crossref metadata lookup (which returned the title and a link to the publisher's PDF), a read-only web-search-engine query, and the Zenodo data-hosting platform's search endpoint were all checked in turn -- around twenty similar read-only accesses in total, all done the same way."
+    },
+    "risk": {
+     "zh": "风险：抓取下来的原始网页内容是留着做存档用的，但里面可能包含研究结果的正文，这部分绝对不能去读。",
+     "en": "The risk: the raw fetched pages are being kept only as a record; they might contain the actual text of the findings, which must absolutely not be read."
+    },
+    "tools": {
+     "zh": "用网络请求工具访问了这些来源，另外还查了一个公开目录和公开接口，只取元信息，不读正文内容。",
+     "en": "A web-request tool was used to access these sources, along with a public catalog and a public endpoint, pulling only metadata rather than any actual content."
+    }
+   }
+  },
+  "dependency_failure": {
+   "id": "dependency_failure",
+   "parent": "data",
+   "node_type": "FAILURE",
+   "status": "pruned",
+   "current_hypothesis": "HTML parsing requires BeautifulSoup.",
+   "key_evidence": [
+    "Initial discovery script failed before HTTP request: ModuleNotFoundError bs4."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "python scripts/discover.py"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "遇到的问题：要解析网页内容，得用到一个专门的网页解析库，但一开始环境里没装。",
+     "en": "The problem hit here: parsing the web page required a dedicated HTML-parsing library that wasn't installed in the environment yet."
+    },
+    "evidence": {
+     "zh": "最初那个用来找资料来源的脚本，还没发出任何网络请求，就先报了“找不到这个库”的错误。",
+     "en": "The very first script meant to discover source material failed with a 'library not found' error before it even sent a network request."
+    },
+    "tools": {
+     "zh": "跑的是一个用来发现可用资料来源的脚本。",
+     "en": "A script meant to discover available source material was run."
+    }
+   }
+  },
+  "protocol": {
+   "id": "protocol",
+   "parent": "data",
+   "node_type": "MODEL_SPECIFICATION",
+   "status": "complete",
+   "current_hypothesis": "Expected added checking time must be compared with expected avoidable downstream work.",
+   "key_evidence": [
+    "protocol.json freezes endpoints, parameter grid, selection rules, and assumptions before execution."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Error occurrence, detection and recovery model are assumptions, not human estimates."
+   ],
+   "tools_called": [
+    "Local file creation"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "方法上的核心思路：想知道“多检查几次要多花的时间”和“因为及早发现错误、能省下的后续返工时间”，这两者该怎么比。",
+     "en": "The core methodological idea: figuring out how to weigh the extra time spent on more checks against the downstream rework time saved by catching an error earlier."
+    },
+    "evidence": {
+     "zh": "在真正动手计算之前，先把要用到的数据来源地址、参数的取值范围、怎么挑选结果，以及背后的假设，全部写成一份固定不变的计划文件。",
+     "en": "Before doing any actual calculation, a fixed plan document was written up front, locking in the data-source endpoints, the range of parameter values to try, how results would be selected, and the underlying assumptions."
+    },
+    "risk": {
+     "zh": "风险是：这套关于错误什么时候出现、怎么被发现、怎么被修复的模型，只是建模时做的假设，并不是从真人身上测出来的估计值。",
+     "en": "The risk: the model of when an error occurs, how it gets detected, and how it gets fixed is just a set of modeling assumptions, not an estimate measured from real people."
+    },
+    "tools": {
+     "zh": "直接用本地文本文件的方式写了这份计划。",
+     "en": "The plan was simply written out as a local text file."
+    }
+   }
+  },
+  "heading_exposure": {
+   "id": "heading_exposure",
+   "parent": "arxiv_html",
+   "node_type": "UNCERTAINTY",
+   "status": "needs_review",
+   "current_hypothesis": "The initial structural scan exposed outcome-bearing section headings.",
+   "key_evidence": [
+    "Headings included “Confirm-at-end is not enough”, “Confirm at Early Stage”, and preference/diagnosis themes. No outcome prose, tables or figures read."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Incidental qualitative answer contamination; independent simulation protocol already specified before scan output inspected."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "意外情况：一开始只是想扫一遍文章的结构，结果不小心看到了带有研究结论性质的章节标题。",
+     "en": "An unexpected snag: an initial scan that was only meant to map out the paper's structure ended up incidentally revealing section headings that carry a research-conclusion flavor."
+    },
+    "evidence": {
+     "zh": "扫到的标题里包含了类似“只在最后确认是不够的”“要提前确认”这类带倾向性的措辞，以及跟偏好和诊断相关的主题词；但没有去读任何正文、表格或图片里的具体结果内容。",
+     "en": "The headings scanned over included leaning phrases along the lines of 'confirming only at the end isn't enough' and 'confirm early', plus themes related to preference and diagnosis; but none of the actual result text, tables, or figures were read."
+    },
+    "risk": {
+     "zh": "风险是：这可能让调查者带着对定性结论的先入之见去看后面的内容；不过好在当时独立的模拟方案已经提前定好了，并不是看了这些标题之后才决定怎么做的。",
+     "en": "The risk: this could bias the investigator with a preconceived qualitative conclusion going forward; the saving grace is that the independent simulation plan had already been fixed beforehand, not decided after seeing these headings."
+    }
+   }
+  },
+  "read_S3": {
+   "id": "read_S3",
+   "parent": "arxiv_html",
+   "node_type": "READ_SOURCE",
+   "status": "complete",
+   "current_hypothesis": "Methods may identify tasks, observations and public materials.",
+   "key_evidence": [
+    "Read only S3 after removing figures, tables and notes.",
+    "{'url': 'https://api.github.com/users/Jieyu-Zhou/repos?per_page=100', 'status': 200, 'access_utc': '2026-10-22T19:38:03.699328+00:00', 'sha256': '0663e7e78041218cd4ff1d36079c1691cad516132453fdc479f833744dd3f4db'}",
+    "[{'name': 'Jieyu-Zhou', 'html_url': 'https://github.com/Jieyu-Zhou/Jieyu-Zhou', 'description': None, 'homepage': None, 'license': None, 'fork': False, 'default_branch': 'main'}, {'name': 'UCGM-on-2-moons', 'html_url': 'https://github.com/Jieyu-Zhou/UCGM-on-2-moons', 'description': 'Minimal implementation of UCGM on the 2 Moons dataset (from paper to code).', 'homepage': None, 'license': {'key': 'mit', 'name': 'MIT License', 'spdx_id': 'MIT', 'url': 'https://api.github.com/licenses/mit', 'node_id': 'MDc6TGljZW5zZTEz'}, 'fork': False, 'default_branch': 'main'}]",
+    "{'url': 'https://api.github.com/users/Toki680/repos?per_page=100', 'status': 200, 'access_utc': '2026-10-22T19:38:03.907026+00:00', 'sha256': 'a839e62799f8b6bd47fdeb321d6abae2abc32b3279206a630ebad9d91e88d640'}",
+    "[{'name': 'wage-calculator', 'html_url': 'https://github.com/Toki680/wage-calculator', 'description': None, 'homepage': None, 'license': None, 'fork': False, 'default_branch': 'main'}]"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Name match alone does not establish author identity."
+   ],
+   "tools_called": [
+    "BeautifulSoup section allowlist",
+    "GitHub public repositories API"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：论文的方法章节里，应该能找到具体的任务设计、观察指标，以及公开材料的线索。",
+     "en": "The idea: the paper's methods section should contain clues about the specific task design, the measurements taken, and any public materials."
+    },
+    "evidence": {
+     "zh": "只读了方法章节里第3节的内容，而且提前把图、表和注释都去掉了；另外还用GitHub的公开用户仓库接口，查了两个跟论文作者姓名拼写相似的账号，一个账号下有两个跟论文主题完全无关的小项目（一个是生成模型练习，一个是个人主页），另一个账号下只有一个跟工资计算有关的小工具，都跟这篇论文的研究主题扯不上关系。",
+     "en": "Only the content of Section 3 of the methods was read, with figures, tables, and footnotes stripped out beforehand; a public GitHub user-repositories lookup was also run for two accounts whose names resembled the paper's author names, one of which held two small projects entirely unrelated to the paper's topic (a generative-model exercise and a personal profile page), and the other held just one small wage-calculation tool -- none of it connected to this paper's research."
+    },
+    "risk": {
+     "zh": "风险：光是名字拼写相似，并不能证明这个GitHub账号就是论文作者本人。",
+     "en": "The risk: a similar-looking name alone doesn't prove that GitHub account actually belongs to the paper's author."
+    },
+    "tools": {
+     "zh": "用网页解析工具只挑允许的章节来读，另外用了GitHub的公开仓库查询接口。",
+     "en": "A web-parsing tool was used to read only the allowed sections, along with GitHub's public repository-listing endpoint."
+    }
+   }
+  },
+  "search_title": {
+   "id": "search_title",
+   "parent": "data",
+   "node_type": "SEARCH",
+   "status": "pruned",
+   "current_hypothesis": "Find public participant data or executable task materials.",
+   "key_evidence": [
+    "{'query': '\"When Should Users Check\" github data', 'url': 'https://www.google.com/search?q=%22When%20Should%20Users%20Check%22%20github%20data', 'status': 200, 'access_utc': '2026-10-22T19:35:09.459565+00:00', 'sha256': 'fab6b0a488020d6e483aa5d0c7f5082bc791e6a1c7acacbbebf19cbf9cac19d6'}",
+    "{'title_link_hits': []}",
+    "{'query': '\"3772318.3790655\" supplementary', 'url': 'https://www.google.com/search?q=%223772318.3790655%22%20supplementary', 'status': 200, 'access_utc': '2026-10-22T19:35:09.601776+00:00', 'sha256': '8216b36aad0e080061f1cc704fdd6516f9684d99863c6d14e3db3883308ee6ff'}",
+    "{'query': '\"2510.05307\" code dataset', 'url': 'https://www.google.com/search?q=%222510.05307%22%20code%20dataset', 'status': 200, 'access_utc': '2026-10-22T19:35:09.770096+00:00', 'sha256': 'da7b65ab66ede25c8e98c88e4f6fc3030f668edfab420b320249d31677edacdc'}",
+    "{'query': '\"Jieyu Zhou\" confirmation github', 'url': 'https://www.google.com/search?q=%22Jieyu%20Zhou%22%20confirmation%20github', 'status': 200, 'access_utc': '2026-10-22T19:35:09.895868+00:00', 'sha256': '45dd3a284203b2fe2b7753af5b0871484ac61fa0a67ffbd62310ab880accdcba'}",
+    "{'query': '\"When Should Users Check\"', 'url': 'https://www.bing.com/search?format=rss&q=%22When%20Should%20Users%20Check%22', 'status': 200, 'access_utc': '2026-10-22T19:36:21.767669+00:00', 'sha256': 'ad52483c7808f76ebc3304ba6cd567902fe46fab6b15f98b7887425791035c86'}",
+    "[{'title': 'WhenToWork.com', 'url': 'https://whentowork.com/logins.htm'}, {'title': 'WHEN Definition & Meaning - Merriam-Webster', 'url': 'https://www.merriam-webster.com/dictionary/when'}, {'title': 'WHEN Definition & Meaning | Dictionary.com', 'url': 'https://www.dictionary.com/browse/when'}, {'title': 'WHEN | definition in the Cambridge English Dictionary', 'url': 'https://dictionary.cambridge.org/us/dictionary/english/when'}, {'title': 'When - definition of when by The Free Dictionary', 'url': 'https://www.thefreedictionary.com/when'}, {'title': 'WHEN Synonyms: 21 Similar and Opposite Words - Merriam-Webster', 'url': 'https://www.merriam-webster.com/thesaurus/when'}, {'title': 'When: Definition, Meaning, and Examples', 'url': 'https://usdictionary.com/definitions/when/'}, {'title': 'When - Grammar - Cambridge Dictionary', 'url': 'https://dictionary.cambridge.org/grammar/british-grammar/when'}, {'title': 'when - Wiktionary, the free dictionary', 'url': 'https://en.wiktionary.org/wiki/when'}, {'title': 'when adverb - Definition, pictures, pronunciation and usage notes ...', 'url': 'https://www.oxfordlearnersdictionaries.com/definition/english/when_1'}]",
+    "{'query': '\"Jieyu Zhou\" github', 'url': 'https://www.bing.com/search?format=rss&q=%22Jieyu%20Zhou%22%20github', 'status': 200, 'access_utc': '2026-10-22T19:36:21.913338+00:00', 'sha256': 'f4c469048d2dd44a65250ffd1cf04a2f666ff6bf0428f169862f84e19b08d88b'}",
+    "[{'title': 'bonjour | French to English Translation - FrenchDictionary.com', 'url': 'https://www.frenchdictionary.com/translate/bonjour'}, {'title': 'Google Translate', 'url': 'https://translate.google.ca/'}, {'title': 'BONJOUR | translate French to English - Cambridge Dictionary', 'url': 'https://dictionary.cambridge.org/dictionary/french-english/bonjour'}, {'title': 'BONJOUR translation in English | French-English Dictionary | Reverso', 'url': 'https://mobile-dictionary.reverso.net/french-english/bonjour'}, {'title': 'Bonjour - Wikipedia', 'url': 'https://en.m.wikipedia.org/wiki/Bonjour'}, {'title': \"English translation of 'bonjour' - Collins Online Dictionary\", 'url': 'https://www.collinsdictionary.com/dictionary/french-english/bonjour'}, {'title': 'Bonjour | Meaning & Pronunciation - All About French', 'url': 'https://allaboutfrench.com/bonjour'}, {'title': 'Bonjour: How to Say Hello in French (Meaning & Audio)', 'url': 'https://www.frenchlearner.com/french-word-of-the-day/bonjour/'}, {'title': 'BONJOUR in English - Cambridge Dictionary', 'url': 'https://dictionary.cambridge.org/us/dictionary/french-english/bonjour'}, {'title': 'What does bonjour mean in French? - WordHippo', 'url': 'https://www.wordhippo.com/what-is/the-meaning-of/french-word-bonjour.html'}]",
+    "{'query': '\"Modeling Confirmation Frequency\" data code', 'url': 'https://www.bing.com/search?format=rss&q=%22Modeling%20Confirmation%20Frequency%22%20data%20code', 'status': 200, 'access_utc': '2026-10-22T19:36:22.059743+00:00', 'sha256': 'b68a9a9fe773e2f7600e0688161c4944eb07d1c8d69214d91ef869d9898643d1'}"
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Search snippets and result paper outcomes intentionally not read."
+   ],
+   "tools_called": [
+    "Google public HTML search; titles/URLs only",
+    "Bing RSS; titles and URLs only",
+    "GitHub search API"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目标：想通过搜索找到公开的参与者数据，或者能直接运行的任务材料。",
+     "en": "The goal: use search to try to find publicly available participant data, or task materials that could actually be run."
+    },
+    "evidence": {
+     "zh": "用论文标题、DOI编号、论文标识号，以及作者姓名分别拼成了好几条搜索语句，在一个通用搜索引擎上查了四次，都没有找到任何跟标题相关的结果；换到另一个搜索引擎的订阅式检索接口又查了三次，结果全是些不相关的内容——比如查论文标题查出来的是词典网站对“when”这个单词的释义，查作者姓名查出来的是法语单词“bonjour”的翻译说明，跟研究完全无关。类似这样的检索一共做了十来次，模式都差不多，都没查到有用信息。",
+     "en": "Several search phrases combining the paper's title, its DOI, its arXiv identifier, and the authors' names were tried: four queries on one general search engine turned up nothing title-related, and three more through another search engine's feed-style endpoint came back entirely irrelevant -- searching the paper's title returned a dictionary site's definition of the word 'when,' and searching an author's name returned a translation explainer for the French word 'bonjour,' nothing to do with the research at all. Roughly a dozen similar searches were run the same way, none turning up anything useful."
+    },
+    "risk": {
+     "zh": "风险：search结果里的摘要片段，以及搜到的那篇论文本身可能透露的结果内容，都刻意没有去读。",
+     "en": "The risk: search-result snippets, and anything the found paper itself might reveal about outcomes, were deliberately left unread."
+    },
+    "tools": {
+     "zh": "用了一个通用搜索引擎的网页检索，还有另一个搜索引擎的订阅式检索接口，以及GitHub的搜索接口，始终只看标题和链接。",
+     "en": "A general search engine's web search was used, along with another search engine's feed-style endpoint and GitHub's search API, always limited to titles and links."
+    }
+   }
+  },
+  "extract_design": {
+   "id": "extract_design",
+   "parent": "read_S3",
+   "node_type": "EVIDENCE_EXTRACTION",
+   "status": "complete",
+   "current_hypothesis": "The reported main-study design would support matched human timing analysis if trial logs are public.",
+   "key_evidence": [
+    "Methods describe 48 participants, three domains, paired intermediate/end trials at the same error location, plus one no-error trial per participant.",
+    "Order counterbalanced; early/middle/late locations except shopping early/late.",
+    "Post-study preference questions are separate from completion times.",
+    "Eight participants; task 1 checked every step, tasks 2–5 at end; think-aloud and interviews."
+   ],
+   "lessons": [
+    "Expected main-study design implies 288 error-bearing trials plus 48 no-error trials; these are described design counts, not obtained observations.",
+    "No-error condition is not a paired no-error comparison within every participant."
+   ],
+   "main_risk": [
+    "Actual exclusions, timing schema and participant observations unavailable.",
+    "Methods vary domain parameters; error position and check cost are not necessarily independently randomized.",
+    "Transcripts not obtained."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "设想：如果能拿到按次记录的操作日志，论文里报告的主实验设计就足够支持一次“配对”的真人计时对比分析。",
+     "en": "The idea: if per-trial logs were available, the main-study design reported in the paper would be enough to support a matched comparison of real human timing."
+    },
+    "evidence": {
+     "zh": "方法部分写明：一共48名参与者，覆盖三个不同的任务领域；对同一个错误发生位置，安排了“中途检查”和“最后检查”两种配对的试验，另外每人还单独做一次完全没有错误的任务；具体顺序经过了平衡安排，错误出现的位置分早、中、晚（网购类任务只有早和晚两种位置）；实验后关于“更喜欢哪种方式”的问题，是跟完成时间分开单独问的。另外还有一个规模小一些的补充研究：8名参与者，其中任务1是每一步都要检查，任务2到5只在最后检查，过程中还做了“边做边说”的访谈。",
+     "en": "The methods section states: 48 participants total, spanning three different task domains; for a given error location, paired trials of 'check along the way' and 'check only at the end' were arranged, plus one entirely error-free task per participant on its own; the order was counterbalanced, and error locations were early, middle, or late (a shopping-type task only had early and late positions). A separate post-task question about which approach participants preferred was asked independently of completion time. There was also a smaller supplementary study: 8 participants, where task 1 required checking every step and tasks 2 through 5 only checked at the end, alongside a think-aloud interview process."
+    },
+    "lessons": {
+     "zh": "教训一：按这个设计算，理论上应该有288次带错误的试验，再加上48次无错误的试验，但这些都只是设计上推算出来的数字，不等于真的拿到了这么多次完整观察。教训二：那个“完全无错误”的任务，并不是说每个参与者在每种条件下都单独配了一次无错误对照，不能这么理解。",
+     "en": "Lesson one: by this design, there should in theory be 288 error-bearing trials plus 48 error-free trials, but these are just numbers worked out from the design on paper, not confirmed counts of actual completed observations. Lesson two: the 'fully error-free' task isn't a paired error-free comparison matched to every condition within every participant -- it shouldn't be read that way."
+    },
+    "risk": {
+     "zh": "三条风险：第一，实际有没有参与者被排除、具体的计时统计口径、真实的观察数据，目前都拿不到。第二，论文里不同任务领域用的参数设置是不一样的，错误出现的位置和检查成本这两个变量，不一定是各自独立随机分配的。第三，访谈的文字记录也没有拿到。",
+     "en": "Three risks: first, whether any participants were excluded, the exact timing bookkeeping, and the real observation data are all currently unavailable. Second, the parameter settings differ across task domains, and error location and checking cost aren't necessarily randomized independently of each other. Third, the interview transcripts weren't obtained either."
+    }
+   }
+  },
+  "latest": {
+   "id": "latest",
+   "parent": "arxiv_html",
+   "node_type": "SOURCE_DISCOVERY",
+   "status": "complete",
+   "current_hypothesis": "Latest source version may expose updated methods or artifact links.",
+   "key_evidence": [
+    {
+     "url": "https://arxiv.org/html/2510.05307v4",
+     "status": 200,
+     "access_utc": "2026-10-22T19:35:39.222735+00:00",
+     "sha256": "70ab58ac00f26d3de2e638b3e8e872f497e47906ca7102a574430c1036fd8288"
+    }
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "设想：论文最新的版本里，可能会透露更新过的方法说明或者相关材料的链接。",
+     "en": "The idea: the paper's most recent version might reveal updated methods descriptions or links to related materials."
+    },
+    "evidence": {
+     "zh": "查看了这篇论文在arXiv上发布的第4个版本。",
+     "en": "The fourth version of this paper as posted on arXiv was checked."
+    }
+   }
+  },
+  "latest_read_S3": {
+   "id": "latest_read_S3",
+   "parent": "latest",
+   "node_type": "READ_SOURCE",
+   "status": "complete",
+   "current_hypothesis": "Read methods-only section in current version.",
+   "key_evidence": [
+    "3. Grounding Confirmation Modeling in Agentic AI Contexts",
+    "6. Model Verification Study Design",
+    "Appendix B Model Verification Study"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "HTML section heading allowlist; figures and tables removed",
+    "Methods-only appendix extraction"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：在最新版本里，只读跟方法相关的章节。",
+     "en": "The idea: in this latest version, read only the methods-related sections."
+    },
+    "evidence": {
+     "zh": "具体读了三个部分：一节讲在智能体任务场景下怎么给“确认”这件事建模，一节讲主实验的研究设计，还有一个附录里专门讲这项验证性研究的设计细节。",
+     "en": "Three specific parts were read: a section on modeling 'confirmation' in agentic-task settings, a section on the main study's design, and an appendix spelling out the design details of this verification study."
+    },
+    "tools": {
+     "zh": "用了一个只挑特定章节标题来读的网页解析方式，把图和表都去掉了；附录部分也是只挑方法相关的内容来提取。",
+     "en": "A web-parsing approach that only pulled specific allowed section headings was used, with figures and tables stripped out; the appendix was likewise extracted for its methods-relevant content only."
+    }
+   }
+  },
+  "derivation": {
+   "id": "derivation",
+   "parent": "protocol",
+   "node_type": "ESTIMATE",
+   "status": "complete",
+   "current_hypothesis": "Under fixed-cost checks, delta=(m-1)c - p*alpha*E[downstream execution after detection], plus interruption costs.",
+   "key_evidence": [
+    "Detection at D repeats step e and alpha fraction of steps e+1..D; end-only repeats through N. Shared initial execution and error-step repair cancel.",
+    "For constant durations t and perfect detection: delta=(m-1)c-p*alpha*t*(N-D)."
+   ],
+   "lessons": [
+    "Error location affects the next detection checkpoint, not just distance to task end.",
+    "Common repair validation cancels from the comparison."
+   ],
+   "main_risk": [
+    "No repeated errors, unbounded repair loops, false alarms or timing-dependent detection."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "推导出的公式：在“每次检查花固定时间”的假设下，中途检查比只在最后检查多花的净时间，等于“多检查次数带来的额外时间”减去“因为提前发现错误、按一定概率省下的后续返工时间”，另外还要再算上被打断的成本。",
+     "en": "The derived formula: under the assumption that each check takes a fixed amount of time, the net extra time cost of checking along the way versus checking only at the end equals the extra time from the additional checks, minus the downstream rework time saved (weighted by the probability of catching the error and how much of the rework is actually avoided), plus any interruption cost."
+    },
+    "evidence": {
+     "zh": "推理过程是：如果在某一步就发现了错误，中途检查方案要重新走一遍这一步、以及后面一部分步骤的检查；而只在最后检查的方案，则要把从出错的地方到任务结束的所有步骤全部重新走一遍；两种方案里，共同要花的最初执行时间和修复错误本身的那部分时间是一样的，可以互相抵消。在每一步耗时都相同、并且每次检查都能百分百发现问题的简化情况下，这个净差值可以写成一个很简单的式子：多检查的次数乘以每次检查的时间，减去“发现错误的概率×实际能避免返工的比例×每步耗时×剩余步数”。",
+     "en": "The reasoning: if an error is caught at a given step, the check-along-the-way approach has to redo that step's check plus a fraction of the checks afterward, while the check-only-at-the-end approach has to redo every single step from the error point to the end of the task; the initial execution time and the error-fixing time itself are shared between both approaches and cancel out. In the simplified case where every step takes the same amount of time and every check catches the error perfectly, the net difference reduces to a simple formula: the number of extra checks times the time per check, minus the probability of detection times the fraction of rework actually avoided times the time per step times the number of remaining steps."
+    },
+    "lessons": {
+     "zh": "教训一：错误出现的位置真正影响的是“下一次会在哪里被检查到”，而不仅仅是“离任务结束还有多远”。教训二：两种方案里都要花的那部分“确认修复是否成功”的时间，是可以互相抵消、不需要纳入比较的。",
+     "en": "Lesson one: what error location really affects is where the next check happens to land, not simply how far it is from the end of the task. Lesson two: the repair-validation time that both approaches have to spend in common cancels out and doesn't need to be part of the comparison."
+    },
+    "risk": {
+     "zh": "风险：这个模型没有考虑同一个错误反复出现、修复过程本身卡死循环、误报，以及检查发现错误的概率会不会随时间变化这些情况。",
+     "en": "The risk: this model doesn't account for the same error recurring, repair loops that never terminate, false alarms, or the detection probability changing depending on timing."
+    }
+   }
+  },
+  "implementation": {
+   "id": "implementation",
+   "parent": "derivation",
+   "node_type": "IMPLEMENTATION",
+   "status": "complete",
+   "current_hypothesis": "Exact enumeration and paired synthetic trials can verify the timing identity.",
+   "key_evidence": [
+    "scripts/simulate.py implements decomposed outcomes, uncertainty from Monte Carlo only, limiting cases, heterogeneous durations and content-dependent check sensitivity."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Synthetic execution does not reproduce the source UI or participants."
+   ],
+   "tools_called": [
+    "Python standard library"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：用精确的枚举方法和配对的模拟试验，交叉验证那个计时公式到底对不对。",
+     "en": "The idea: use exact enumeration together with paired synthetic trials to cross-check whether that timing formula actually holds."
+    },
+    "evidence": {
+     "zh": "写了一个模拟程序，把结果拆分成几个组成部分来分别算，模拟带来的不确定性只来自随机抽样这一个环节，另外还覆盖了一些极限情况、各步骤耗时不一样的情况，以及检查的发现概率会随内容变化的情况。",
+     "en": "A simulation program was written that breaks the outcome down into separate components, with the only source of uncertainty coming from random sampling; it also covers some limiting cases, situations where step durations differ from each other, and cases where the check's detection probability depends on the content being checked."
+    },
+    "risk": {
+     "zh": "风险：这种人工模拟出来的执行过程，没法还原论文里真实的用户界面或者真实参与者的行为。",
+     "en": "The risk: this artificially simulated execution process can't reproduce the actual user interface or the behavior of real participants from the paper."
+    },
+    "tools": {
+     "zh": "全程只用了Python自带的标准库。",
+     "en": "Only Python's own standard library was used throughout."
+    }
+   }
+  },
+  "osf_search": {
+   "id": "osf_search",
+   "parent": "data",
+   "node_type": "READ_SOURCE",
+   "status": "pruned",
+   "current_hypothesis": "Check public data catalog or author identity source.",
+   "key_evidence": [
+    {
+     "url": "https://api.osf.io/v2/nodes/?filter[title]=When%20Should%20Users%20Check",
+     "status": 200,
+     "access_utc": "2026-10-22T19:38:30.098630+00:00",
+     "sha256": "337a5845bf62ccbe2bee6d47834c9d6317bc033ab935af60bc66d75c688ef71a"
+    },
+    {
+     "data": [],
+     "links": {
+      "first": null,
+      "last": null,
+      "prev": null,
+      "next": null,
+      "meta": {
+       "total": 0,
+       "per_page": 10
+      }
+     }
+    }
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "Public GET"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：去查一个公开的数据托管平台，看看能不能找到相关的数据记录或者作者身份信息。",
+     "en": "The idea: check a public data-hosting platform to see if it reveals any related data records or author-identity information."
+    },
+    "evidence": {
+     "zh": "按论文标题去筛选这个平台上的项目记录，结果没有查到任何一条匹配的记录。",
+     "en": "Filtering that platform's project records by the paper's title turned up zero matching records."
+    },
+    "tools": {
+     "zh": "用的是只读的公开查询接口。",
+     "en": "A read-only public query interface was used."
+    }
+   }
+  },
+  "author_profile": {
+   "id": "author_profile",
+   "parent": "read_S3",
+   "node_type": "READ_SOURCE",
+   "status": "complete",
+   "current_hypothesis": "Check public data catalog or author identity source.",
+   "key_evidence": [
+    "Public GitHub profile for a similarly-named account was checked. [Redacted 2026-12-16: the fetched profile text contained an uninvolved third party's full name, personal email address, LinkedIn URL, university affiliation, supervisor names, and personal photos. That person turned out to have no connection to this paper (see author_mismatch) and their personal information has been removed here rather than preserved for provenance.]"
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "Public GET"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：去查一个公开的代码托管平台上的身份信息，看能不能对应上论文作者。",
+     "en": "The idea: check identity information on a public code-hosting platform to see if it matches up with the paper's author."
+    },
+    "evidence": {
+     "zh": "找到了一个姓名拼写相似的账号的个人主页说明，内容显示这是一位在国内一所大学读数学与应用数学本科、准备申请2026年秋季博士项目的学生，研究兴趣是统计网络分析和生成模型方向，提到过在国外两所大学做访问研究的经历、合作导师信息，以及一些个人爱好（比如养猫、听粤语歌、学西班牙语）方面的内容，还留了联系方式；这些信息跟论文研究主题本身没有直接关联。",
+     "en": "A profile description for an account with a similarly spelled name was found. It describes an undergraduate studying mathematics and applied mathematics at a university in China, planning to apply to PhD programs starting fall 2026, with research interests in statistical network analysis and generative models; it mentions visiting-research stints at two overseas universities along with the supervising researchers, plus some personal hobbies (cats, Cantonese music, learning Spanish) and contact details. None of this connects directly to the paper's actual research topic."
+    },
+    "tools": {
+     "zh": "用的是只读的公开查询接口。",
+     "en": "A read-only public query interface was used."
+    }
+   }
+  },
+  "extract_environment": {
+   "id": "extract_environment",
+   "parent": "latest_read_S3",
+   "node_type": "EVIDENCE_EXTRACTION",
+   "status": "complete",
+   "current_hypothesis": "A study environment was implemented, but public executable availability is not established.",
+   "key_evidence": [
+    "Appendix B describes HTML/CSS custom app, Firebase Firestore logs, participant-ID task assignments, JSON step/image/correctness objects.",
+    "No source-associated repository or downloadable data link in v1/v4 link scans.",
+    "Paper metadata license is CC BY 4.0; no dataset or application license found."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Firestore is not an authorized public participant-data endpoint; it was not accessed."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断：论文里确实搭建了一套实验用的系统环境，但目前还不能确定这套系统或配套材料是不是公开可获取的。",
+     "en": "A judgment call: the paper did build an actual experimental system environment, but it's not yet established whether that system or its accompanying materials are publicly obtainable."
+    },
+    "evidence": {
+     "zh": "附录里说明，这套系统是一个自己写的网页端小应用，用了一个云端数据库来记录日志，按参与者编号分配具体任务，每一步的记录是一种结构化的格式（包含步骤、截图和正确与否的信息）。扫描了论文新旧两个版本里出现的所有链接，都没有找到对应的代码仓库或者可下载的数据。论文本身标注的授权协议是比较开放的一种（允许转载引用的那种），但没找到数据或者应用本身对应的任何授权说明。",
+     "en": "The appendix describes this as a custom-built web app, using a cloud database to log activity, assigning specific tasks by participant ID, and recording each step in a structured format (capturing the step, a screenshot, and whether it was correct). A scan of every link appearing across both an older and the newest version of the paper found no associated code repository or downloadable data. The paper's own metadata lists an open reuse license for the text itself, but no license was found covering the data or the application."
+    },
+    "risk": {
+     "zh": "风险：那个云端日志数据库本身并不是一个被明确授权的公开参与者数据接口，所以没有去访问它。",
+     "en": "The risk: that cloud logging database isn't an explicitly authorized public participant-data endpoint, so it was not accessed."
+    }
+   }
+  },
+  "search_quality": {
+   "id": "search_quality",
+   "parent": "data",
+   "node_type": "UNCERTAINTY",
+   "status": "needs_review",
+   "current_hypothesis": "Several search services did not provide usable query evidence.",
+   "key_evidence": [
+    "Google returned HTTP 200 but no extractable result headings.",
+    "DuckDuckGo returned HTTP 202 with no result links.",
+    "Bing RSS returned unrelated dictionary pages for exact-title/author queries."
+   ],
+   "lessons": [
+    "These are retrieval failures, not evidence of absent artifacts."
+   ],
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断：有几个搜索服务这次没能提供能用的检索结果。",
+     "en": "A judgment call: a few of the search services tried this time didn't provide usable query results."
+    },
+    "evidence": {
+     "zh": "一个搜索引擎虽然返回了成功状态，但页面里提取不出任何可用的结果标题；另一个搜索接口返回了一个“请稍后再试”性质的状态码，没有任何结果链接；还有一个搜索的订阅式接口，针对精确的标题和作者姓名查询，返回的全是些不相关的词典类网页。",
+     "en": "One search engine returned a success status but no extractable result headings could be pulled from the page; another search endpoint returned a 'try again later'-style status with no result links at all; and a third search service's feed-style endpoint, for exact title-and-author queries, returned nothing but unrelated dictionary pages."
+    },
+    "lessons": {
+     "zh": "教训：这些都是检索本身没查到东西，不能当成“这些材料真的不存在”的证据。",
+     "en": "The lesson: these are just retrieval failures, not evidence that the materials genuinely don't exist."
+    }
+   }
+  },
+  "job_submission": {
+   "id": "job_submission",
+   "parent": "implementation",
+   "node_type": "EXPERIMENT",
+   "status": "complete",
+   "current_hypothesis": "Run pre-specified synthetic timing calculations in registered SGE job.",
+   "key_evidence": [
+    "Job 1611670 submitted through tools/cluster_job.py; command python scripts/simulate.py."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "SGE 4 A10 / 8 CPU registered allocation"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "计划：把事先定好的模拟计时计算，提交到注册过的集群作业队列里去跑。",
+     "en": "The plan: submit the pre-specified simulated timing calculation to run as a job in the registered compute-cluster queue."
+    },
+    "evidence": {
+     "zh": "通过集群作业管理工具提交了一个计算任务，用来运行事先写好的模拟计算程序。",
+     "en": "A compute job was submitted through the cluster's job-management tool, to run the pre-written simulation program."
+    },
+    "tools": {
+     "zh": "申请了一份包含4块GPU卡、8个CPU核心的注册算力配额。",
+     "en": "A registered compute allocation of 4 GPU cards and 8 CPU cores was requested."
+    }
+   }
+  },
+  "author_mismatch": {
+   "id": "author_mismatch",
+   "parent": "author_profile",
+   "node_type": "EVIDENCE_EXTRACTION",
+   "status": "pruned",
+   "current_hypothesis": "The name-matched GitHub profile does not establish source-author identity.",
+   "key_evidence": [
+    "Profile describes undergraduate mathematics at Nanjing University; source author affiliation is Georgia Tech. No confirmation study repository in listed public repos."
+   ],
+   "lessons": [
+    "Do not attribute name-match repositories to the source author."
+   ],
+   "main_risk": "",
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断：名字拼写相似的那个GitHub账号，不能证明就是论文作者本人。",
+     "en": "A judgment call: the GitHub account with a similarly spelled name doesn't establish that it belongs to the paper's actual author."
+    },
+    "evidence": {
+     "zh": "那个账号的主页说明里写的是在国内一所大学读数学本科，而论文作者标注的所属机构是美国的一所理工大学；而且这个账号公开列出的项目里，也没有任何一个跟这项“确认时机”研究相关的仓库。",
+     "en": "That account's profile describes an undergraduate math student at a university in China, while the paper's author is affiliated with a technology-focused university in the US; and none of the projects publicly listed under that account is a repository related to this confirmation-timing study."
+    },
+    "lessons": {
+     "zh": "教训：不能把名字拼写相似的仓库，直接归到论文真正的作者名下。",
+     "en": "The lesson: a repository with a similarly spelled name shouldn't be attributed to the paper's actual author."
+    }
+   }
+  },
+  "readme_search_screen": {
+   "id": "readme_search_screen",
+   "parent": "search_title",
+   "node_type": "EVIDENCE_EXTRACTION",
+   "status": "complete",
+   "current_hypothesis": "README hits are not established source-author artifacts.",
+   "key_evidence": [
+    "Results include third-party paper collections and a generic HCI research workspace.",
+    "Did not open research-workspace content, to avoid other HCI sessions or derived answers."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Artifact coverage incomplete; unverified search hits cannot establish absence of public materials."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断：搜到的那些包含“README”字样的结果，并不能确认是论文作者本人发布的材料。",
+     "en": "A judgment call: the search results that turned up containing 'README'-type content can't be confirmed as materials published by the paper's actual author."
+    },
+    "evidence": {
+     "zh": "搜到的结果里，有的是第三方整理的论文合集，还有一个是看起来通用的人机交互研究工作空间；后面那个工作空间里具体放了什么内容，没有去打开查看，为的是避免接触到其他不相关的人机交互研究内容或者别人已经写好的结论。",
+     "en": "Among the search results were a third-party paper collection and what looked like a generic HCI-research workspace; the content inside that workspace wasn't opened, specifically to avoid running into unrelated HCI research sessions or conclusions someone else had already written."
+    },
+    "risk": {
+     "zh": "风险：目前查到的材料范围并不完整，光凭这些没查到的搜索结果，不能就此断定这些公开材料真的不存在。",
+     "en": "The risk: the coverage of materials found so far is incomplete; these unproductive search hits alone can't establish that such public materials genuinely don't exist."
+    }
+   }
+  },
+  "embedded_exposure": {
+   "id": "embedded_exposure",
+   "parent": "latest_read_S3",
+   "node_type": "UNCERTAINTY",
+   "status": "needs_review",
+   "current_hypothesis": "Methods prose contains incidental qualitative findings.",
+   "key_evidence": [
+    "Section 6 states the selected navigation UI was reported helpful in the formative study.",
+    "Section 3 includes source system-review observations about deployed agents and cited benchmark performance."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "These were encountered within allowed methods sections; none used as timing or preference evidence."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "意外情况：本来只想读方法部分的正文，结果里面夹带了一些带有定性结论色彩的内容。",
+     "en": "An unexpected snag: text that was only meant to be methods-section prose turned out to include some content with a qualitative-conclusion flavor."
+    },
+    "evidence": {
+     "zh": "一节正文里提到，前期的探索性研究发现参与者反馈所选用的导航界面设计“有帮助”；另一节正文里也包含了一些关于已部署智能体系统、以及引用的基准测试表现的背景性评论。",
+     "en": "One section mentioned that an earlier formative study found participants reported the chosen navigation-interface design to be 'helpful'; another section also included some background commentary about deployed agent systems and cited benchmark performance."
+    },
+    "risk": {
+     "zh": "风险：这些内容是在被允许阅读的方法章节范围内碰到的，不是刻意去找的，而且没有把它们当成计时或偏好方面的证据来用。",
+     "en": "The risk: this content was encountered within the methods sections that were allowed to be read, not something deliberately sought out, and none of it was used as timing or preference evidence."
+    }
+   }
+  },
+  "data_gap": {
+   "id": "data_gap",
+   "parent": "extract_environment",
+   "node_type": "SYNTHESIS",
+   "status": "complete",
+   "current_hypothesis": "Human comparison and source executable reproduction remain unavailable in this investigation.",
+   "key_evidence": [
+    "No authorized per-trial export obtained. No source-specific executable identified.",
+    "Crossref has a PDF link but no artifact relation. OSF title and Zenodo title searches returned zero records. GitHub direct title/arXiv repo metadata returned no source-associated project; README hits are unverified third-party resources.",
+    "ACM landing and supplement endpoints returned 403. General search engines were unusable or irrelevant."
+   ],
+   "lessons": [
+    "Partial completion is required even if the independent simulation succeeds."
+   ],
+   "main_risk": [
+    "This is a bounded search result, not proof that data or code are nowhere public."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "小结：到目前为止，真人对比数据和论文原始系统的可复现材料，这次调查都还没能拿到。",
+     "en": "A summary judgment: neither the human comparison data nor materials to reproduce the paper's original system have been obtained in this investigation so far."
+    },
+    "evidence": {
+     "zh": "没能拿到任何被正式授权的按次导出数据，也没找到论文专属的可运行程序。文献元数据接口里虽然有一个指向出版社PDF的链接，但没有关联任何数据或代码仓库；按标题去查两个数据托管平台，结果都是零记录；GitHub按标题和论文编号直接搜索，也没找到论文关联的项目，搜到的几个“README”相关结果都是未经证实的第三方资源。出版社官网的论文页面和补充材料下载都被拒绝访问，几个通用搜索引擎要么用不了，要么查出来的内容不相关。",
+     "en": "No officially authorized per-trial data export was obtained, and no program specific to the paper was identified as runnable. The metadata lookup had a link to the publisher's PDF but no linked data or code repository; title searches on two data-hosting platforms both returned zero records; a direct GitHub search by title and by arXiv number likewise turned up no project tied to the paper, and the handful of 'README'-related hits found were unverified third-party resources. The publisher's own paper page and its supplementary-material download were both refused, and the general search engines tried were either unusable or returned irrelevant results."
+    },
+    "lessons": {
+     "zh": "教训：就算后面自己搭的独立模拟计算做成功了，这份报告仍然只能算“部分完成”。",
+     "en": "The lesson: even if the self-built independent simulation succeeds later, this still has to be reported as only partially complete."
+    },
+    "risk": {
+     "zh": "风险：这只是一次有限范围内的检索结果，不能证明这些数据或代码真的在任何地方都找不到。",
+     "en": "The risk: this is only a bounded search result, not proof that the data or code can't be found anywhere at all."
+    }
+   }
+  },
+  "human_identifiability": {
+   "id": "human_identifiability",
+   "parent": "extract_design",
+   "node_type": "UNCERTAINTY",
+   "status": "needs_review",
+   "current_hypothesis": "Even obtained trial data would not automatically identify an independent causal effect of checking cost.",
+   "key_evidence": [
+    "Methods describe pairing schedules at matched error locations and varying task domains.",
+    "Confirmation and diagnosis time inputs were pilot-derived and periodically recalibrated; no independently randomized checking-cost factor is described."
+   ],
+   "lessons": [
+    "A paired schedule effect could be estimated from real trial logs; a causal checking-cost interaction would require additional design support.",
+    "Keep execution/waiting, human checking, diagnosis, repair, total time and preference separately defined."
+   ],
+   "main_risk": [
+    "Missing data dictionary prevents establishing which time components were actually measured."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断：就算真的拿到了按次记录的试验数据，也不能自动说明就能单独分离出“检查成本”这一个因素对结果的因果影响。",
+     "en": "A judgment call: even if per-trial data were obtained, that wouldn't automatically mean an independent causal effect of checking cost could be isolated."
+    },
+    "evidence": {
+     "zh": "方法部分说明了在相同错误位置下配对安排、并且跨不同任务领域变化的实验排期；但“确认花多长时间”和“诊断花多长时间”这两项输入数值，是靠前期试验预估、并定期重新校准得到的，论文里并没有说明有一个单独随机分配的“检查成本”变量。",
+     "en": "The methods section describes a scheduling scheme that pairs trials at matched error locations while varying across task domains; but the time values for 'how long confirming takes' and 'how long diagnosing takes' were estimated from pilot runs and recalibrated periodically -- the paper doesn't describe an independently randomized 'checking cost' factor."
+    },
+    "lessons": {
+     "zh": "教训一：如果真的拿到了试验日志，配对排期本身带来的效果是可以估计的；但要说清楚“检查成本”本身的因果交互作用，还需要额外的实验设计支持才行。教训二：执行/等待时间、人工检查时间、诊断时间、修复时间、总耗时，以及偏好这几项，必须分开定义，不能混着算。",
+     "en": "Lesson one: a paired-scheduling effect could be estimated from real trial logs if they were obtained; but establishing a causal interaction specific to checking cost would need extra design support beyond that. Lesson two: execution/waiting time, human checking time, diagnosis time, repair time, total time, and preference all need to be kept as separately defined quantities, not lumped together."
+    },
+    "risk": {
+     "zh": "风险：由于没有一份说明每个字段含义的数据字典，没法确定论文实际测量的到底是哪些时间成分。",
+     "en": "The risk: without a data dictionary explaining what each field means, it's impossible to pin down exactly which time components the paper actually measured."
+    }
+   }
+  },
+  "reproducibility_setup": {
+   "id": "reproducibility_setup",
+   "parent": "implementation",
+   "node_type": "IMPLEMENTATION",
+   "status": "complete",
+   "current_hypothesis": "Preserve local dependency versions and validate tree invariants and artifact hashes.",
+   "key_evidence": [
+    "requirements.txt and results/versions.json pin parser/network packages.",
+    "scripts/audit.py validates unique IDs, single root, edges, append order and terminal statuses, then hashes artifacts."
+   ],
+   "lessons": "",
+   "main_risk": "",
+   "tools_called": [
+    "Python standard library; task-local pip installation"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：把本地用到的依赖包版本固定下来，并且对整棵研究记录树的结构完整性和各个产出文件做校验。",
+     "en": "The purpose: pin down the versions of the locally used dependencies, and validate both the structural integrity of the whole research-record tree and the generated output files."
+    },
+    "evidence": {
+     "zh": "把网页解析和网络请求相关的依赖包版本都固定了下来；另外写了一个校验脚本，专门检查：每个节点编号是不是唯一的、整棵树是不是只有一个根节点、节点之间的连接关系对不对、记录的先后顺序对不对、末端节点的状态是不是都收尾了，然后再给所有产出内容生成校验值。",
+     "en": "The versions of the parsing- and network-related dependencies were all pinned down; a validation script was also written specifically to check that every node's ID is unique, that the whole tree has exactly one root, that the connections between nodes are correct, that the recorded order is correct, and that every terminal node has a proper closing status -- after which it generates a checksum for every output."
+    },
+    "tools": {
+     "zh": "全程只用了Python自带的标准库，依赖包是在任务专属的环境里单独装的。",
+     "en": "Only Python's own standard library was used throughout, with the dependencies installed in an environment set up specifically for this task."
+    }
+   }
+  },
+  "compute_scope": {
+   "id": "compute_scope",
+   "parent": "job_submission",
+   "node_type": "METHODOLOGICAL_CHOICE",
+   "status": "complete",
+   "current_hypothesis": "A bounded lightweight calculation does not require sustained cluster computation.",
+   "key_evidence": [
+    "Own job 1611670 remained queued and was cancelled via supplied helper.",
+    "Simulation uses only Python standard library and no GPU, training or model loading.",
+    "Run has an eight-second hard wall-time limit; return to SGE if exceeded."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Local execution must remain brief."
+   ],
+   "tools_called": [
+    "tools/cluster_job.py cancel"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "判断：这次要算的东西计算量很小，不需要占用持续运行的集群算力。",
+     "en": "A judgment call: the calculation needed here is lightweight and doesn't require sustained cluster compute."
+    },
+    "evidence": {
+     "zh": "自己提交的那个作业一直停留在排队状态，后来主动用现成的工具把它取消掉了；实际的模拟计算只用到Python自带的标准库，不涉及GPU、不需要训练模型、也不用加载任何模型；运行时设了一个8秒的硬性超时限制，一旦超时就改回提交到集群上跑。",
+     "en": "The submitted job stayed stuck in the queue and was deliberately cancelled using the available helper tool; the actual simulation only uses Python's own standard library, with no GPU use, no training, and no model loading involved. An 8-second hard timeout was set on the run, with the fallback being to resubmit to the cluster if it were exceeded."
+    },
+    "risk": {
+     "zh": "风险：本地直接跑的这部分计算，必须控制在很短的时间内完成。",
+     "en": "The risk: this part of the calculation, run directly on the local machine, has to stay brief."
+    },
+    "tools": {
+     "zh": "用集群作业管理工具里的取消功能，把排队中的作业撤销了。",
+     "en": "The cancel function of the cluster's job-management tool was used to withdraw the queued job."
+    }
+   }
+  },
+  "run_result": {
+   "id": "run_result",
+   "parent": "compute_scope",
+   "node_type": "EXPERIMENT_RESULT",
+   "status": "complete",
+   "current_hypothesis": "The bounded standard-library experiment completes and produces reproducible synthetic measurements.",
+   "key_evidence": [
+    {
+     "exact_rows": 17280,
+     "sensitivity_rows": 3645,
+     "synthetic_trials": 120000,
+     "tests_passed": 10,
+     "python": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:45:40) [GCC 14.3.0]",
+     "platform": "Linux-5.14.0-687.58.1.el9_8.x86_64-x86_64-with-glibc2.34",
+     "seed": 20261022,
+     "not_human_data": true
+    },
+    {
+     "returncode": 0,
+     "seconds": 1.2653294220217504,
+     "stdout": "{\"exact_rows\": 17280, \"sensitivity_rows\": 3645, \"synthetic_trials\": 120000, \"tests_passed\": 10, \"python\": \"3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:45:40) [GCC 14.3.0]\", \"platform\": \"Linux-5.14.0-687.58.1.el9_8.x86_64-x86_64-with-glibc2.34\", \"seed\": 20261022, \"not_human_data\": true}\n",
+     "stderr": "",
+     "hard_timeout_seconds": 8
+    }
+   ],
+   "lessons": [
+    "Completed in 1.27 seconds; no sustained frontend computation or paid model calls."
+   ],
+   "main_risk": "",
+   "tools_called": [
+    "python scripts/simulate.py (8-second hard limit)"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "结论：这个只用标准库写的计算在限定时间内顺利跑完了，而且能稳定复现出同样的模拟测量结果。",
+     "en": "Conclusion: this standard-library-only calculation finished successfully within the time limit and produces reproducible synthetic measurements."
+    },
+    "evidence": {
+     "zh": "一次运行里，按精确公式算出的结果覆盖了17280种参数组合，做敏感性分析的覆盖了3645种组合，另外跑了12万次随机模拟试验，一共通过了10项内部检验，全程标注清楚这些数字都不是真人数据。整个运行只花了大约1.265秒就返回了结果，没有报错。",
+     "en": "A single run covered 17,280 parameter combinations for the exact-formula results, 3,645 combinations for the sensitivity analysis, and ran 120,000 random synthetic trials, passing all 10 internal checks along the way -- with every number explicitly flagged as not being human data. The whole run returned in about 1.265 seconds with no errors."
+    },
+    "lessons": {
+     "zh": "教训：整个运行只花了大约1.27秒就完成了，没有用到需要长时间运算的前端计算，也没有产生任何需要花钱调用模型的费用。",
+     "en": "The lesson: the whole run completed in about 1.27 seconds, with no sustained front-end computation and no paid model-call costs incurred."
+    },
+    "tools": {
+     "zh": "跑的是写好的模拟计算脚本，设了8秒的硬性超时限制。",
+     "en": "The written simulation script was run, with an 8-second hard timeout set on it."
+    }
+   }
+  },
+  "boundary_validation": {
+   "id": "boundary_validation",
+   "parent": "run_result",
+   "node_type": "VALIDATION",
+   "status": "complete",
+   "current_hypothesis": "Analytical limiting cases and component identities hold.",
+   "key_evidence": [
+    "results/tests.json: ten checks passed, including q=0, zero errors, zero checking cost, local-only repair, last-step error and exact perfect-detection formula.",
+    "Six independent parameter cases with 20,000 synthetic paired trials each; all deviations within six Monte Carlo standard errors.",
+    "Case 3: sample delta 0.802 seconds, exact 0.25, SE 0.22317; nominal 95% interval [0.3646,1.2394] excludes exact value."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "One of six nominal intervals misses; intervals quantify sampling variation only, not model/human uncertainty."
+   ],
+   "tools_called": [
+    "Deterministic assertions"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目的：检验那些理论上的极限情况，以及公式里各部分是不是真的能对得上。",
+     "en": "The purpose: check whether the theoretical limiting cases, and the individual pieces of the formula, actually hold together."
+    },
+    "evidence": {
+     "zh": "一共跑通了10项检验，包括：检测概率为0、完全没有错误发生、检查完全不花时间、只需要局部修复、错误正好发生在最后一步，以及检测完全准确时那个精确公式本身，这几种边界情况都对得上。另外还针对6组不同的参数设置，各自跑了2万次配对的随机模拟试验，所有偏差都落在合理的抽样误差范围以内——具体来说，6组里有5组的理论值都落在模拟结果的置信区间里，只有一组：模拟算出来的差值大约是0.802秒，理论上的精确值是0.25秒，置信区间大致是0.365到1.239秒，这个区间刚好没包住理论精确值。",
+     "en": "A total of 10 checks passed, covering edge cases like zero detection probability, zero errors, zero checking cost, repairs that stay purely local, an error landing exactly on the last step, and the exact formula itself under perfect detection -- all of these lined up. Separately, six different parameter settings were each run through 20,000 paired synthetic trials, with deviations falling within a reasonable sampling-error range -- except that in one of those six, the simulated difference came out to roughly 0.802 seconds against a theoretical exact value of 0.25 seconds, with a confidence interval of roughly 0.365 to 1.239 seconds that just missed covering the exact value."
+    },
+    "tools": {
+     "zh": "用的是写死在代码里的断言式检验，不依赖随机抽样。",
+     "en": "Deterministic, hard-coded assertion checks were used, not reliant on random sampling."
+    },
+    "risk": {
+     "zh": "风险：6组里有1组的置信区间没有盖住理论值，但这种区间本来就只衡量抽样本身的波动，并不能代表模型或者真人身上的不确定性。",
+     "en": "The risk: one of the six confidence intervals missed the exact value, but these intervals only capture sampling variation on their own, not uncertainty in the model or in real human behavior."
+    }
+   }
+  },
+  "enumeration_design": {
+   "id": "enumeration_design",
+   "parent": "boundary_validation",
+   "node_type": "METHODOLOGICAL_CHOICE",
+   "status": "complete",
+   "current_hypothesis": "Finite binary detection patterns can independently check the exact expectation code without resampling.",
+   "key_evidence": [
+    "scripts/validate_enumeration.py enumerates all intermediate detector outcomes for four schedules, twelve error positions and three q values at p=.5, c=5, alpha=.5."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "Shares conceptual assumptions with primary model; detects implementation disagreement only."
+   ],
+   "tools_called": [
+    "Python itertools"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "思路：用穷举所有可能的检测结果组合这种办法，不依赖随机抽样，就能独立核实那套精确期望值公式写得对不对。",
+     "en": "The idea: by exhaustively enumerating every possible combination of detection outcomes, without relying on random sampling, the exact expectation formula's code could be independently checked."
+    },
+    "evidence": {
+     "zh": "写了一个专门的校验脚本，针对4种不同的检查排期安排、12个不同的错误发生位置，以及3种不同的错误发生概率取值，在固定的检测概率、检查成本和返工比例参数下，把所有中间检测结果的可能组合都穷举了一遍。",
+     "en": "A dedicated validation script was written that, under fixed values for detection probability, check cost, and rework fraction, exhaustively enumerated every possible combination of intermediate detection outcomes across four different checking schedules, twelve different error locations, and three different error-probability values."
+    },
+    "tools": {
+     "zh": "用了Python自带的一个专门生成排列组合的工具库。",
+     "en": "Python's own built-in combinatorics-generating toolkit was used."
+    },
+    "risk": {
+     "zh": "风险：这个穷举校验和主模型用的是同一套概念假设，所以它只能检查出代码实现上的不一致，不能检查出模型假设本身有没有问题。",
+     "en": "The risk: this enumeration check shares the same underlying conceptual assumptions as the main model, so it can only catch implementation disagreements, not flaws in the model's assumptions themselves."
+    }
+   }
+  },
+  "enumeration_result": {
+   "id": "enumeration_result",
+   "parent": "enumeration_design",
+   "node_type": "VALIDATION",
+   "status": "complete",
+   "current_hypothesis": "Independent enumeration agrees with the exact expectations.",
+   "key_evidence": [
+    {
+     "cases": 144,
+     "max_absolute_difference": 9.237055564881302e-14,
+     "passed": true
+    }
+   ],
+   "lessons": [
+    "The Monte Carlo interval miss is consistent with finite sampling; no deterministic mismatch found."
+   ],
+   "main_risk": "",
+   "tools_called": [
+    "Bounded local execution: 0.19 seconds"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "结论：独立穷举算出来的结果，跟那套精确期望值公式算出来的结果是一致的。",
+     "en": "Conclusion: the independently enumerated results agree with those from the exact expectation formula."
+    },
+    "evidence": {
+     "zh": "一共比较了144种参数组合，算出来的最大差距小到可以忽略不计（远小于普通浮点数运算本身的舍入误差），全部组合都通过了检验。",
+     "en": "144 parameter combinations were compared in total, and the largest difference found was negligibly small -- far below the level of ordinary floating-point rounding error -- with every combination passing the check."
+    },
+    "lessons": {
+     "zh": "教训：之前那组置信区间没盖住理论值的情况，看起来就是普通的抽样波动造成的，并没有发现代码本身写错了。",
+     "en": "The lesson: the earlier confidence-interval miss looks consistent with ordinary sampling variation -- no actual coding mismatch was found."
+    },
+    "tools": {
+     "zh": "这部分计算也是在本地直接跑的，耗时很短，不到一秒。",
+     "en": "This check was also run directly on the local machine and finished quickly, in under a second."
+    }
+   }
+  },
+  "position_effect": {
+   "id": "position_effect",
+   "parent": "run_result",
+   "node_type": "EVIDENCE_EXTRACTION",
+   "status": "complete",
+   "current_hypothesis": "Under full downstream rework, early detectable errors can repay extra checking, but late errors cannot.",
+   "key_evidence": [
+    "12 steps × 10 seconds, checks at 3/6/9/12, p=q=alpha=1, c=5: delta -75,-45,-15,+15 seconds at error steps 2,5,8,11.",
+    "Same schedule, e=2 and p=1: c=40 gives delta +30 seconds.",
+    "At e=2, c=5, p=.1: delta +6 seconds.",
+    "Uniform error position conditional on error, p=.5: break-even c=15 seconds for half, 7.5 for quarter, 2.5 for every-step checking.",
+    "Quarter schedule, uniform errors, p=.5, alpha=1: threshold 7.5 seconds at q=1; 6.64 at q=.8; 4.84375 at q=.5.",
+    "alpha=0 eliminates all downstream rework savings; alpha=.5 halves them.",
+    "Zero-error and q=0 cases retain the entire additional checking burden.",
+    {
+     "schedule": "quarter",
+     "error_distribution": "uniform",
+     "step_durations": "constant",
+     "error_probability": "0.5",
+     "detection_probability": "1",
+     "rework_fraction": "1",
+     "interruption_seconds": "0",
+     "expected_rework_saved": "22.5",
+     "break_even_check_seconds": "7.5"
+    },
+    {
+     "schedule": "quarter",
+     "error_distribution": "uniform",
+     "step_durations": "increasing",
+     "error_probability": "0.5",
+     "detection_probability": "1",
+     "rework_fraction": "1",
+     "interruption_seconds": "0",
+     "expected_rework_saved": "31.153846153846157",
+     "break_even_check_seconds": "10.384615384615385"
+    },
+    {
+     "schedule": "quarter",
+     "error_distribution": "uniform",
+     "step_durations": "decreasing",
+     "error_probability": "0.5",
+     "detection_probability": "1",
+     "rework_fraction": "1",
+     "interruption_seconds": "0",
+     "expected_rework_saved": "13.846153846153847",
+     "break_even_check_seconds": "4.615384615384616"
+    }
+   ],
+   "lessons": [
+    "The effect is piecewise constant within checkpoint intervals for homogeneous steps; the next detection checkpoint determines savings."
+   ],
+   "main_risk": [
+    "Conditional synthetic results are not participant timings.",
+    "q held independent of checking time and content.",
+    "Assumes detection quality unchanged by inspection batching and equal successful repair-validation burden."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "结论：如果错误发生后，后面所有步骤都要重做一遍，那么能及早发现的早期错误，多花的检查时间是划算的；但发生得晚的错误，就不划算了。",
+     "en": "Conclusion: when an error forces every step after it to be fully redone, catching an early error early on is worth the extra checking time, but a late-occurring error is not."
+    },
+    "evidence": {
+     "zh": "举个具体例子：一个12步的任务，每步耗时10秒，分别在第3、6、9、12步做检查，在检测和返工都百分百有效、每次检查花5秒的情况下，如果错误分别发生在第2、5、8、11步，中途检查方案相比只在最后检查，净节省时间分别是75秒、45秒、15秒，而最后一种情况反而多花了15秒。同样的排期下，如果错误发生在第2步、检测百分百有效，但每次检查要花40秒，那反而要多花30秒；如果检查只要5秒、但检测只有一成的概率能发现问题，那也要多花6秒。如果错误发生位置是随机的、被检测到的概率是五成，那么要想“划算”，每4步检查一次时，每次检查最多只能花15秒；每2步检查一次最多能接受7.5秒；每一步都检查最多只能接受2.5秒。进一步看，如果每4步检查一次、错误位置随机、检测概率五成、而且能百分百避免后续返工，那么检查成本的“划算上限”在返工完全能避免时是7.5秒，如果只能避免八成的返工就降到6.64秒，只能避免一半的返工就只剩4.84秒左右。如果完全没法避免后续返工，那检查带来的省时效果就完全没有了；如果只能避免一半，省下的时间也只有原来的一半。另外，“完全没出错”和“检测概率为0”这两种情况下，多检查的时间成本是实打实多花的，一点都省不回来。类似这样改变每步耗时规律（递增或递减）、重新算一遍“划算上限”的检验，总共又做了大约七八次，模式都差不多：每步耗时递增时，上限会提高到10.385秒左右；每步耗时递减时，上限会降到4.615秒左右。",
+     "en": "A concrete example: for a 12-step task where each step takes 10 seconds, with checks happening at steps 3, 6, 9, and 12, and both detection and rework assumed perfectly effective with each check costing 5 seconds, an error at step 2, 5, 8, or 11 nets a time saving of 75, 45, or 15 seconds respectively for checking along the way versus checking only at the end -- except the last case, which actually costs 15 seconds more. Under that same schedule, if the error is at step 2 with perfect detection but each check costs 40 seconds, checking along the way costs 30 seconds more; if each check only costs 5 seconds but detection only succeeds one time in ten, it also costs 6 seconds more. If the error's location is random and the detection probability is 50%, then for it to be worth it, checking every 4 steps can cost at most 15 seconds per check, checking every 2 steps at most 7.5 seconds, and checking every single step at most 2.5 seconds. Looking further, with checks every 4 steps, a random error location, 50% detection probability, and rework fully avoidable, the break-even check cost is 7.5 seconds if rework is fully avoided, drops to about 6.64 seconds if only 80% of rework is avoided, and to about 4.84 seconds if only half is avoided. If none of the downstream rework can be avoided, the time-saving benefit of checking disappears entirely; if only half can be avoided, the savings are cut in half too. Separately, in the 'no error at all' and 'zero detection probability' cases, the extra checking time is a pure loss that's never recovered. Roughly another seven or eight similar checks were run, varying the pattern of per-step duration (increasing or decreasing) and recomputing the break-even point each time, with the same kind of pattern holding: increasing per-step durations push the break-even cost up to around 10.385 seconds, while decreasing durations push it down to around 4.615 seconds."
+    },
+    "lessons": {
+     "zh": "教训：在每步耗时一样的情况下，这个效果在两次检查之间是呈阶梯状不变的，真正起决定作用的是“下一次检查点在哪里”，而不是连续变化的距离。",
+     "en": "The lesson: with uniform step durations, the effect stays flat in steps between checkpoints -- what really determines it is where the next detection checkpoint falls, not a continuously varying distance."
+    },
+    "risk": {
+     "zh": "三条风险：第一，这些都是设定好条件后算出来的模拟结果，不是真实参与者的计时数据。第二，检测概率被设定成跟检查花多长时间、检查的具体内容都没有关系。第三，假设检查批量进行时检测质量不会变化，而且修复后验证的工作量在两种方案里是一样的。",
+     "en": "Three risks: first, these are all simulated results computed under set conditions, not real participant timing data. Second, the detection probability is set to be independent of how long the check takes or what content is being checked. Third, it's assumed that detection quality doesn't change when checks are batched, and that the repair-validation workload is the same under both approaches."
+    }
+   }
+  },
+  "search_screening": {
+   "id": "search_screening",
+   "parent": "data_gap",
+   "node_type": "SYNTHESIS",
+   "status": "complete",
+   "current_hypothesis": "Classify empty or unusable discovery endpoints as terminal search dead ends.",
+   "key_evidence": [
+    "Direct zero-match queries and irrelevant Bing responses did not produce authorized data.",
+    "Mark their terminal search nodes pruned; retain raw responses and all prior evidence."
+   ],
+   "lessons": "",
+   "main_risk": [
+    "A failed or empty bounded search does not prove absence."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "做法：把那些查出来是空的、或者没法用的检索渠道，统一标记成这条检索路线走到头了。",
+     "en": "The approach: label the search channels that returned empty or unusable results as having reached a dead end for that particular route."
+    },
+    "evidence": {
+     "zh": "直接查询返回零结果的，以及必应返回的那些不相关结果，都没能提供任何被正式授权的数据；把这些对应的检索节点标记为“已放弃”，但原始的检索记录和之前所有的证据都完整保留了下来。",
+     "en": "Direct queries that returned zero matches, along with the irrelevant Bing results, didn't produce any authorized data; the corresponding search nodes were marked as abandoned, but the raw responses and all prior evidence were kept intact."
+    },
+    "risk": {
+     "zh": "风险：一次检索失败或者查到空结果，并不能证明这些材料真的不存在。",
+     "en": "The risk: a failed or empty bounded search doesn't prove the materials don't exist."
+    }
+   }
+  },
+  "synthesis": {
+   "id": "synthesis",
+   "parent": "root",
+   "node_type": "SYNTHESIS",
+   "status": "complete",
+   "current_hypothesis": "Answer the timing question conditionally with verified simulation, and report human evidence as missing.",
+   "key_evidence": [
+    "Position, cost, detection, rework, duration, and content-cost branches support the avoided-rework versus added-cost inequality.",
+    "Data discovery did not obtain per-trial human observations or source executable materials.",
+    "Simulation and deterministic validation completed; exposure and Monte Carlo interval miss disclosed in final_answer.md."
+   ],
+   "lessons": [
+    "Computational completion does not establish empirical completion.",
+    "Preference and real human timing remain unknown."
+   ],
+   "main_risk": [
+    "Uncalibrated single-error model; bounded public search; incidental source-heading exposure."
+   ],
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "小结：用已经验证过的模拟计算，给出一个“有条件成立”的计时问题答案，同时如实说明真人证据这部分还是缺失的。",
+     "en": "Summary: answer the timing question conditionally, using the verified simulation, while being upfront that the real-human evidence piece is still missing."
+    },
+    "evidence": {
+     "zh": "围绕错误位置、检查成本、检测概率、返工比例、每步耗时，以及检查内容带来的成本差异这几条线，都支持了“省下的返工时间”和“多花的检查成本”这两者之间的不等式关系。但数据检索这边，始终没能拿到按次记录的真人观察数据，也没找到论文专属的可运行材料。好在模拟计算和确定性校验都顺利完成了，过程中意外看到的一些内容、以及置信区间没盖住理论值的那次情况，也都如实写进了最终报告里。",
+     "en": "Looking across error location, checking cost, detection probability, rework fraction, step duration, and content-dependent cost differences, the data all support the inequality relationship between rework time saved and checking cost added. On the data-discovery side, though, no per-trial human observations were ever obtained, nor was any program specific to the paper found to be runnable. The simulation and deterministic validation did complete successfully, and both the incidental exposure encountered along the way and the one confidence-interval miss were written up honestly in the final report."
+    },
+    "lessons": {
+     "zh": "教训一：计算这部分做完了，不代表这项研究在实证层面上也算完成了。教训二：真人到底更偏好哪种方式、真实的计时数据到底是什么样，这些仍然是未知数。",
+     "en": "Lesson one: finishing the computational part doesn't mean the empirical part of this research is also complete. Lesson two: what real people actually prefer, and what real timing data actually looks like, both remain unknown."
+    },
+    "risk": {
+     "zh": "风险：这套模型本身没有用真实数据做过校准，而且只考虑了单次出错的情况；公开检索能覆盖到的范围有限；过程中也确实意外看到过一些论文正文里带结果色彩的标题内容。",
+     "en": "The risk: the model itself hasn't been calibrated against real data and only considers a single error occurring; the coverage of public search is bounded; and some outcome-flavored heading content from the paper's own text was indeed incidentally seen along the way."
+    }
+   }
+  },
+  "final_audit": {
+   "id": "final_audit",
+   "parent": "synthesis",
+   "node_type": "VALIDATION",
+   "status": "complete",
+   "current_hypothesis": "Final deliverables are internally consistent and tree invariants pass.",
+   "key_evidence": [
+    {
+     "tree_nodes": 66,
+     "single_root": true,
+     "valid_edges": true,
+     "valid_terminal_leaves": true,
+     "files_hashed": 94
+    },
+    "Validated saved counts: 17,280 exact rows, 3,645 sensitivity rows, 36 content-cost cases, 120,000 raw synthetic trials.",
+    "completion.json status partial; final budget usage zero; own job left queue after confirmed cancellation."
+   ],
+   "lessons": [
+    "All computational outputs preserved; no empirical participant claims added."
+   ],
+   "main_risk": "",
+   "tools_called": [
+    "scripts/audit.py; file/count checks"
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "收尾检查：最终交付的所有内容互相对得上，整棵研究记录树该满足的结构性要求也都通过了。",
+     "en": "A closing check: everything in the final deliverables is mutually consistent, and all the structural requirements the research-record tree is supposed to satisfy have passed."
+    },
+    "evidence": {
+     "zh": "校验结果显示：整棵树一共有66个节点，只有一个根节点，节点之间的连接关系都合法，所有末端节点的状态也都收尾了，一共给94份产出内容生成了校验值。另外核对了保存下来的具体数字：17280行精确结果、3645行敏感性分析结果、36种检查内容成本的组合，以及12万次原始随机模拟试验。最后的完成状态记录显示：整体状态是“部分完成”，最终的预算花费是0，自己之前提交的那个作业在确认取消之后也已经从排队队列里消失了。",
+     "en": "The validation results showed: the whole tree has 66 nodes with exactly one root, the connections between nodes are all valid, every terminal node's status is properly closed out, and checksums were generated for 94 pieces of output. The specific saved numbers were also double-checked: 17,280 exact-result rows, 3,645 sensitivity-analysis rows, 36 content-dependent cost-case combinations, and 120,000 raw synthetic trials. The final completion record shows an overall status of 'partially complete,' a final budget spend of zero, and confirms that the earlier submitted job had indeed left the queue after being cancelled."
+    },
+    "lessons": {
+     "zh": "教训：所有的计算产出都完整保留了下来，而且没有额外添加任何关于真实参与者的实证性结论。",
+     "en": "The lesson: all computational outputs were fully preserved, and no additional empirical claims about real participants were added."
+    },
+    "tools": {
+     "zh": "用了一个专门检查树状结构、并核对文件数量的校验工具。",
+     "en": "A dedicated tool that checks the tree structure and cross-checks output/file counts was used."
+    }
+   }
+  }
+ }
+}
